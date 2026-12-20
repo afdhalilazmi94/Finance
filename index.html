@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RevoFin — Risk Management &amp; Executive Control Tower</title>
+  <title>RevoFin — Risk Management &amp; Executive Control Tower (Monthly &amp; Yearly)</title>
   <style>
     :root {
       --bg: #F1F5F9;
@@ -22,6 +22,9 @@
       --warning: #EA580C;
       --error: #DC2626;
       --info: #0284C7;
+      --red-bg: #FEF2F2;
+      --amber-bg: #FFF7ED;
+      --green-bg: #ECFDF5;
       --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
     }
     [data-theme="dark"] {
@@ -41,6 +44,9 @@
       --warning: #FB923C;
       --error: #F87171;
       --info: #38BDF8;
+      --red-bg: #2A1419;
+      --amber-bg: #2B1D12;
+      --green-bg: #0E2921;
       --shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -54,18 +60,13 @@
     }
     .tabular { font-variant-numeric: tabular-nums; }
     .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
-    .container { max-width: 1320px; margin: 0 auto; padding: 16px; display: flex; flex-direction: column; gap: 16px; }
+    .container { max-width: 1360px; margin: 0 auto; padding: 16px; display: flex; flex-direction: column; gap: 16px; }
 
-    /* Top Executive Banner */
+    /* Executive Header */
     .topbar {
       background: linear-gradient(135deg, #12344D 0%, #0F4C5C 65%, #0F766E 100%);
-      color: #FFFFFF;
-      border-radius: 14px;
-      padding: 18px 20px;
-      box-shadow: var(--shadow);
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
+      color: #FFFFFF; border-radius: 14px; padding: 18px 20px; box-shadow: var(--shadow);
+      display: flex; flex-direction: column; gap: 14px;
     }
     .topbar-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
     .brand-wrap { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
@@ -83,33 +84,26 @@
       text-decoration: none; display: inline-flex; align-items: center; gap: 5px; transition: 0.15s;
     }
     .btn:hover { background: rgba(255,255,255,0.2); }
-    .btn-surface {
-      border: 1px solid var(--border); background: var(--surface-alt); color: var(--text);
-    }
+    .btn-surface { border: 1px solid var(--border); background: var(--surface-alt); color: var(--text); }
     .btn-surface:hover { border-color: var(--teal); }
-    .btn-primary {
-      border: 1px solid var(--teal); background: var(--teal); color: #FFFFFF;
-    }
+    .btn-primary { border: 1px solid var(--teal); background: var(--teal); color: #FFFFFF; }
     .btn-primary:hover { opacity: 0.92; }
 
-    /* Global Filters */
+    /* Global 5-Slicer Filter Grid */
     .filter-grid {
-      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px;
+      display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px;
       padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.16);
     }
     .filter-field { display: flex; flex-direction: column; gap: 4px; }
     .filter-field label { font-size: 11px; font-weight: 600; color: #99D5CF; text-transform: uppercase; letter-spacing: 0.04em; }
     .filter-field select {
-      width: 100%; padding: 7px 10px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.22);
-      background: rgba(15, 23, 42, 0.35); color: #FFFFFF; font-size: 12px; outline: none;
+      width: 100%; padding: 7px 9px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.22);
+      background: rgba(15, 23, 42, 0.38); color: #FFFFFF; font-size: 12px; outline: none;
     }
     .filter-field select option { background: #12344D; color: #FFFFFF; }
 
     /* Tabs */
-    .tab-bar {
-      display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px;
-      border-bottom: 1px solid var(--border);
-    }
+    .tab-bar { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; border-bottom: 1px solid var(--border); }
     .tab-btn {
       cursor: pointer; white-space: nowrap; flex-shrink: 0; padding: 9px 14px;
       border-radius: 9px 9px 0 0; border: 1px solid transparent; border-bottom: none;
@@ -142,19 +136,16 @@
     .col-7 { grid-column: span 7; }
     .col-5 { grid-column: span 5; }
 
-    /* KPI Cards */
+    /* KPIs & Pills */
     .kpi { border-top: 3px solid var(--teal); display: flex; flex-direction: column; gap: 4px; }
-    .kpi-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); display: flex; justify-content: space-between; align-items: center; }
-    .kpi-val { font-size: 23px; font-weight: 800; color: var(--navy); letter-spacing: -0.02em; }
+    .kpi-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+    .kpi-val { font-size: 22px; font-weight: 800; color: var(--navy); letter-spacing: -0.02em; }
     .kpi-sub { font-size: 11.5px; color: var(--muted); }
-    .pill {
-      display: inline-block; padding: 2px 7px; border-radius: 999px; font-size: 11px;
-      font-weight: 700; color: #FFFFFF;
-    }
+    .pill { display: inline-block; padding: 2px 7px; border-radius: 999px; font-size: 11px; font-weight: 700; color: #FFFFFF; white-space: nowrap; }
 
-    /* Status Stack & Progress Bars */
+    /* Bars & Legend */
     .stack-bar { width: 100%; height: 20px; border-radius: 8px; overflow: hidden; display: flex; border: 1px solid var(--border); }
-    .legend-row { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 10px; font-size: 12px; color: var(--text-body); }
+    .legend-row { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 10px; font-size: 12px; color: var(--text-body); }
     .legend-item { display: inline-flex; align-items: center; gap: 6px; }
     .dot { width: 10px; height: 10px; border-radius: 3px; display: inline-block; flex-shrink: 0; }
     .bar-row { display: flex; flex-direction: column; gap: 4px; margin-bottom: 10px; }
@@ -170,11 +161,11 @@
       text-align: left; padding: 8px 10px; font-weight: 700; color: var(--muted);
       border-bottom: 2px solid var(--border); white-space: nowrap; font-size: 11px; text-transform: uppercase; letter-spacing: 0.03em;
     }
-    td { padding: 8px 10px; border-bottom: 1px solid var(--border); color: var(--text-body); white-space: nowrap; }
+    td { padding: 8px 10px; border-bottom: 1px solid var(--border); color: var(--text-body); }
     tr:hover td { background: var(--surface-alt); }
-    .r { text-align: right; }
+    .nw { white-space: nowrap; }
+    .r { text-align: right; white-space: nowrap; }
 
-    /* Inputs & Controls */
     .input-ctrl {
       padding: 6px 10px; border-radius: 8px; border: 1px solid var(--border);
       background: var(--surface-alt); color: var(--text); font-size: 12px; outline: none;
@@ -184,14 +175,10 @@
     .seg-btns { display: flex; flex-wrap: wrap; gap: 6px; }
     .svg-scroll { width: 100%; overflow-x: auto; }
 
-    /* Footer */
-    footer {
-      text-align: center; font-size: 11.5px; color: var(--muted);
-      padding: 8px 0 18px; border-top: 1px solid var(--border);
-    }
+    footer { text-align: center; font-size: 11.5px; color: var(--muted); padding: 8px 0 18px; border-top: 1px solid var(--border); }
 
-    /* Responsive */
-    @media (max-width: 1024px) {
+    @media (max-width: 1100px) {
+      .filter-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
       .grid-5 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
       .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .col-7, .col-5 { grid-column: span 12; }
@@ -217,7 +204,7 @@
             <span class="badge-brand">RevoFin</span>
             <h1>Risk Management &amp; Executive Control Tower</h1>
           </div>
-          <div class="brand-sub">BigQuery Active Loan Portfolio (2012–2019 • 176,087 Customers • $2.801B OS • 98.11% TKB30) • Standalone Offline-Ready Console</div>
+          <div class="brand-sub">Monthly (89 Cohorts • 4 Risk Buckets) &amp; Yearly (2012–2019) Portfolio Console • 176,087 Active Customers • $2.801B OS • 98.11% TKB30</div>
         </div>
         <div class="top-actions no-print">
           <a class="btn" href="https://docs.google.com/presentation/d/1aGP0P3rGLTey3dz27RLJo0cFLFgkmluD3t_fGo63U2w/edit" target="_blank" rel="noopener">Open Slides Deck ↗</a>
@@ -227,22 +214,32 @@
         </div>
       </div>
 
-      <!-- Global Cross-Slicers -->
+      <!-- 5 Global Cross-Slicers (Monthly Bucket + Year + Term + Grade + Home Ownership) -->
       <div class="filter-grid no-print">
         <div class="filter-field">
-          <label for="fYear">Vintage Cohort</label>
+          <label for="fBucket">Monthly Cohort Bucket</label>
+          <select id="fBucket">
+            <option value="ALL">All 89 Monthly Cohorts</option>
+            <option value="LOW_95">Low TKB30 (&lt;95%) — 6 Mos</option>
+            <option value="DROP">Sudden Drop Anomaly — 18-07, 19-04</option>
+            <option value="HIGH_995">High TKB30 (&gt;99.5% Large) — 4 Mos</option>
+            <option value="OTHER">Other Cohorts (Baseline) — 77 Mos</option>
+          </select>
+        </div>
+        <div class="filter-field">
+          <label for="fYear">Vintage Year</label>
           <select id="fYear">
-            <option value="ALL">All Cohorts (2012–2019)</option>
-            <option value="ANOM">Anomaly Vintages (2012–2014)</option>
+            <option value="ALL">All Years (2012–2019)</option>
+            <option value="ANOM">Early Vintages (2012–2014)</option>
             <option value="MOD">Modern Vintages (2015–2019)</option>
-            <option value="2012">2012 (Lowest Yearly TKB30)</option>
+            <option value="2012">2012</option>
             <option value="2013">2013</option>
             <option value="2014">2014</option>
             <option value="2015">2015</option>
             <option value="2016">2016</option>
-            <option value="2017">2017 (Peak $ Delinquency)</option>
+            <option value="2017">2017 (Peak $ DPD&gt;30)</option>
             <option value="2018">2018</option>
-            <option value="2019">2019 (Highest TKB30)</option>
+            <option value="2019">2019</option>
           </select>
         </div>
         <div class="filter-field">
@@ -285,7 +282,7 @@
     <!-- ==================== 5-TAB NAVIGATION ==================== -->
     <nav class="tab-bar no-print" role="tablist">
       <button class="tab-btn active" data-tab="t-exec">1. Executive Overview</button>
-      <button class="tab-btn" data-tab="t-cohort">2. Cohort &amp; Anomaly Forensics</button>
+      <button class="tab-btn" data-tab="t-cohort">2. Monthly &amp; Yearly Cohort Forensics</button>
       <button class="tab-btn" data-tab="t-seg">3. Risk Segments (Loan &amp; Customer)</button>
       <button class="tab-btn" data-tab="t-geo">4. Geographic &amp; 50-State Explorer</button>
       <button class="tab-btn" data-tab="t-sim">5. Underwriting &amp; Stress Simulator</button>
@@ -325,7 +322,7 @@
         <div class="card-head">
           <div>
             <div class="card-title">Live Active Portfolio Status Composition</div>
-            <div id="sliceLabel" class="card-sub mono">Slice: All Cohorts • All Terms • All Grades • All Borrowers</div>
+            <div id="sliceLabel" class="card-sub mono">Slice: All 89 Monthly Cohorts • All Years • All Terms • All Grades • All Borrowers</div>
           </div>
         </div>
         <div id="statusStackBar" class="stack-bar"></div>
@@ -336,19 +333,24 @@
         <div class="card col-7">
           <div class="card-head">
             <div>
-              <div class="card-title">Yearly Cohort Exposure ($M) vs. TKB30 (%)</div>
-              <div class="card-sub">Hover any year for exact OS, ENR, DPD&gt;30 &amp; TKB30 • Red = &lt;97% anomaly</div>
+              <div id="execChartTitle" class="card-title">Monthly 4-Bucket Cohort Performance ($M OS vs. TKB30)</div>
+              <div id="execChartSub" class="card-sub">Switch seamlessly between Monthly 4-Bucket View, 89-Month Trend, and Yearly View</div>
             </div>
-            <span id="yrHoverBox" class="mono" style="font-size:11.5px; color:var(--muted)">Hover a year</span>
+            <div class="seg-btns no-print">
+              <button data-emode="buckets" class="emode-btn btn btn-primary">Monthly 4-Bucket</button>
+              <button data-emode="monthly" class="emode-btn btn btn-surface">89-Month Trend</button>
+              <button data-emode="yearly" class="emode-btn btn btn-surface">Yearly (2012–19)</button>
+            </div>
           </div>
-          <div id="execYearlySvg" class="svg-scroll"></div>
+          <div id="execHoverBox" class="mono" style="font-size:11.5px; color:var(--muted); margin-bottom:6px">Hover any bar or point for exact metrics</div>
+          <div id="execMainSvg" class="svg-scroll"></div>
         </div>
 
         <div class="card col-5">
           <div class="card-head">
             <div>
               <div class="card-title">Credit Grade Risk Decay (A → G)</div>
-              <div class="card-sub">TKB30, OS share &amp; weighted APR across grades in current slice</div>
+              <div class="card-sub">Live TKB30, OS share &amp; weighted APR in current slice</div>
             </div>
           </div>
           <div id="execGradeBars" class="tabular"></div>
@@ -358,40 +360,132 @@
       <div id="execAlerts" class="grid-3"></div>
     </section>
 
-    <!-- ==================== TAB 2: COHORT & ANOMALY FORENSICS ==================== -->
+    <!-- ==================== TAB 2: MONTHLY & YEARLY COHORT FORENSICS ==================== -->
     <section id="t-cohort" class="tab-panel">
+      <!-- 4 Monthly Bucket KPI Summary Cards -->
+      <div class="grid-4 tabular" id="bucketCards"></div>
+
+      <!-- Color-Coded 89-Month TKB30 Timeline -->
       <div class="card">
         <div class="card-head">
           <div>
-            <div class="card-title">89-Month Vintage TKB30 Trajectory (Aug 2012 – Dec 2019)</div>
-            <div class="card-sub">Monthly low: <strong>Apr 2014 (93.28%)</strong> • Modern dip: <strong>May 2017 (96.18%)</strong> • Peak: <strong>Feb 2019 (99.85%)</strong></div>
+            <div class="card-title">89-Month Vintage TKB30 Trajectory — All 4 Cohort Buckets Highlighted</div>
+            <div class="card-sub">
+              <span style="color:var(--error); font-weight:700">● Low &lt;95% (6 mos)</span> •
+              <span style="color:var(--warning); font-weight:700">◆ Sudden Drop (18-07 −2.34 pp, 19-04 −1.89 pp)</span> •
+              <span style="color:var(--success); font-weight:700">★ High &gt;99.5% Large (4 mos)</span> •
+              <span>Baseline (77 mos)</span>
+            </div>
           </div>
-          <div id="monthReadout" class="card-alt mono tabular" style="padding:6px 10px; font-size:11.5px">Hover timeline to inspect any month</div>
+          <div id="monthReadout" class="card-alt mono tabular" style="padding:6px 10px; font-size:11.5px">Hover any month on the timeline</div>
         </div>
         <div id="monthlyTimelineSvg" class="svg-scroll"></div>
       </div>
 
+      <!-- 4-Bucket Side-by-Side 6-Question Deep Dive Matrix -->
       <div class="card">
         <div class="card-head">
           <div>
-            <div class="card-title">Anomaly Cohort Deep Dive — All 6 Hypothesis Questions Verified</div>
-            <div class="card-sub">Compare Low-TKB30 anomaly cohorts against peer vintages across all 6 borrower &amp; loan checks</div>
+            <div class="card-title">Deep Dive Cohort Profiling — All 6 Hypothesis Questions (Monthly 4-Bucket vs. Yearly)</div>
+            <div class="card-sub">Direct side-by-side comparison of Low TKB30 (&lt;95%), Sudden Drop Anomaly, High TKB30 (&gt;99.5% Large) &amp; 77-Month Baseline</div>
           </div>
-          <div class="seg-btns">
-            <button data-comp="y1214" class="comp-btn btn btn-primary">2012–2014 vs. 2015–2019</button>
-            <button data-comp="y2012" class="comp-btn btn btn-surface">2012 vs. 2013–2019</button>
-            <button data-comp="m1404" class="comp-btn btn btn-surface">Apr 2014 vs. Others</button>
+          <div class="seg-btns no-print">
+            <button data-dd="monthly4" class="dd-btn btn btn-primary">Monthly 4-Bucket Matrix (Primary)</button>
+            <button data-dd="yearly1214" class="dd-btn btn btn-surface">Yearly: 2012–2014 vs. 2015–2019</button>
           </div>
         </div>
-        <div id="compSummary" class="card-alt card-mint" style="margin-bottom:12px"></div>
-        <div id="compGrid" class="grid-3"></div>
+
+        <div id="ddMonthlyView">
+          <div class="table-wrap">
+            <table class="tabular">
+              <thead>
+                <tr>
+                  <th>Deep-Dive Hypothesis Question</th>
+                  <th style="color:var(--error)">Low TKB30 (&lt;95%)<br><span style="font-weight:500">6 Mos • 94.12% TKB30</span></th>
+                  <th style="color:var(--warning)">Sudden Drop Anomaly<br><span style="font-weight:500">18-07, 19-04 • 97.64%</span></th>
+                  <th style="color:var(--success)">High TKB30 (&gt;99.5% Lrg)<br><span style="font-weight:500">4 Mos • 99.71% TKB30</span></th>
+                  <th>Other Cohorts (Base)<br><span style="font-weight:500">77 Mos • 97.99% TKB30</span></th>
+                  <th>Diagnosis &amp; Verdict</th>
+                </tr>
+              </thead>
+              <tbody id="monthlyMatrixBody"></tbody>
+            </table>
+          </div>
+          <div class="grid-2" style="margin-top:12px">
+            <div class="card-alt" style="border-left:4px solid var(--error)">
+              <div style="font-weight:700; color:var(--error); margin-bottom:4px">Diagnosis 1 — Structural Credit Risk in Low TKB30 (&lt;95%)</div>
+              <div style="color:var(--text-body); font-size:12px">The 6 months below 95% (<code>14-04, 13-05, 13-10, 12-12, 14-01, 12-11</code>; 94.12% combined) are unambiguously driven by <strong>pricing/credit mix</strong> (16.97% avg / 17.34% wtd APR, 45.7% Grades D–G, 87.7% 60-month term), <strong>debt consolidation</strong> (+9.43 pp at 64.88%), <strong>lower income</strong> ($75.3K vs $80.9K), and <strong>lower outright OWN</strong> (8.17% vs 11.69%)—<em>not</em> employment length (longer at 6.78 yrs) or state concentration (38.5% vs 41.3%).</div>
+            </div>
+            <div class="card-alt" style="border-left:4px solid var(--warning)">
+              <div style="font-weight:700; color:var(--warning); margin-bottom:4px">Diagnosis 2 — Quarter-Boundary Cliff in Sudden Drop Anomaly (18-07 &amp; 19-04)</div>
+              <div style="color:var(--text-body); font-size:12px"><code>18-07</code> (−2.34 pp from <code>18-06</code>) and <code>19-04</code> (−1.89 pp from <code>19-03</code>) have <strong>nearly identical borrower profiles</strong> to the <code>99.71%</code> High TKB30 cohorts right before them (Income $83.1K vs $82.2K; APR 12.77% vs 12.68%; Emp 5.83 vs 5.80 yrs; Top-5 states 41.1% vs 41.8%). Because both cliffs hit immediately at <strong>quarter boundaries (Q2→Q3 2018 &amp; Q1→Q2 2019)</strong>, Risk Management should audit underwriting cutoff shifts, marketing channel changes, and servicing/reporting batch cutoffs at those dates.</div>
+            </div>
+          </div>
+        </div>
+
+        <div id="ddYearlyView" style="display:none">
+          <div class="card-alt card-mint" style="margin-bottom:10px">
+            <strong>Yearly Benchmark:</strong> Early Vintages <strong>2012–2014</strong> (9,496 loans • $155.28M OS • <strong style="color:var(--error)">96.62% TKB30</strong>) vs. <strong>2015–2019</strong> (166,591 loans • $2.646B OS • <strong style="color:var(--success)">98.19% TKB30</strong>)
+          </div>
+          <div id="yearlyCardsGrid" class="grid-3"></div>
+        </div>
       </div>
 
+      <!-- Full 89-Month Searchable & Filterable Table + Yearly Toggle -->
       <div class="card">
         <div class="card-head">
-          <div class="card-title">Complete Yearly Cohort Scorecard (2012–2019)</div>
+          <div>
+            <div id="cohortTblTitle" class="card-title">Complete 89-Month Cohort Scorecard (with MoM Δ TKB30 &amp; Bucket Classification)</div>
+            <div class="card-sub">Filter by monthly cohort bucket, search year-month, or sort by lowest TKB30 / sharpest MoM drop</div>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center" class="no-print">
+            <div class="seg-btns">
+              <button id="btnTblMonthly" class="btn btn-primary" type="button">89 Monthly Cohorts</button>
+              <button id="btnTblYearly" class="btn btn-surface" type="button">8 Yearly Cohorts</button>
+            </div>
+            <span id="monthlyTblCtrls" style="display:inline-flex; flex-wrap:wrap; gap:6px">
+              <input id="mSearch" class="input-ctrl" type="text" placeholder="Filter (e.g. 2018, 14-04)" style="width:155px" />
+              <select id="mBucketFilter" class="input-ctrl">
+                <option value="ALL">All 4 Buckets (89)</option>
+                <option value="LOW_95">Low TKB30 &lt;95% (6)</option>
+                <option value="DROP">Sudden Drop (2)</option>
+                <option value="HIGH_995">High &gt;99.5% Large (4)</option>
+                <option value="OTHER">Other Baseline (77)</option>
+              </select>
+              <select id="mSort" class="input-ctrl">
+                <option value="ym_desc">Sort: Newest Month</option>
+                <option value="ym_asc">Sort: Oldest Month</option>
+                <option value="tkb_asc">Sort: Lowest TKB30</option>
+                <option value="tkb_desc">Sort: Highest TKB30</option>
+                <option value="mom_asc">Sort: Sharpest MoM Drop</option>
+                <option value="os_desc">Sort: Highest OS</option>
+              </select>
+            </span>
+          </div>
         </div>
-        <div class="table-wrap">
+
+        <div id="monthlyTableWrap" class="table-wrap">
+          <table class="tabular">
+            <thead>
+              <tr>
+                <th>Cohort Month</th>
+                <th>Bucket</th>
+                <th class="r">Customers</th>
+                <th class="r">OS ($)</th>
+                <th class="r">ENR ($)</th>
+                <th class="r">DPD &gt; 30 ($)</th>
+                <th class="r">TKB30</th>
+                <th class="r">MoM Δ (pp)</th>
+                <th class="r">60-Mo %</th>
+                <th class="r">D–G %</th>
+                <th class="r">Wtd APR</th>
+              </tr>
+            </thead>
+            <tbody id="monthlyTableBody"></tbody>
+          </table>
+        </div>
+
+        <div id="yearlyTableWrap" class="table-wrap" style="display:none">
           <table class="tabular">
             <thead>
               <tr>
@@ -582,7 +676,7 @@
                 <span id="valCure" class="mono" style="color:var(--success)">20%</span>
               </div>
               <input id="slCure" type="range" min="0" max="50" step="5" value="20" />
-              <div class="card-sub">Targeted workouts on delinquent OS (prioritizing 2017's $13.47M)</div>
+              <div class="card-sub">Targeted workouts on delinquent OS (incl. 18-07 / 19-04 cliffs &amp; 2017 book)</div>
             </div>
           </div>
 
@@ -619,11 +713,11 @@
             </div>
 
             <div class="card-alt card-mint">
-              <div style="font-weight:700; color:var(--navy); margin-bottom:8px">4-Pillar Loan Underwriting Action Plan</div>
+              <div style="font-weight:700; color:var(--navy); margin-bottom:8px">4-Pillar Loan Underwriting &amp; Monthly Governance Plan</div>
               <div class="grid-2" style="gap:8px; font-size:12px">
                 <div class="card" style="padding:10px"><strong>1. Grade E–G &amp; 20%+ APR Cap:</strong> Restrict 60m terms on D–G; require Joint App co-borrower above 20% APR.</div>
                 <div class="card" style="padding:10px"><strong>2. Debt Consol &amp; Renter DTI:</strong> Direct creditor disbursement + strict DTI ≤35% on RENT + &lt;$40K income.</div>
-                <div class="card" style="padding:10px"><strong>3. Universal API Verification:</strong> Replace risk-triggered manual checks (97.34%) with universal payroll/bank APIs.</div>
+                <div class="card" style="padding:10px"><strong>3. Quarter-Boundary Cliff Audit:</strong> Investigate servicing/cutoff shifts behind 18-07 (−2.34 pp) &amp; 19-04 (−1.89 pp) drops; trigger auto-alerts on MoM Δ ≤ −1.0 pp.</div>
                 <div class="card" style="padding:10px"><strong>4. Direct Pay &amp; Numeric DPD:</strong> Pause Direct Pay (94.15% TKB30) &amp; capture daily numeric DPD for true TKB90/ENR.</div>
               </div>
             </div>
@@ -633,12 +727,12 @@
     </section>
 
     <footer>
-      RevoFin Loan Portfolio Risk &amp; Executive Control Tower • Powered by Verified BigQuery Active Portfolio Data (n = 176,087) • Zero-Dependency Standalone index.html
+      RevoFin Loan Portfolio Risk &amp; Executive Control Tower • Monthly (4 Buckets • 89 Cohorts) &amp; Yearly (2012–2019) • Verified BigQuery Data (n = 176,087) • Standalone index.html
     </footer>
   </div>
 
   <script>
-    const RAW = {"cube":[[2012,"60m","A","MORTGAGE",1,12800,0,0,0,0,1139.2],[2012,"60m","A","OWN",2,33375,0,0,0,0,2866.62],[2012,"60m","B","MORTGAGE",7,108100,0,0,0,0,13339.82],[2012,"60m","B","OWN",1,17500,0,0,0,0,2121.0],[2012,"60m","B","RENT",7,149200,0,0,0,0,19806.14],[2012,"60m","C","MORTGAGE",18,396375,0,25000,25000,0,62281.43],[2012,"60m","C","OWN",1,6500,0,0,0,0,1058.85],[2012,"60m","C","RENT",7,118200,0,0,0,0,19090.14],[2012,"60m","D","MORTGAGE",12,292175,0,0,25000,0,55572.71],[2012,"60m","D","OWN",5,109825,0,0,0,20500,21154.96],[2012,"60m","D","RENT",7,115650,0,0,0,0,22331.1],[2012,"60m","E","MORTGAGE",16,440400,0,0,0,0,94119.87],[2012,"60m","E","OWN",2,44425,0,0,0,0,9519.88],[2012,"60m","E","RENT",12,222875,0,15725,0,0,47736.62],[2012,"60m","F","MORTGAGE",4,83000,0,38000,0,0,19660.9],[2012,"60m","F","OWN",1,24000,0,0,0,0,5587.2],[2012,"60m","F","RENT",7,138775,0,9300,0,0,32489.33],[2012,"60m","G","MORTGAGE",1,25000,0,0,0,0,6207.5],[2012,"60m","G","RENT",1,8000,0,0,0,0,1976.0],[2013,"60m","A","MORTGAGE",22,412575,0,0,16000,0,36796.18],[2013,"60m","A","RENT",2,48000,0,24000,0,0,4356.0],[2013,"60m","B","MORTGAGE",118,2434450,0,40000,21000,0,288907.78],[2013,"60m","B","OWN",13,260850,0,0,0,0,30533.34],[2013,"60m","B","RENT",23,466700,0,0,0,0,54846.37],[2013,"60m","C","MORTGAGE",344,6924025,0,110800,76100,30600,1092696.53],[2013,"60m","C","OWN",37,643200,0,0,18000,0,102147.82],[2013,"60m","C","RENT",123,2178125,0,48500,16200,47375,347057.52],[2013,"60m","D","MORTGAGE",127,2875575,0,99325,17500,49000,531698.62],[2013,"60m","D","OWN",21,391075,0,29100,0,0,72206.33],[2013,"60m","D","RENT",62,1092775,0,23425,15000,0,203771.52],[2013,"60m","E","MORTGAGE",88,2267900,0,201700,151925,0,490408.23],[2013,"60m","E","OWN",13,247300,0,0,0,0,54230.43],[2013,"60m","E","RENT",63,1303925,0,18800,40000,30025,284723.78],[2013,"60m","F","MORTGAGE",38,951050,0,35000,62050,0,225959.77],[2013,"60m","F","OWN",7,134800,0,0,0,0,32541.16],[2013,"60m","F","RENT",49,930625,0,35000,19200,14000,223680.88],[2013,"60m","G","MORTGAGE",7,191350,0,30000,0,0,48376.53],[2013,"60m","G","OWN",1,10000,0,0,0,0,2599.0],[2013,"60m","G","RENT",11,221775,35000,49000,33950,0,56127.3],[2014,"36m","A","MORTGAGE",640,10127275,0,175375,39300,20000,734059.99],[2014,"36m","A","OWN",121,1618350,0,0,0,0,118789.59],[2014,"36m","A","RENT",392,5105875,0,105200,69100,0,370078.24],[2014,"36m","B","MORTGAGE",695,9799050,0,249750,166750,112000,1046980.55],[2014,"36m","B","OWN",171,2012150,0,128250,17700,0,220142.29],[2014,"36m","B","RENT",660,7406350,0,197475,182500,85750,809444.07],[2014,"36m","C","MORTGAGE",492,6185850,0,362575,161000,28550,855343.15],[2014,"36m","C","OWN",107,1246625,0,6450,18000,12525,171740.82],[2014,"36m","C","RENT",599,6143475,0,175250,142150,70775,846529.77],[2014,"36m","D","MORTGAGE",204,2413275,0,113625,129175,32500,400276.2],[2014,"36m","D","OWN",74,727850,0,25825,7200,5000,120427.97],[2014,"36m","D","RENT",304,3154825,0,144425,115250,93125,525902.86],[2014,"36m","E","MORTGAGE",70,888675,0,21975,5000,9525,177127.35],[2014,"36m","E","OWN",16,128525,0,0,0,0,26335.07],[2014,"36m","E","RENT",97,856225,13925,32900,28050,0,170945.61],[2014,"36m","F","MORTGAGE",18,123400,0,0,10750,32600,30203.69],[2014,"36m","F","OWN",6,48225,0,0,0,0,11787.91],[2014,"36m","F","RENT",28,186325,0,19525,0,0,45557.82],[2014,"36m","G","MORTGAGE",2,38600,0,0,0,0,9969.3],[2014,"36m","G","RENT",1,26000,0,0,0,0,6715.8],[2014,"60m","A","MORTGAGE",46,860050,0,0,0,0,70671.39],[2014,"60m","A","OWN",7,132700,0,0,0,0,11037.53],[2014,"60m","A","RENT",5,76000,0,0,0,0,6344.4],[2014,"60m","B","MORTGAGE",331,7086525,0,63975,43000,54000,797151.28],[2014,"60m","B","OWN",40,852875,0,30000,0,20000,92986.5],[2014,"60m","B","RENT",118,2161225,0,48000,33900,0,240067.28],[2014,"60m","C","MORTGAGE",706,14594900,0,434050,169800,91100,2078672.26],[2014,"60m","C","OWN",91,1755175,0,86600,34000,18000,251883.01],[2014,"60m","C","RENT",389,6946600,0,254000,79175,79800,992317.86],[2014,"60m","D","MORTGAGE",600,12883850,0,500000,149950,89450,2204740.63],[2014,"60m","D","OWN",99,1893025,0,47000,58200,40000,324352.97],[2014,"60m","D","RENT",351,6587100,0,309200,121500,15000,1129419.4],[2014,"60m","E","MORTGAGE",302,6491025,0,303300,187375,35000,1315562.51],[2014,"60m","E","OWN",45,805525,0,83050,0,0,165579.39],[2014,"60m","E","RENT",186,3610675,0,199250,53625,25000,729776.05],[2014,"60m","F","MORTGAGE",71,1523875,0,88800,76875,12000,367799.02],[2014,"60m","F","OWN",20,380725,0,0,0,5000,87434.13],[2014,"60m","F","RENT",55,955400,0,93700,15275,10000,231665.15],[2014,"60m","G","MORTGAGE",29,578175,0,52275,11975,12550,149628.67],[2014,"60m","G","OWN",6,106600,0,0,0,0,27563.05],[2014,"60m","G","RENT",21,428425,0,57500,0,0,110779.19],[2015,"36m","C","MORTGAGE",1,23925,0,23925,0,0,3036.08],[2015,"36m","D","MORTGAGE",1,15000,0,15000,0,0,2311.5],[2015,"60m","A","MORTGAGE",116,2366550,0,0,0,0,185446.62],[2015,"60m","A","OWN",25,475425,0,25000,26000,0,37193.93],[2015,"60m","A","RENT",26,430000,0,0,0,0,33819.24],[2015,"60m","B","MORTGAGE",619,13045650,0,176700,71000,16000,1317699.87],[2015,"60m","B","OWN",107,2163775,0,27600,30000,0,214434.49],[2015,"60m","B","RENT",290,5540050,0,86200,36600,60000,564210.88],[2015,"60m","C","MORTGAGE",803,16920575,0,317850,189075,140000,2250290.77],[2015,"60m","C","OWN",161,3121150,0,34000,83900,0,417008.24],[2015,"60m","C","RENT",510,9482650,0,432175,114000,80000,1273966.85],[2015,"60m","D","MORTGAGE",411,8700000,0,170025,130925,116000,1460582.26],[2015,"60m","D","OWN",75,1428925,0,44000,15000,17500,239905.51],[2015,"60m","D","RENT",320,5983950,0,226150,54200,28000,1003759.6],[2015,"60m","E","MORTGAGE",297,6329575,0,156950,140450,77850,1218767.79],[2015,"60m","E","OWN",66,1325750,0,106200,0,0,256894.46],[2015,"60m","E","RENT",232,4409875,0,220075,129775,74150,850321.95],[2015,"60m","F","MORTGAGE",70,1552600,0,67400,41375,56475,367641.58],[2015,"60m","F","OWN",14,278100,0,0,0,0,66943.87],[2015,"60m","F","RENT",43,803425,0,34775,0,0,190046.33],[2015,"60m","G","MORTGAGE",6,156900,0,0,0,0,40880.73],[2015,"60m","G","OWN",2,39075,0,27600,0,0,10442.47],[2015,"60m","G","RENT",13,231975,0,11225,0,0,61472.78],[2016,"36m","A","MORTGAGE",3384,50156775,0,292675,292650,66200,3365902.17],[2016,"36m","A","OWN",713,9943425,0,78250,31200,0,682096.12],[2016,"36m","A","RENT",1766,21522975,11900,43100,119000,37700,1480505.03],[2016,"36m","B","MORTGAGE",4573,61457125,0,698750,514350,153500,6239133.05],[2016,"36m","B","OTHER",6,107650,0,0,0,0,11944.99],[2016,"36m","B","OWN",1148,13563000,0,221875,175300,17000,1382405.63],[2016,"36m","B","RENT",4373,47087750,0,952500,428925,282350,4857771.44],[2016,"36m","C","MORTGAGE",3147,44497550,35000,1187375,638975,350675,6109970.3],[2016,"36m","C","OTHER",3,56825,0,0,0,0,7440.69],[2016,"36m","C","OWN",988,11507825,25000,237700,261775,114200,1578836.68],[2016,"36m","C","RENT",3659,39682025,7300,1020700,550550,221225,5438560.99],[2016,"36m","D","MORTGAGE",1152,17623300,0,845750,263075,154650,3188912.27],[2016,"36m","D","OWN",453,5923325,4200,237825,127800,35000,1068617.41],[2016,"36m","D","RENT",1383,16823950,4000,667675,312400,227650,3048320.11],[2016,"36m","E","MORTGAGE",268,4150750,0,236800,129950,35000,937259.43],[2016,"36m","E","OTHER",1,3850,0,0,0,0,962.12],[2016,"36m","E","OWN",124,1600450,0,67200,47950,72550,358931.44],[2016,"36m","E","RENT",433,4882225,15000,263350,173500,95825,1107705.76],[2016,"36m","F","MORTGAGE",54,932850,0,117100,97050,0,237404.8],[2016,"36m","F","OWN",24,237075,0,10925,0,0,63084.5],[2016,"36m","F","RENT",78,774150,0,84950,23100,40450,199309.71],[2016,"36m","G","MORTGAGE",11,178025,0,33700,0,0,52412.65],[2016,"36m","G","OWN",6,50500,22075,22075,0,0,14493.91],[2016,"36m","G","RENT",30,324650,0,22950,7000,0,93767.09],[2016,"60m","A","MORTGAGE",276,5710425,0,29100,0,19200,436540.94],[2016,"60m","A","OWN",36,662900,0,0,0,0,50457.11],[2016,"60m","A","RENT",67,1254775,0,0,0,10000,95946.79],[2016,"60m","B","MORTGAGE",1134,24439150,0,126000,130400,59475,2476658.98],[2016,"60m","B","OWN",213,4436075,0,139000,0,24000,445785.2],[2016,"60m","B","RENT",412,8026875,0,109750,33000,60000,824278.51],[2016,"60m","C","MORTGAGE",2119,44654550,0,617750,430350,174000,6246007.95],[2016,"60m","C","OTHER",2,40000,0,0,0,0,5996.0],[2016,"60m","C","OWN",323,6459725,0,80000,73000,16000,909223.47],[2016,"60m","C","RENT",1151,21438075,0,354400,92000,43200,3008303.23],[2016,"60m","D","MORTGAGE",1068,22635600,0,688825,426025,121800,4192552.9],[2016,"60m","D","OWN",181,3759750,0,152000,35000,43675,701516.07],[2016,"60m","D","RENT",668,12484875,0,522725,294450,153425,2322522.0],[2016,"60m","E","MORTGAGE",639,14167000,0,894300,421425,186400,3209882.95],[2016,"60m","E","OWN",130,2606100,0,54925,20000,30000,588768.4],[2016,"60m","E","RENT",460,8915700,0,722800,140700,68075,2026027.39],[2016,"60m","F","MORTGAGE",231,5112600,0,211050,155875,119500,1321815.57],[2016,"60m","F","OWN",68,1376250,0,125150,35000,0,361485.09],[2016,"60m","F","RENT",232,4777950,20875,589600,198075,64275,1241915.37],[2016,"60m","G","MORTGAGE",61,1461600,0,189575,12000,30000,425064.18],[2016,"60m","G","OWN",20,407875,0,68400,0,15775,116233.43],[2016,"60m","G","RENT",72,1298400,0,130425,114600,0,376358.57],[2017,"36m","A","MORTGAGE",3271,49909275,0,185200,287100,129975,3417026.34],[2017,"36m","A","OTHER",4,62000,0,0,0,0,3857.7],[2017,"36m","A","OWN",697,9106075,0,50000,66400,37000,624918.79],[2017,"36m","A","RENT",1869,22624775,0,188400,100600,31200,1597603.61],[2017,"36m","B","MORTGAGE",3501,48187200,0,866375,515150,193825,5060862.39],[2017,"36m","B","OTHER",2,10500,0,3000,0,0,1181.55],[2017,"36m","B","OWN",975,10796325,0,308300,198400,107000,1140090.72],[2017,"36m","B","RENT",3394,37419075,0,832200,501775,242875,3955481.52],[2017,"36m","C","MORTGAGE",2401,32404650,0,893250,750875,210625,4570246.74],[2017,"36m","C","OTHER",4,83000,0,0,0,0,11721.7],[2017,"36m","C","OWN",788,9110400,0,389800,128575,78000,1292629.78],[2017,"36m","C","RENT",2933,31329425,0,1262450,724075,183000,4450627.68],[2017,"36m","D","MORTGAGE",809,11427550,0,911025,403000,181175,2146567.74],[2017,"36m","D","OWN",321,3604725,0,137475,98150,70800,676302.11],[2017,"36m","D","RENT",1094,12332325,0,663000,348625,197600,2311405.78],[2017,"36m","E","MORTGAGE",214,3386075,0,278925,212600,134725,834562.61],[2017,"36m","E","OWN",62,751650,0,57900,8000,5775,183075.69],[2017,"36m","E","RENT",293,3367275,0,209350,104500,80500,820254.07],[2017,"36m","F","MORTGAGE",23,370850,0,15500,0,0,110098.17],[2017,"36m","F","OWN",6,64550,0,0,0,0,19516.51],[2017,"36m","F","RENT",49,510150,0,70175,11600,0,153688.36],[2017,"36m","G","MORTGAGE",16,389675,0,58700,18400,0,120466.22],[2017,"36m","G","OWN",4,55875,0,19000,0,0,17244.55],[2017,"36m","G","RENT",14,173275,0,0,0,0,53544.7],[2017,"60m","A","MORTGAGE",166,3627725,0,25000,10000,0,280833.82],[2017,"60m","A","OWN",21,445300,0,0,0,0,34395.17],[2017,"60m","A","RENT",36,838400,0,0,0,0,65779.42],[2017,"60m","B","MORTGAGE",1310,30342300,0,317950,398000,146000,3193521.21],[2017,"60m","B","OWN",219,4598025,0,187525,95725,21000,488165.08],[2017,"60m","B","RENT",505,10467850,0,172000,158200,24000,1106294.96],[2017,"60m","C","MORTGAGE",2597,57584150,0,1207750,699375,307000,8222829.0],[2017,"60m","C","OTHER",5,112000,0,0,0,0,15329.4],[2017,"60m","C","OWN",403,7994550,0,199925,156200,137000,1148477.02],[2017,"60m","C","RENT",1374,26149250,0,783100,212775,215500,3774407.12],[2017,"60m","D","MORTGAGE",892,19094300,0,750250,496450,73300,3567938.12],[2017,"60m","D","OWN",151,3077650,0,74750,93000,0,576959.76],[2017,"60m","D","RENT",645,12267575,0,698750,274200,117150,2327918.1],[2017,"60m","E","MORTGAGE",339,7298100,0,557400,133625,53000,1805620.06],[2017,"60m","E","OWN",74,1483225,0,107025,46500,34925,370637.61],[2017,"60m","E","RENT",286,5403400,0,401350,185275,106150,1348287.91],[2017,"60m","F","MORTGAGE",121,2711300,0,250225,20750,98725,807431.5],[2017,"60m","F","OWN",29,629675,0,21000,44500,22000,189024.08],[2017,"60m","F","RENT",109,1984675,0,97850,103900,50350,589635.22],[2017,"60m","G","MORTGAGE",64,1369050,0,50100,65000,74300,422617.09],[2017,"60m","G","OWN",16,331900,0,0,0,24000,102483.49],[2017,"60m","G","RENT",71,1450925,0,171900,14500,25750,448109.49],[2018,"36m","A","MORTGAGE",5759,95694675,0,290925,368300,186175,6642081.85],[2018,"36m","A","OTHER",13,133100,0,0,0,0,9615.2],[2018,"36m","A","OWN",1372,19454400,0,67700,91000,39200,1357983.79],[2018,"36m","A","RENT",4087,54579650,0,338600,99150,84800,3871676.67],[2018,"36m","B","MORTGAGE",4013,57387000,0,351600,386200,71000,6201451.58],[2018,"36m","B","OTHER",13,116400,0,12000,0,0,12768.47],[2018,"36m","B","OWN",1241,15895225,0,208900,115250,25275,1717020.36],[2018,"36m","B","RENT",4020,50100700,0,499075,213600,233700,5448198.88],[2018,"36m","C","MORTGAGE",2605,36818300,0,501800,470775,170000,5409655.99],[2018,"36m","C","OTHER",6,65900,0,0,7500,0,10557.44],[2018,"36m","C","OWN",910,11234100,1000,154200,61800,40000,1648403.0],[2018,"36m","C","RENT",3466,40795350,0,976800,464800,248575,6010012.69],[2018,"36m","D","MORTGAGE",1260,16155250,0,525375,252100,119750,3145634.47],[2018,"36m","D","OTHER",2,10200,0,0,0,0,2031.84],[2018,"36m","D","OWN",423,4774425,0,58000,60625,69000,926479.99],[2018,"36m","D","RENT",1577,17676225,0,588275,254500,227675,3449079.6],[2018,"36m","E","MORTGAGE",280,3338825,0,112775,105000,68400,826282.92],[2018,"36m","E","OTHER",2,14200,0,0,0,0,3395.55],[2018,"36m","E","OWN",112,1130675,0,74700,5000,7300,276230.43],[2018,"36m","E","RENT",384,3355425,0,98025,77000,83000,826796.76],[2018,"36m","F","MORTGAGE",5,42350,0,0,0,0,12259.94],[2018,"36m","F","OWN",4,10900,0,0,0,0,3252.05],[2018,"36m","F","RENT",18,75475,0,30175,6500,0,22686.9],[2018,"36m","G","MORTGAGE",1,1000,0,0,1000,0,308.4],[2018,"36m","G","OWN",1,1000,0,0,0,0,308.4],[2018,"36m","G","RENT",4,9100,0,0,0,0,2805.44],[2018,"60m","A","MORTGAGE",825,20746450,0,0,0,15000,1518617.6],[2018,"60m","A","OTHER",3,54500,0,0,0,0,3745.95],[2018,"60m","A","OWN",90,2187900,0,0,55000,0,161288.64],[2018,"60m","A","RENT",277,6067200,0,0,10000,0,452397.96],[2018,"60m","B","MORTGAGE",2465,58597725,0,454400,175000,107000,6432364.28],[2018,"60m","B","OTHER",1,26500,0,0,0,0,2774.55],[2018,"60m","B","OWN",402,9223550,0,115000,44400,61000,1010729.6],[2018,"60m","B","RENT",1066,23178850,0,280500,58500,0,2581619.8],[2018,"60m","C","MORTGAGE",2686,60479050,0,893950,390175,243200,8846326.82],[2018,"60m","C","OWN",505,10778600,0,83400,125000,111750,1585087.74],[2018,"60m","C","RENT",1584,32692500,0,408775,190200,102000,4842527.04],[2018,"60m","D","MORTGAGE",1471,31202300,0,755750,446000,133800,6082914.49],[2018,"60m","D","OWN",360,7180275,0,181000,37000,50600,1403227.53],[2018,"60m","D","RENT",1207,23352500,0,475575,308400,101000,4568291.65],[2018,"60m","E","MORTGAGE",387,8077625,0,359000,118800,58800,2083885.5],[2018,"60m","E","OWN",106,2096575,0,118800,31500,39000,539274.64],[2018,"60m","E","RENT",343,6727200,0,290125,82000,70000,1730170.92],[2018,"60m","F","MORTGAGE",117,2526475,0,221975,64000,44150,738596.4],[2018,"60m","F","OWN",34,698550,0,48000,0,0,205051.79],[2018,"60m","F","RENT",123,2387625,0,139000,133250,14350,702817.54],[2018,"60m","G","MORTGAGE",23,508500,0,52000,0,24000,156645.56],[2018,"60m","G","OWN",8,153525,0,11000,0,0,47270.35],[2018,"60m","G","RENT",14,351625,0,25000,0,0,108444.65],[2019,"36m","A","MORTGAGE",6664,115817800,0,402075,366800,114050,8656897.84],[2019,"36m","A","OTHER",64,838450,0,18000,0,0,62827.36],[2019,"36m","A","OWN",1571,22912950,0,108525,136000,56025,1722999.72],[2019,"36m","A","RENT",4819,66217350,0,214300,218300,117175,5040660.24],[2019,"36m","B","MORTGAGE",3508,50426900,0,489750,234675,63275,5810879.65],[2019,"36m","B","OTHER",54,633775,0,0,3500,0,74112.92],[2019,"36m","B","OWN",1027,12931525,0,213225,67200,17925,1499846.59],[2019,"36m","B","RENT",3520,42796775,0,420400,181600,123900,4959896.89],[2019,"36m","C","MORTGAGE",2535,34149975,0,563050,295700,143000,5363575.74],[2019,"36m","C","OTHER",23,234625,0,6000,0,0,35664.48],[2019,"36m","C","OWN",871,10473650,0,314925,70000,56925,1663369.7],[2019,"36m","C","RENT",3045,34306225,0,840200,165425,37400,5449213.89],[2019,"36m","D","MORTGAGE",1343,18053500,0,547225,215050,113800,3849273.7],[2019,"36m","D","OTHER",15,168250,0,10000,0,20000,36469.79],[2019,"36m","D","OWN",462,5567650,0,225325,26000,0,1193090.76],[2019,"36m","D","RENT",1657,19261300,0,914600,178025,68500,4125678.53],[2019,"36m","E","MORTGAGE",96,1209200,0,4000,56600,2000,299311.83],[2019,"36m","E","OTHER",1,2950,0,0,0,0,804.47],[2019,"36m","E","OWN",21,294675,0,0,0,0,75899.41],[2019,"36m","E","RENT",93,859125,0,12200,1000,12900,211027.11],[2019,"36m","F","MORTGAGE",1,30000,0,0,0,0,8907.0],[2019,"36m","F","OWN",2,26000,0,0,0,0,7729.0],[2019,"36m","F","RENT",2,2000,0,0,0,0,595.2],[2019,"60m","A","MORTGAGE",1266,31884075,0,34000,73075,29000,2655321.71],[2019,"60m","A","OTHER",12,261150,0,0,0,0,21468.78],[2019,"60m","A","OWN",139,3183175,0,0,0,0,266403.24],[2019,"60m","A","RENT",529,11767350,0,31000,0,55000,984422.5],[2019,"60m","B","MORTGAGE",3544,85593350,0,380000,439525,106800,10122457.52],[2019,"60m","B","OTHER",31,650100,0,25000,10000,0,77072.56],[2019,"60m","B","OWN",569,12417300,0,115500,76275,54225,1475535.96],[2019,"60m","B","RENT",1736,37549175,0,285325,127000,76200,4492797.58],[2019,"60m","C","MORTGAGE",2559,57889725,0,636100,310150,53925,8992635.5],[2019,"60m","C","OTHER",19,468700,0,0,0,0,72610.78],[2019,"60m","C","OWN",540,11253375,0,227150,51600,40000,1765010.0],[2019,"60m","C","RENT",1624,32311575,0,694575,239975,120375,5058357.4],[2019,"60m","D","MORTGAGE",1561,32452325,0,696625,231625,135775,6862633.28],[2019,"60m","D","OTHER",11,184350,0,0,0,0,39005.2],[2019,"60m","D","OWN",350,6721500,0,198900,113750,0,1429209.61],[2019,"60m","D","RENT",1195,22701175,0,544400,155100,129875,4832316.91],[2019,"60m","E","MORTGAGE",56,1236750,0,0,0,0,325177.63],[2019,"60m","E","OTHER",2,42600,0,0,0,0,11617.02],[2019,"60m","E","OWN",18,367175,0,0,10000,0,96621.09],[2019,"60m","E","RENT",36,707025,0,0,0,0,186938.24]],"monthly":[["2012-08",2,36500,0,0,17.1],["2012-09",26,474625,0,15725,18.4],["2012-10",22,428950,0,0,19.59],["2012-11",35,754150,0,38000,19.05],["2012-12",27,651950,0,34300,17.92],["2013-01",35,759125,0,24000,15.38],["2013-02",44,1068150,0,29100,17.44],["2013-03",54,1151075,0,0,16.9],["2013-04",58,1236050,0,36000,17.31],["2013-05",85,1864475,0,110000,18.59],["2013-06",74,1683075,0,38800,18.18],["2013-07",99,2080500,0,61000,16.84],["2013-08",134,2679525,0,0,16.59],["2013-09",148,2938825,0,127400,17.44],["2013-10",153,3006650,0,163800,17.58],["2013-11",123,2427400,0,41050,17.88],["2013-12",162,3091225,35000,113500,17.78],["2014-01",184,3516725,0,180600,17.52],["2014-02",197,3850425,0,169300,17.52],["2014-03",185,3604250,0,73975,17.04],["2014-04",336,5860375,0,393975,16.44],["2014-05",690,10650650,0,244550,14.58],["2014-06",694,10627475,0,379400,14.17],["2014-07",1131,17358650,0,650450,14.28],["2014-08",772,11861350,13925,502650,14.2],["2014-09",503,7839225,0,327800,13.11],["2014-10",1744,26762850,0,724625,13.15],["2014-11",1232,18540550,0,472150,12.85],["2014-12",547,8474850,0,289825,12.55],["2015-01",237,4852200,0,10000,14.82],["2015-02",208,4261850,0,107425,14.76],["2015-03",224,4439150,0,78575,14.75],["2015-04",344,6898350,0,133000,14.1],["2015-05",294,5859200,0,190675,14.37],["2015-06",305,5952625,0,253650,14.42],["2015-07",441,8850575,0,152300,14.18],["2015-08",396,8221400,0,282825,14.27],["2015-09",290,5802375,0,92250,14.25],["2015-10",539,10960725,0,316000,14.09],["2015-11",436,8771200,0,127100,13.58],["2015-12",494,9955250,0,459050,14.07],["2016-01",2478,40162300,35000,1379750,12.47],["2016-02",3128,48446675,0,1813000,12.63],["2016-03",5171,79694550,77150,2381725,12.28],["2016-04",2984,43683050,4000,1127175,12.31],["2016-05",2368,35247925,29200,793750,12.38],["2016-06",2777,40888750,0,976000,12.69],["2016-07",3032,42420375,0,1238000,14.17],["2016-08",3148,44734450,0,1046650,14.28],["2016-09",2554,36119825,0,899650,14.29],["2016-10",3019,42883375,0,532775,13.88],["2016-11",3236,46687250,0,493675,14.12],["2016-12",3445,48245750,0,466850,14.42],["2017-01",1402,21666000,0,564025,13.69],["2017-02",1277,19464350,0,643425,13.11],["2017-03",1806,27749950,0,901775,13.05],["2017-04",2153,31905250,0,968750,13.26],["2017-05",2727,40348450,0,1539350,13.19],["2017-06",2853,41990800,0,1169475,13.33],["2017-07",3027,43968500,0,1322025,13.52],["2017-08",3414,50536775,0,1464700,13.44],["2017-09",3287,50286325,0,1414075,13.84],["2017-10",3237,49524325,0,1141400,13.16],["2017-11",3648,56318775,0,1317825,12.87],["2017-12",3346,52978500,0,1027050,12.67],["2018-01",3298,55002500,0,569000,12.32],["2018-02",2970,50022925,0,772500,12.65],["2018-03",3631,59158300,0,768350,12.47],["2018-04",4018,64252750,0,692975,12.57],["2018-05",4434,69891950,0,322900,12.67],["2018-06",4054,64157875,0,194000,12.55],["2018-07",3721,60287025,0,1590450,12.91],["2018-08",4025,64238000,0,1279900,12.89],["2018-09",3619,60138800,0,1046150,12.68],["2018-10",4141,67606150,0,1143050,12.49],["2018-11",3941,62479150,0,1053375,13.14],["2018-12",3823,60930025,1000,369525,12.86],["2019-01",4111,68287050,0,359050,12.3],["2019-02",3687,62298975,0,92600,12.71],["2019-03",3469,58190350,0,124100,12.87],["2019-04",3617,62688950,0,1316675,12.44],["2019-05",4018,67677500,0,1111475,12.62],["2019-06",3496,58440825,0,1011050,12.51],["2019-07",4510,74529300,0,1249975,12.84],["2019-08",4304,71353675,0,926775,12.57],["2019-09",4024,67354825,0,1077500,12.75],["2019-10",4256,70114100,0,833500,12.83],["2019-11",3660,59483400,0,605975,12.97],["2019-12",4039,66437650,0,463700,12.98]],"states":[["CA","West",23206,379147750,8377700,12.9],["TX","South",14890,244724600,4564050,12.96],["NY","Northeast",14290,223084000,4722325,13.0],["FL","South",13114,202369100,4113600,13.06],["IL","Midwest",7248,118305125,1683725,12.89],["NJ","Northeast",6456,107154800,2079875,13.02],["GA","South",5854,94741250,1485275,13.28],["OH","Midwest",6011,92547375,1371700,13.28],["PA","Northeast",5883,91365325,1396175,13.03],["VA","South",4743,81122575,1521600,12.9],["NC","South",4848,75880700,1759875,13.22],["MD","South",4181,69707675,1169800,13.21],["MI","Midwest",4491,66642650,1249000,13.25],["MA","Northeast",4022,65245500,1167575,12.8],["AZ","West",4179,63686150,1198550,13.06],["CO","West",3614,57116250,1077350,12.73],["WA","West",3515,57095100,831925,13.08],["CT","Northeast",2963,47762800,790625,12.99],["IN","Midwest",3070,47543525,993325,13.14],["MN","Midwest",3049,47454000,979550,12.96],["TN","South",2978,46640700,764475,13.35],["MO","Midwest",2828,43314175,952875,12.92],["NV","West",2526,38875050,848300,13.26],["WI","Midwest",2393,37333925,535050,12.79],["SC","South",2294,35885700,668950,13.45],["OR","West",2116,32559125,489050,12.9],["LA","South",1948,30883525,793250,13.19],["AL","South",1979,30492150,545125,13.62],["OK","South",1636,26629275,536625,13.52],["KY","South",1692,25613675,394425,13.38],["KS","Midwest",1433,22594300,385975,13.19],["AR","South",1307,19641150,603250,13.27],["UT","West",1050,16797250,234600,12.75],["MS","South",1049,16076775,387850,13.57],["NM","West",877,14146050,238800,13.32],["NH","Northeast",877,14056475,164025,12.87],["HI","West",765,13161350,275425,13.98],["WV","South",742,11932700,118075,13.38],["RI","Northeast",785,11339975,176725,13.17],["NE","Midwest",785,11323725,208725,13.21],["ID","West",534,8317925,149800,13.26],["DE","South",509,8008575,58300,13.22],["ME","Northeast",525,7917675,104275,12.91],["MT","West",517,7540725,165500,13.15],["AK","West",399,7232150,254250,13.36],["DC","South",390,6599625,70000,12.19],["VT","Northeast",417,5950225,76225,13.59],["WY","West",364,5937900,98775,13.05],["SD","Midwest",386,5928925,136200,13.21],["ND","Midwest",359,5651825,73750,13.29]],"purposes":[["debt_consolidation",97117,1651479475,33878050,13.52],["credit_card",43263,689543500,9219300,11.78],["home_improvement",11683,178230450,3071500,12.63],["other",11153,123048900,2659500,14.1],["major_purchase",3703,50522075,1349175,13.19],["small_business",1677,29547450,778950,14.12],["medical",2130,21697050,367575,13.32],["house",1282,20641125,763775,13.49],["car",1684,16794350,227000,12.51],["moving",1057,9821150,339875,14.51],["vacation",1238,8512125,340350,13.56],["renewable_energy",93,1098500,47200,14.95],["wedding",7,142700,0,21.36]],"income":[["<$40k",26027,250487225,5458425,14.3],["$40k-$75k",73769,1008247700,20661400,13.63],["$75k-$120k",48753,901479825,16445850,12.86],["$120k+",27538,640864100,10476575,11.94]],"verif":[["Source Verified",68948,1118724750,21509000,13.05],["Not Verified",68851,976008900,12750250,11.97],["Verified",38288,706345200,18783000,14.57]],"emp":[["10+ years",57305,977154250,16251875,13.02],["4-9 years",47110,747942675,14619075,13.11],["1-3 years",41231,628967225,12545075,13.09],["< 1 year",17097,276535925,5887400,12.87],["n/a",13344,170478775,3738825,13.21]],"types":[["Individual",158868,2453302100,47448250,12.97],["Joint App",16978,344577175,5406875,13.58],["Direct Pay",241,3199575,187125,19.12]],"rates":[["<10%",53428,833847100,4883800,7.72],["10%-15%",69837,1097572325,17419025,12.37],["15%-20%",36615,597791275,17184200,17.01],["20%+",16207,271868150,13555225,23.49]]};
+    const RAW = {"states":[["CA","West",23206,379147750,8377700,12.9],["TX","South",14890,244724600,4564050,12.96],["NY","Northeast",14290,223084000,4722325,13.0],["FL","South",13114,202369100,4113600,13.06],["IL","Midwest",7248,118305125,1683725,12.89],["NJ","Northeast",6456,107154800,2079875,13.02],["GA","South",5854,94741250,1485275,13.28],["OH","Midwest",6011,92547375,1371700,13.28],["PA","Northeast",5883,91365325,1396175,13.03],["VA","South",4743,81122575,1521600,12.9],["NC","South",4848,75880700,1759875,13.22],["MD","South",4181,69707675,1169800,13.21],["MI","Midwest",4491,66642650,1249000,13.25],["MA","Northeast",4022,65245500,1167575,12.8],["AZ","West",4179,63686150,1198550,13.06],["CO","West",3614,57116250,1077350,12.73],["WA","West",3515,57095100,831925,13.08],["CT","Northeast",2963,47762800,790625,12.99],["IN","Midwest",3070,47543525,993325,13.14],["MN","Midwest",3049,47454000,979550,12.96],["TN","South",2978,46640700,764475,13.35],["MO","Midwest",2828,43314175,952875,12.92],["NV","West",2526,38875050,848300,13.26],["WI","Midwest",2393,37333925,535050,12.79],["SC","South",2294,35885700,668950,13.45],["OR","West",2116,32559125,489050,12.9],["LA","South",1948,30883525,793250,13.19],["AL","South",1979,30492150,545125,13.62],["OK","South",1636,26629275,536625,13.52],["KY","South",1692,25613675,394425,13.38],["KS","Midwest",1433,22594300,385975,13.19],["AR","South",1307,19641150,603250,13.27],["UT","West",1050,16797250,234600,12.75],["MS","South",1049,16076775,387850,13.57],["NM","West",877,14146050,238800,13.32],["NH","Northeast",877,14056475,164025,12.87],["HI","West",765,13161350,275425,13.98],["WV","South",742,11932700,118075,13.38],["RI","Northeast",785,11339975,176725,13.17],["NE","Midwest",785,11323725,208725,13.21],["ID","West",534,8317925,149800,13.26],["DE","South",509,8008575,58300,13.22],["ME","Northeast",525,7917675,104275,12.91],["MT","West",517,7540725,165500,13.15],["AK","West",399,7232150,254250,13.36],["DC","South",390,6599625,70000,12.19],["VT","Northeast",417,5950225,76225,13.59],["WY","West",364,5937900,98775,13.05],["SD","Midwest",386,5928925,136200,13.21],["ND","Midwest",359,5651825,73750,13.29]],"purposes":[["debt_consolidation",97117,1651479475,33878050,13.52],["credit_card",43263,689543500,9219300,11.78],["home_improvement",11683,178230450,3071500,12.63],["other",11153,123048900,2659500,14.1],["major_purchase",3703,50522075,1349175,13.19],["small_business",1677,29547450,778950,14.12],["medical",2130,21697050,367575,13.32],["house",1282,20641125,763775,13.49],["car",1684,16794350,227000,12.51],["moving",1057,9821150,339875,14.51],["vacation",1238,8512125,340350,13.56],["renewable_energy",93,1098500,47200,14.95],["wedding",7,142700,0,21.36]],"income":[["<$40k",26027,250487225,5458425,14.3],["$40k-$75k",73769,1008247700,20661400,13.63],["$75k-$120k",48753,901479825,16445850,12.86],["$120k+",27538,640864100,10476575,11.94]],"verif":[["Source Verified",68948,1118724750,21509000,13.05],["Not Verified",68851,976008900,12750250,11.97],["Verified",38288,706345200,18783000,14.57]],"emp":[["10+ years",57305,977154250,16251875,13.02],["4-9 years",47110,747942675,14619075,13.11],["1-3 years",41231,628967225,12545075,13.09],["< 1 year",17097,276535925,5887400,12.87],["n/a",13344,170478775,3738825,13.21]],"types":[["Individual",158868,2453302100,47448250,12.97],["Joint App",16978,344577175,5406875,13.58],["Direct Pay",241,3199575,187125,19.12]],"rates":[["<10%",53428,833847100,4883800,7.72],["10%-15%",69837,1097572325,17419025,12.37],["15%-20%",36615,597791275,17184200,17.01],["20%+",16207,271868150,13555225,23.49]],"cube2":[[2012,"LOW_95","60m","A","OWN",1,23000,0,0,0,0,2047.0],[2012,"LOW_95","60m","B","MORTGAGE",4,67675,0,0,0,0,8399.81],[2012,"LOW_95","60m","B","OWN",1,17500,0,0,0,0,2121.0],[2012,"LOW_95","60m","B","RENT",2,53275,0,0,0,0,7183.05],[2012,"LOW_95","60m","C","MORTGAGE",13,294050,0,25000,25000,0,46429.27],[2012,"LOW_95","60m","C","RENT",4,82200,0,0,0,0,13558.94],[2012,"LOW_95","60m","D","MORTGAGE",10,242175,0,0,25000,0,46187.71],[2012,"LOW_95","60m","D","OWN",2,38500,0,0,0,20500,7272.75],[2012,"LOW_95","60m","D","RENT",4,63150,0,0,0,0,12135.55],[2012,"LOW_95","60m","E","MORTGAGE",10,289925,0,0,0,0,62101.61],[2012,"LOW_95","60m","E","RENT",4,98350,0,0,0,0,20947.5],[2012,"LOW_95","60m","F","MORTGAGE",4,83000,0,38000,0,0,19660.9],[2012,"LOW_95","60m","F","OWN",1,24000,0,0,0,0,5587.2],[2012,"LOW_95","60m","F","RENT",2,29300,0,9300,0,0,6821.04],[2012,"OTHER","60m","A","MORTGAGE",1,12800,0,0,0,0,1139.2],[2012,"OTHER","60m","A","OWN",1,10375,0,0,0,0,819.62],[2012,"OTHER","60m","B","MORTGAGE",3,40425,0,0,0,0,4940.01],[2012,"OTHER","60m","B","RENT",5,95925,0,0,0,0,12623.09],[2012,"OTHER","60m","C","MORTGAGE",5,102325,0,0,0,0,15852.16],[2012,"OTHER","60m","C","OWN",1,6500,0,0,0,0,1058.85],[2012,"OTHER","60m","C","RENT",3,36000,0,0,0,0,5531.2],[2012,"OTHER","60m","D","MORTGAGE",2,50000,0,0,0,0,9385.0],[2012,"OTHER","60m","D","OWN",3,71325,0,0,0,0,13882.21],[2012,"OTHER","60m","D","RENT",3,52500,0,0,0,0,10195.55],[2012,"OTHER","60m","E","MORTGAGE",6,150475,0,0,0,0,32018.26],[2012,"OTHER","60m","E","OWN",2,44425,0,0,0,0,9519.88],[2012,"OTHER","60m","E","RENT",8,124525,0,15725,0,0,26789.12],[2012,"OTHER","60m","F","RENT",5,109475,0,0,0,0,25668.29],[2012,"OTHER","60m","G","MORTGAGE",1,25000,0,0,0,0,6207.5],[2012,"OTHER","60m","G","RENT",1,8000,0,0,0,0,1976.0],[2013,"LOW_95","60m","A","MORTGAGE",4,77425,0,0,0,0,6967.82],[2013,"LOW_95","60m","B","MORTGAGE",21,410850,0,0,0,0,48044.68],[2013,"LOW_95","60m","B","OWN",3,58775,0,0,0,0,6882.87],[2013,"LOW_95","60m","B","RENT",1,14000,0,0,0,0,1678.6],[2013,"LOW_95","60m","C","MORTGAGE",81,1589125,0,79100,0,0,253526.57],[2013,"LOW_95","60m","C","OWN",9,165625,0,0,0,0,26170.82],[2013,"LOW_95","60m","C","RENT",21,331050,0,0,16200,0,52821.31],[2013,"LOW_95","60m","D","MORTGAGE",22,468625,0,29700,0,0,87004.8],[2013,"LOW_95","60m","D","OWN",3,41850,0,0,0,0,7784.56],[2013,"LOW_95","60m","D","RENT",9,162575,0,0,0,0,30859.0],[2013,"LOW_95","60m","E","MORTGAGE",20,549200,0,110000,24625,0,118801.89],[2013,"LOW_95","60m","E","OWN",5,104675,0,0,0,0,23148.53],[2013,"LOW_95","60m","E","RENT",7,146475,0,0,10000,0,32641.4],[2013,"LOW_95","60m","F","MORTGAGE",11,313750,0,0,0,0,74380.58],[2013,"LOW_95","60m","F","OWN",2,40725,0,0,0,0,9666.85],[2013,"LOW_95","60m","F","RENT",18,366400,0,25000,0,14000,87262.96],[2013,"LOW_95","60m","G","MORTGAGE",1,30000,0,30000,0,0,7410.0],[2013,"OTHER","60m","A","MORTGAGE",18,335150,0,0,16000,0,29828.35],[2013,"OTHER","60m","A","RENT",2,48000,0,24000,0,0,4356.0],[2013,"OTHER","60m","B","MORTGAGE",97,2023600,0,40000,21000,0,240863.1],[2013,"OTHER","60m","B","OWN",10,202075,0,0,0,0,23650.46],[2013,"OTHER","60m","B","RENT",22,452700,0,0,0,0,53167.77],[2013,"OTHER","60m","C","MORTGAGE",263,5334900,0,31700,76100,30600,839169.96],[2013,"OTHER","60m","C","OWN",28,477575,0,0,18000,0,75976.99],[2013,"OTHER","60m","C","RENT",102,1847075,0,48500,0,47375,294236.21],[2013,"OTHER","60m","D","MORTGAGE",105,2406950,0,69625,17500,49000,444693.82],[2013,"OTHER","60m","D","OWN",18,349225,0,29100,0,0,64421.77],[2013,"OTHER","60m","D","RENT",53,930200,0,23425,15000,0,172912.52],[2013,"OTHER","60m","E","MORTGAGE",68,1718700,0,91700,127300,0,371606.34],[2013,"OTHER","60m","E","OWN",8,142625,0,0,0,0,31081.9],[2013,"OTHER","60m","E","RENT",56,1157450,0,18800,30000,30025,252082.38],[2013,"OTHER","60m","F","MORTGAGE",27,637300,0,35000,62050,0,151579.19],[2013,"OTHER","60m","F","OWN",5,94075,0,0,0,0,22874.31],[2013,"OTHER","60m","F","RENT",31,564225,0,10000,19200,0,136417.92],[2013,"OTHER","60m","G","MORTGAGE",6,161350,0,0,0,0,40966.53],[2013,"OTHER","60m","G","OWN",1,10000,0,0,0,0,2599.0],[2013,"OTHER","60m","G","RENT",11,221775,35000,49000,33950,0,56127.3],[2014,"LOW_95","36m","A","MORTGAGE",14,215800,0,8000,0,0,15996.82],[2014,"LOW_95","36m","A","OWN",1,16000,0,0,0,0,1424.0],[2014,"LOW_95","36m","A","RENT",5,59600,0,6600,0,0,4691.6],[2014,"LOW_95","36m","B","MORTGAGE",17,225175,0,30000,28000,0,26424.78],[2014,"LOW_95","36m","B","OWN",4,46000,0,11000,0,0,5735.4],[2014,"LOW_95","36m","B","RENT",11,123250,0,14000,2000,0,15104.62],[2014,"LOW_95","36m","C","MORTGAGE",12,165775,0,23500,12675,0,24270.58],[2014,"LOW_95","36m","C","RENT",16,163050,0,0,0,32775,23714.26],[2014,"LOW_95","36m","D","MORTGAGE",6,83900,0,14400,10750,0,14757.36],[2014,"LOW_95","36m","D","RENT",8,88775,0,0,0,0,16509.04],[2014,"LOW_95","36m","E","MORTGAGE",4,54175,0,0,0,0,11383.27],[2014,"LOW_95","36m","E","RENT",2,19800,0,0,0,0,4282.54],[2014,"LOW_95","36m","F","RENT",1,18450,0,0,0,0,4610.66],[2014,"LOW_95","60m","B","MORTGAGE",18,343825,0,0,0,0,43535.35],[2014,"LOW_95","60m","B","OWN",3,54900,0,0,0,0,6949.05],[2014,"LOW_95","60m","B","RENT",4,53200,0,0,0,0,6114.68],[2014,"LOW_95","60m","C","MORTGAGE",117,2335975,0,80400,30000,0,349982.3],[2014,"LOW_95","60m","C","OWN",13,227525,0,12000,0,0,34758.83],[2014,"LOW_95","60m","C","RENT",45,728550,0,44000,15000,0,110578.8],[2014,"LOW_95","60m","D","MORTGAGE",79,1616700,0,83225,0,0,291301.2],[2014,"LOW_95","60m","D","OWN",11,187975,0,0,0,0,34967.32],[2014,"LOW_95","60m","D","RENT",47,883350,0,107475,24350,0,161810.66],[2014,"LOW_95","60m","E","MORTGAGE",39,831925,0,129575,53000,35000,177633.55],[2014,"LOW_95","60m","E","OWN",4,65750,0,0,0,0,13973.02],[2014,"LOW_95","60m","E","RENT",14,275200,0,10400,0,0,58079.8],[2014,"LOW_95","60m","F","MORTGAGE",8,174100,0,0,16950,0,41542.81],[2014,"LOW_95","60m","F","OWN",4,76700,0,0,0,0,18329.48],[2014,"LOW_95","60m","F","RENT",7,116100,0,0,0,0,28348.86],[2014,"LOW_95","60m","G","MORTGAGE",1,19950,0,0,0,0,5198.97],[2014,"LOW_95","60m","G","RENT",5,105625,0,0,0,0,27310.13],[2014,"OTHER","36m","A","MORTGAGE",626,9911475,0,167375,39300,20000,718063.17],[2014,"OTHER","36m","A","OWN",120,1602350,0,0,0,0,117365.59],[2014,"OTHER","36m","A","RENT",387,5046275,0,98600,69100,0,365386.65],[2014,"OTHER","36m","B","MORTGAGE",678,9573875,0,219750,138750,112000,1020555.77],[2014,"OTHER","36m","B","OWN",167,1966150,0,117250,17700,0,214406.89],[2014,"OTHER","36m","B","RENT",649,7283100,0,183475,180500,85750,794339.44],[2014,"OTHER","36m","C","MORTGAGE",480,6020075,0,339075,148325,28550,831072.57],[2014,"OTHER","36m","C","OWN",107,1246625,0,6450,18000,12525,171740.82],[2014,"OTHER","36m","C","RENT",583,5980425,0,175250,142150,38000,822815.5],[2014,"OTHER","36m","D","MORTGAGE",198,2329375,0,99225,118425,32500,385518.84],[2014,"OTHER","36m","D","OWN",74,727850,0,25825,7200,5000,120427.97],[2014,"OTHER","36m","D","RENT",296,3066050,0,144425,115250,93125,509393.81],[2014,"OTHER","36m","E","MORTGAGE",66,834500,0,21975,5000,9525,165744.07],[2014,"OTHER","36m","E","OWN",16,128525,0,0,0,0,26335.07],[2014,"OTHER","36m","E","RENT",95,836425,13925,32900,28050,0,166663.07],[2014,"OTHER","36m","F","MORTGAGE",18,123400,0,0,10750,32600,30203.69],[2014,"OTHER","36m","F","OWN",6,48225,0,0,0,0,11787.91],[2014,"OTHER","36m","F","RENT",27,167875,0,19525,0,0,40947.16],[2014,"OTHER","36m","G","MORTGAGE",2,38600,0,0,0,0,9969.3],[2014,"OTHER","36m","G","RENT",1,26000,0,0,0,0,6715.8],[2014,"OTHER","60m","A","MORTGAGE",46,860050,0,0,0,0,70671.39],[2014,"OTHER","60m","A","OWN",7,132700,0,0,0,0,11037.53],[2014,"OTHER","60m","A","RENT",5,76000,0,0,0,0,6344.4],[2014,"OTHER","60m","B","MORTGAGE",313,6742700,0,63975,43000,54000,753615.93],[2014,"OTHER","60m","B","OWN",37,797975,0,30000,0,20000,86037.45],[2014,"OTHER","60m","B","RENT",114,2108025,0,48000,33900,0,233952.6],[2014,"OTHER","60m","C","MORTGAGE",589,12258925,0,353650,139800,91100,1728689.95],[2014,"OTHER","60m","C","OWN",78,1527650,0,74600,34000,18000,217124.18],[2014,"OTHER","60m","C","RENT",344,6218050,0,210000,64175,79800,881739.06],[2014,"OTHER","60m","D","MORTGAGE",521,11267150,0,416775,149950,89450,1913439.42],[2014,"OTHER","60m","D","OWN",88,1705050,0,47000,58200,40000,289385.65],[2014,"OTHER","60m","D","RENT",304,5703750,0,201725,97150,15000,967608.74],[2014,"OTHER","60m","E","MORTGAGE",263,5659100,0,173725,134375,0,1137928.96],[2014,"OTHER","60m","E","OWN",41,739775,0,83050,0,0,151606.36],[2014,"OTHER","60m","E","RENT",172,3335475,0,188850,53625,25000,671696.25],[2014,"OTHER","60m","F","MORTGAGE",63,1349775,0,88800,59925,12000,326256.21],[2014,"OTHER","60m","F","OWN",16,304025,0,0,0,5000,69104.65],[2014,"OTHER","60m","F","RENT",48,839300,0,93700,15275,10000,203316.29],[2014,"OTHER","60m","G","MORTGAGE",28,558225,0,52275,11975,12550,144429.7],[2014,"OTHER","60m","G","OWN",6,106600,0,0,0,0,27563.05],[2014,"OTHER","60m","G","RENT",16,322800,0,57500,0,0,83469.06],[2015,"OTHER","36m","C","MORTGAGE",1,23925,0,23925,0,0,3036.08],[2015,"OTHER","36m","D","MORTGAGE",1,15000,0,15000,0,0,2311.5],[2015,"OTHER","60m","A","MORTGAGE",116,2366550,0,0,0,0,185446.62],[2015,"OTHER","60m","A","OWN",25,475425,0,25000,26000,0,37193.93],[2015,"OTHER","60m","A","RENT",26,430000,0,0,0,0,33819.24],[2015,"OTHER","60m","B","MORTGAGE",619,13045650,0,176700,71000,16000,1317699.87],[2015,"OTHER","60m","B","OWN",107,2163775,0,27600,30000,0,214434.49],[2015,"OTHER","60m","B","RENT",290,5540050,0,86200,36600,60000,564210.88],[2015,"OTHER","60m","C","MORTGAGE",803,16920575,0,317850,189075,140000,2250290.77],[2015,"OTHER","60m","C","OWN",161,3121150,0,34000,83900,0,417008.24],[2015,"OTHER","60m","C","RENT",510,9482650,0,432175,114000,80000,1273966.85],[2015,"OTHER","60m","D","MORTGAGE",411,8700000,0,170025,130925,116000,1460582.26],[2015,"OTHER","60m","D","OWN",75,1428925,0,44000,15000,17500,239905.51],[2015,"OTHER","60m","D","RENT",320,5983950,0,226150,54200,28000,1003759.6],[2015,"OTHER","60m","E","MORTGAGE",297,6329575,0,156950,140450,77850,1218767.79],[2015,"OTHER","60m","E","OWN",66,1325750,0,106200,0,0,256894.46],[2015,"OTHER","60m","E","RENT",232,4409875,0,220075,129775,74150,850321.95],[2015,"OTHER","60m","F","MORTGAGE",70,1552600,0,67400,41375,56475,367641.58],[2015,"OTHER","60m","F","OWN",14,278100,0,0,0,0,66943.87],[2015,"OTHER","60m","F","RENT",43,803425,0,34775,0,0,190046.33],[2015,"OTHER","60m","G","MORTGAGE",6,156900,0,0,0,0,40880.73],[2015,"OTHER","60m","G","OWN",2,39075,0,27600,0,0,10442.47],[2015,"OTHER","60m","G","RENT",13,231975,0,11225,0,0,61472.78],[2016,"OTHER","36m","A","MORTGAGE",3384,50156775,0,292675,292650,66200,3365902.17],[2016,"OTHER","36m","A","OWN",713,9943425,0,78250,31200,0,682096.12],[2016,"OTHER","36m","A","RENT",1766,21522975,11900,43100,119000,37700,1480505.03],[2016,"OTHER","36m","B","MORTGAGE",4573,61457125,0,698750,514350,153500,6239133.05],[2016,"OTHER","36m","B","OTHER",6,107650,0,0,0,0,11944.99],[2016,"OTHER","36m","B","OWN",1148,13563000,0,221875,175300,17000,1382405.63],[2016,"OTHER","36m","B","RENT",4373,47087750,0,952500,428925,282350,4857771.44],[2016,"OTHER","36m","C","MORTGAGE",3147,44497550,35000,1187375,638975,350675,6109970.3],[2016,"OTHER","36m","C","OTHER",3,56825,0,0,0,0,7440.69],[2016,"OTHER","36m","C","OWN",988,11507825,25000,237700,261775,114200,1578836.68],[2016,"OTHER","36m","C","RENT",3659,39682025,7300,1020700,550550,221225,5438560.99],[2016,"OTHER","36m","D","MORTGAGE",1152,17623300,0,845750,263075,154650,3188912.27],[2016,"OTHER","36m","D","OWN",453,5923325,4200,237825,127800,35000,1068617.41],[2016,"OTHER","36m","D","RENT",1383,16823950,4000,667675,312400,227650,3048320.11],[2016,"OTHER","36m","E","MORTGAGE",268,4150750,0,236800,129950,35000,937259.43],[2016,"OTHER","36m","E","OTHER",1,3850,0,0,0,0,962.12],[2016,"OTHER","36m","E","OWN",124,1600450,0,67200,47950,72550,358931.44],[2016,"OTHER","36m","E","RENT",433,4882225,15000,263350,173500,95825,1107705.76],[2016,"OTHER","36m","F","MORTGAGE",54,932850,0,117100,97050,0,237404.8],[2016,"OTHER","36m","F","OWN",24,237075,0,10925,0,0,63084.5],[2016,"OTHER","36m","F","RENT",78,774150,0,84950,23100,40450,199309.71],[2016,"OTHER","36m","G","MORTGAGE",11,178025,0,33700,0,0,52412.65],[2016,"OTHER","36m","G","OWN",6,50500,22075,22075,0,0,14493.91],[2016,"OTHER","36m","G","RENT",30,324650,0,22950,7000,0,93767.09],[2016,"OTHER","60m","A","MORTGAGE",276,5710425,0,29100,0,19200,436540.94],[2016,"OTHER","60m","A","OWN",36,662900,0,0,0,0,50457.11],[2016,"OTHER","60m","A","RENT",67,1254775,0,0,0,10000,95946.79],[2016,"OTHER","60m","B","MORTGAGE",1134,24439150,0,126000,130400,59475,2476658.98],[2016,"OTHER","60m","B","OWN",213,4436075,0,139000,0,24000,445785.2],[2016,"OTHER","60m","B","RENT",412,8026875,0,109750,33000,60000,824278.51],[2016,"OTHER","60m","C","MORTGAGE",2119,44654550,0,617750,430350,174000,6246007.95],[2016,"OTHER","60m","C","OTHER",2,40000,0,0,0,0,5996.0],[2016,"OTHER","60m","C","OWN",323,6459725,0,80000,73000,16000,909223.47],[2016,"OTHER","60m","C","RENT",1151,21438075,0,354400,92000,43200,3008303.23],[2016,"OTHER","60m","D","MORTGAGE",1068,22635600,0,688825,426025,121800,4192552.9],[2016,"OTHER","60m","D","OWN",181,3759750,0,152000,35000,43675,701516.07],[2016,"OTHER","60m","D","RENT",668,12484875,0,522725,294450,153425,2322522.0],[2016,"OTHER","60m","E","MORTGAGE",639,14167000,0,894300,421425,186400,3209882.95],[2016,"OTHER","60m","E","OWN",130,2606100,0,54925,20000,30000,588768.4],[2016,"OTHER","60m","E","RENT",460,8915700,0,722800,140700,68075,2026027.39],[2016,"OTHER","60m","F","MORTGAGE",231,5112600,0,211050,155875,119500,1321815.57],[2016,"OTHER","60m","F","OWN",68,1376250,0,125150,35000,0,361485.09],[2016,"OTHER","60m","F","RENT",232,4777950,20875,589600,198075,64275,1241915.37],[2016,"OTHER","60m","G","MORTGAGE",61,1461600,0,189575,12000,30000,425064.18],[2016,"OTHER","60m","G","OWN",20,407875,0,68400,0,15775,116233.43],[2016,"OTHER","60m","G","RENT",72,1298400,0,130425,114600,0,376358.57],[2017,"OTHER","36m","A","MORTGAGE",3271,49909275,0,185200,287100,129975,3417026.34],[2017,"OTHER","36m","A","OTHER",4,62000,0,0,0,0,3857.7],[2017,"OTHER","36m","A","OWN",697,9106075,0,50000,66400,37000,624918.79],[2017,"OTHER","36m","A","RENT",1869,22624775,0,188400,100600,31200,1597603.61],[2017,"OTHER","36m","B","MORTGAGE",3501,48187200,0,866375,515150,193825,5060862.39],[2017,"OTHER","36m","B","OTHER",2,10500,0,3000,0,0,1181.55],[2017,"OTHER","36m","B","OWN",975,10796325,0,308300,198400,107000,1140090.72],[2017,"OTHER","36m","B","RENT",3394,37419075,0,832200,501775,242875,3955481.52],[2017,"OTHER","36m","C","MORTGAGE",2401,32404650,0,893250,750875,210625,4570246.74],[2017,"OTHER","36m","C","OTHER",4,83000,0,0,0,0,11721.7],[2017,"OTHER","36m","C","OWN",788,9110400,0,389800,128575,78000,1292629.78],[2017,"OTHER","36m","C","RENT",2933,31329425,0,1262450,724075,183000,4450627.68],[2017,"OTHER","36m","D","MORTGAGE",809,11427550,0,911025,403000,181175,2146567.74],[2017,"OTHER","36m","D","OWN",321,3604725,0,137475,98150,70800,676302.11],[2017,"OTHER","36m","D","RENT",1094,12332325,0,663000,348625,197600,2311405.78],[2017,"OTHER","36m","E","MORTGAGE",214,3386075,0,278925,212600,134725,834562.61],[2017,"OTHER","36m","E","OWN",62,751650,0,57900,8000,5775,183075.69],[2017,"OTHER","36m","E","RENT",293,3367275,0,209350,104500,80500,820254.07],[2017,"OTHER","36m","F","MORTGAGE",23,370850,0,15500,0,0,110098.17],[2017,"OTHER","36m","F","OWN",6,64550,0,0,0,0,19516.51],[2017,"OTHER","36m","F","RENT",49,510150,0,70175,11600,0,153688.36],[2017,"OTHER","36m","G","MORTGAGE",16,389675,0,58700,18400,0,120466.22],[2017,"OTHER","36m","G","OWN",4,55875,0,19000,0,0,17244.55],[2017,"OTHER","36m","G","RENT",14,173275,0,0,0,0,53544.7],[2017,"OTHER","60m","A","MORTGAGE",166,3627725,0,25000,10000,0,280833.82],[2017,"OTHER","60m","A","OWN",21,445300,0,0,0,0,34395.17],[2017,"OTHER","60m","A","RENT",36,838400,0,0,0,0,65779.42],[2017,"OTHER","60m","B","MORTGAGE",1310,30342300,0,317950,398000,146000,3193521.21],[2017,"OTHER","60m","B","OWN",219,4598025,0,187525,95725,21000,488165.08],[2017,"OTHER","60m","B","RENT",505,10467850,0,172000,158200,24000,1106294.96],[2017,"OTHER","60m","C","MORTGAGE",2597,57584150,0,1207750,699375,307000,8222829.0],[2017,"OTHER","60m","C","OTHER",5,112000,0,0,0,0,15329.4],[2017,"OTHER","60m","C","OWN",403,7994550,0,199925,156200,137000,1148477.02],[2017,"OTHER","60m","C","RENT",1374,26149250,0,783100,212775,215500,3774407.12],[2017,"OTHER","60m","D","MORTGAGE",892,19094300,0,750250,496450,73300,3567938.12],[2017,"OTHER","60m","D","OWN",151,3077650,0,74750,93000,0,576959.76],[2017,"OTHER","60m","D","RENT",645,12267575,0,698750,274200,117150,2327918.1],[2017,"OTHER","60m","E","MORTGAGE",339,7298100,0,557400,133625,53000,1805620.06],[2017,"OTHER","60m","E","OWN",74,1483225,0,107025,46500,34925,370637.61],[2017,"OTHER","60m","E","RENT",286,5403400,0,401350,185275,106150,1348287.91],[2017,"OTHER","60m","F","MORTGAGE",121,2711300,0,250225,20750,98725,807431.5],[2017,"OTHER","60m","F","OWN",29,629675,0,21000,44500,22000,189024.08],[2017,"OTHER","60m","F","RENT",109,1984675,0,97850,103900,50350,589635.22],[2017,"OTHER","60m","G","MORTGAGE",64,1369050,0,50100,65000,74300,422617.09],[2017,"OTHER","60m","G","OWN",16,331900,0,0,0,24000,102483.49],[2017,"OTHER","60m","G","RENT",71,1450925,0,171900,14500,25750,448109.49],[2018,"DROP","36m","A","MORTGAGE",469,7913850,0,84025,8000,0,557255.52],[2018,"DROP","36m","A","OWN",131,1821075,0,28500,10000,0,128157.83],[2018,"DROP","36m","A","RENT",339,4942625,0,45000,40000,16000,357005.41],[2018,"DROP","36m","B","MORTGAGE",297,3938425,0,100200,0,0,432579.4],[2018,"DROP","36m","B","OTHER",1,5000,0,0,0,0,523.5],[2018,"DROP","36m","B","OWN",82,1114950,0,35000,0,0,122751.78],[2018,"DROP","36m","B","RENT",323,4470075,0,65000,10000,0,494827.74],[2018,"DROP","36m","C","MORTGAGE",221,3063650,0,112675,25000,0,466061.38],[2018,"DROP","36m","C","OWN",72,771125,0,4000,0,10000,117746.86],[2018,"DROP","36m","C","RENT",289,3387025,0,254800,44000,6000,509274.37],[2018,"DROP","36m","D","MORTGAGE",103,1526300,0,112400,10000,38750,299803.32],[2018,"DROP","36m","D","OWN",29,403125,0,0,0,0,75610.2],[2018,"DROP","36m","D","RENT",141,1618425,0,63000,0,0,323172.02],[2018,"DROP","36m","E","MORTGAGE",23,226225,0,0,0,0,57505.09],[2018,"DROP","36m","E","OTHER",1,2500,0,0,0,0,657.75],[2018,"DROP","36m","E","OWN",14,106150,0,23400,0,0,25969.1],[2018,"DROP","36m","E","RENT",40,243400,0,6000,15000,10000,60300.1],[2018,"DROP","36m","F","OWN",1,1000,0,0,0,0,306.5],[2018,"DROP","36m","F","RENT",3,20000,0,0,0,0,5938.0],[2018,"DROP","60m","A","MORTGAGE",75,1921650,0,0,0,0,134621.4],[2018,"DROP","60m","A","OWN",12,305100,0,0,15000,0,22186.27],[2018,"DROP","60m","A","RENT",18,322100,0,0,10000,0,22710.81],[2018,"DROP","60m","B","MORTGAGE",182,4343075,0,46200,0,20000,478084.54],[2018,"DROP","60m","B","OWN",40,857275,0,12000,0,25000,93351.04],[2018,"DROP","60m","B","RENT",82,1796700,0,0,0,0,203945.76],[2018,"DROP","60m","C","MORTGAGE",204,4414725,0,135000,0,25000,663452.46],[2018,"DROP","60m","C","OWN",36,793875,0,53400,12000,0,119439.79],[2018,"DROP","60m","C","RENT",135,2708425,0,63000,0,0,409216.88],[2018,"DROP","60m","D","MORTGAGE",125,2552825,0,104275,35000,0,507665.12],[2018,"DROP","60m","D","OWN",27,533300,0,20000,0,0,104508.46],[2018,"DROP","60m","D","RENT",95,1931025,0,45000,22400,0,379225.08],[2018,"DROP","60m","E","MORTGAGE",31,620675,0,62000,0,0,161607.44],[2018,"DROP","60m","E","OWN",14,250275,0,0,0,0,63174.24],[2018,"DROP","60m","E","RENT",26,503950,0,35000,0,0,129183.76],[2018,"DROP","60m","F","MORTGAGE",15,295850,0,50575,0,0,86725.15],[2018,"DROP","60m","F","OWN",3,55000,0,15000,0,0,16641.5],[2018,"DROP","60m","F","RENT",11,247100,0,15000,46000,0,72805.8],[2018,"DROP","60m","G","MORTGAGE",5,100825,0,0,0,24000,31050.02],[2018,"DROP","60m","G","OWN",2,45000,0,0,0,0,13855.5],[2018,"DROP","60m","G","RENT",4,113350,0,0,0,0,34950.46],[2018,"HIGH_995","36m","A","MORTGAGE",994,15934450,0,0,60000,6500,1060610.62],[2018,"HIGH_995","36m","A","OTHER",1,8700,0,0,0,0,594.21],[2018,"HIGH_995","36m","A","OWN",265,3685425,0,0,17500,20000,246285.14],[2018,"HIGH_995","36m","A","RENT",766,10340125,0,6400,0,20000,706057.27],[2018,"HIGH_995","36m","B","MORTGAGE",775,11082475,0,18000,9200,0,1177747.64],[2018,"HIGH_995","36m","B","OWN",264,3281175,0,0,85000,11000,345905.22],[2018,"HIGH_995","36m","B","RENT",839,10378700,0,84500,9500,4500,1108505.96],[2018,"HIGH_995","36m","C","MORTGAGE",513,7441350,0,23000,41850,19000,1081907.99],[2018,"HIGH_995","36m","C","OWN",176,2053950,0,10000,9400,0,297664.03],[2018,"HIGH_995","36m","C","RENT",688,8028850,0,42000,53000,44000,1172270.77],[2018,"HIGH_995","36m","D","MORTGAGE",213,2587475,0,16000,42325,21000,500635.38],[2018,"HIGH_995","36m","D","OWN",83,850750,0,3000,35000,16000,163546.72],[2018,"HIGH_995","36m","D","RENT",305,3213600,0,40000,31000,21200,629637.94],[2018,"HIGH_995","36m","E","MORTGAGE",47,490450,0,0,20000,0,119712.32],[2018,"HIGH_995","36m","E","OWN",10,78900,0,0,0,0,19912.28],[2018,"HIGH_995","36m","E","RENT",53,547475,0,0,2400,25000,132460.86],[2018,"HIGH_995","36m","F","MORTGAGE",2,30650,0,0,0,0,8879.4],[2018,"HIGH_995","60m","A","MORTGAGE",103,2724900,0,0,0,0,189068.12],[2018,"HIGH_995","60m","A","OWN",8,212400,0,0,0,0,15812.52],[2018,"HIGH_995","60m","A","RENT",21,473200,0,0,0,0,32598.76],[2018,"HIGH_995","60m","B","MORTGAGE",397,9329475,0,0,42000,0,990777.25],[2018,"HIGH_995","60m","B","OWN",77,1746300,0,0,0,36000,187631.33],[2018,"HIGH_995","60m","B","RENT",169,3710300,0,80000,0,0,404495.48],[2018,"HIGH_995","60m","C","MORTGAGE",486,11037800,0,35000,79000,0,1601169.57],[2018,"HIGH_995","60m","C","OWN",105,2141075,0,0,0,0,311026.02],[2018,"HIGH_995","60m","C","RENT",307,6152750,0,10000,46000,0,904975.72],[2018,"HIGH_995","60m","D","MORTGAGE",284,5987450,0,35000,64000,35000,1153635.02],[2018,"HIGH_995","60m","D","OWN",71,1435150,0,70000,0,0,274569.31],[2018,"HIGH_995","60m","D","RENT",253,4881250,0,0,62000,32000,946509.89],[2018,"HIGH_995","60m","E","MORTGAGE",71,1433550,0,12000,12800,10800,369585.32],[2018,"HIGH_995","60m","E","OWN",23,473775,0,0,0,0,121840.37],[2018,"HIGH_995","60m","E","RENT",58,1119325,0,12000,10000,0,288203.14],[2018,"HIGH_995","60m","F","MORTGAGE",22,416900,0,0,0,0,122908.43],[2018,"HIGH_995","60m","F","OWN",9,194050,0,20000,0,0,56675.47],[2018,"HIGH_995","60m","F","RENT",24,429675,0,0,0,0,127005.1],[2018,"HIGH_995","60m","G","MORTGAGE",5,98250,0,0,0,0,30267.18],[2018,"HIGH_995","60m","G","RENT",1,17750,0,0,0,0,5465.23],[2018,"OTHER","36m","A","MORTGAGE",4296,71846375,0,206900,300300,179675,5024215.71],[2018,"OTHER","36m","A","OTHER",12,124400,0,0,0,0,9020.99],[2018,"OTHER","36m","A","OWN",976,13947900,0,39200,63500,19200,983540.82],[2018,"OTHER","36m","A","RENT",2982,39296900,0,287200,59150,48800,2808613.99],[2018,"OTHER","36m","B","MORTGAGE",2941,42366100,0,233400,377000,71000,4591124.55],[2018,"OTHER","36m","B","OTHER",12,111400,0,12000,0,0,12244.97],[2018,"OTHER","36m","B","OWN",895,11499100,0,173900,30250,14275,1248363.36],[2018,"OTHER","36m","B","RENT",2858,35251925,0,349575,194100,229200,3844865.17],[2018,"OTHER","36m","C","MORTGAGE",1871,26313300,0,366125,403925,151000,3861686.62],[2018,"OTHER","36m","C","OTHER",6,65900,0,0,7500,0,10557.44],[2018,"OTHER","36m","C","OWN",662,8409025,1000,140200,52400,30000,1232992.11],[2018,"OTHER","36m","C","RENT",2489,29379475,0,680000,367800,198575,4328467.55],[2018,"OTHER","36m","D","MORTGAGE",944,12041475,0,396975,199775,60000,2345195.77],[2018,"OTHER","36m","D","OTHER",2,10200,0,0,0,0,2031.84],[2018,"OTHER","36m","D","OWN",311,3520550,0,55000,25625,53000,687323.07],[2018,"OTHER","36m","D","RENT",1131,12844200,0,485275,223500,206475,2496269.65],[2018,"OTHER","36m","E","MORTGAGE",210,2622150,0,112775,85000,68400,649065.51],[2018,"OTHER","36m","E","OTHER",1,11700,0,0,0,0,2737.8],[2018,"OTHER","36m","E","OWN",88,945625,0,51300,5000,7300,230349.05],[2018,"OTHER","36m","E","RENT",291,2564550,0,92025,59600,48000,634035.8],[2018,"OTHER","36m","F","MORTGAGE",3,11700,0,0,0,0,3380.54],[2018,"OTHER","36m","F","OWN",3,9900,0,0,0,0,2945.55],[2018,"OTHER","36m","F","RENT",15,55475,0,30175,6500,0,16748.9],[2018,"OTHER","36m","G","MORTGAGE",1,1000,0,0,1000,0,308.4],[2018,"OTHER","36m","G","OWN",1,1000,0,0,0,0,308.4],[2018,"OTHER","36m","G","RENT",4,9100,0,0,0,0,2805.44],[2018,"OTHER","60m","A","MORTGAGE",647,16099900,0,0,0,15000,1194928.08],[2018,"OTHER","60m","A","OTHER",3,54500,0,0,0,0,3745.95],[2018,"OTHER","60m","A","OWN",70,1670400,0,0,40000,0,123289.85],[2018,"OTHER","60m","A","RENT",238,5271900,0,0,0,0,397088.39],[2018,"OTHER","60m","B","MORTGAGE",1886,44925175,0,408200,133000,87000,4963502.5],[2018,"OTHER","60m","B","OTHER",1,26500,0,0,0,0,2774.55],[2018,"OTHER","60m","B","OWN",285,6619975,0,103000,44400,0,729747.23],[2018,"OTHER","60m","B","RENT",815,17671850,0,200500,58500,0,1973178.55],[2018,"OTHER","60m","C","MORTGAGE",1996,45026525,0,723950,311175,218200,6581704.79],[2018,"OTHER","60m","C","OWN",364,7843650,0,30000,113000,111750,1154621.93],[2018,"OTHER","60m","C","RENT",1142,23831325,0,335775,144200,102000,3528334.44],[2018,"OTHER","60m","D","MORTGAGE",1062,22662025,0,616475,347000,98800,4421614.35],[2018,"OTHER","60m","D","OWN",262,5211825,0,91000,37000,50600,1024149.77],[2018,"OTHER","60m","D","RENT",859,16540225,0,430575,224000,69000,3242556.68],[2018,"OTHER","60m","E","MORTGAGE",285,6023400,0,285000,106000,48000,1552692.74],[2018,"OTHER","60m","E","OWN",69,1372525,0,118800,31500,39000,354260.04],[2018,"OTHER","60m","E","RENT",259,5103925,0,243125,72000,70000,1312784.02],[2018,"OTHER","60m","F","MORTGAGE",80,1813725,0,171400,64000,44150,528962.83],[2018,"OTHER","60m","F","OWN",22,449500,0,13000,0,0,131734.81],[2018,"OTHER","60m","F","RENT",88,1710850,0,124000,87250,14350,503006.64],[2018,"OTHER","60m","G","MORTGAGE",13,309425,0,52000,0,0,95328.37],[2018,"OTHER","60m","G","OWN",6,108525,0,11000,0,0,33414.85],[2018,"OTHER","60m","G","RENT",9,220525,0,25000,0,0,68028.96],[2019,"DROP","36m","A","MORTGAGE",538,9642400,0,66075,0,33000,711423.68],[2019,"DROP","36m","A","OTHER",18,251400,0,18000,0,0,18986.91],[2019,"DROP","36m","A","OWN",133,1670425,0,2000,28000,0,125303.85],[2019,"DROP","36m","A","RENT",366,5496825,0,45700,0,0,415690.4],[2019,"DROP","36m","B","MORTGAGE",221,3089325,0,71000,16000,3000,357763.02],[2019,"DROP","36m","B","OTHER",11,151800,0,0,3500,0,18006.34],[2019,"DROP","36m","B","OWN",86,1209650,0,10000,0,0,140466.13],[2019,"DROP","36m","B","RENT",272,3561275,0,38000,46000,0,413089.01],[2019,"DROP","36m","C","MORTGAGE",183,2556825,0,117000,47000,7000,395332.53],[2019,"DROP","36m","C","OTHER",10,110400,0,6000,0,0,16947.9],[2019,"DROP","36m","C","OWN",65,746600,0,0,20000,0,117949.19],[2019,"DROP","36m","C","RENT",217,2353525,0,96875,25800,0,362356.12],[2019,"DROP","36m","D","MORTGAGE",109,1624525,0,68000,18000,27000,335058.08],[2019,"DROP","36m","D","OTHER",4,62300,0,0,0,20000,14203.32],[2019,"DROP","36m","D","OWN",26,281550,0,19200,6000,0,60438.7],[2019,"DROP","36m","D","RENT",123,1540725,0,89475,28000,0,329359.08],[2019,"DROP","36m","F","MORTGAGE",1,30000,0,0,0,0,8907.0],[2019,"DROP","60m","A","MORTGAGE",102,2562875,0,0,13000,0,213309.46],[2019,"DROP","60m","A","OTHER",5,117150,0,0,0,0,9594.58],[2019,"DROP","60m","A","OWN",9,216500,0,0,0,0,18338.95],[2019,"DROP","60m","A","RENT",33,814500,0,14000,0,0,68158.35],[2019,"DROP","60m","B","MORTGAGE",275,7104350,0,70000,44450,0,845441.95],[2019,"DROP","60m","B","OTHER",10,195400,0,0,10000,0,22773.7],[2019,"DROP","60m","B","OWN",36,807425,0,20000,30000,0,96050.12],[2019,"DROP","60m","B","RENT",143,3191350,0,94350,16000,0,377436.96],[2019,"DROP","60m","C","MORTGAGE",226,5359900,0,76000,84200,0,825056.37],[2019,"DROP","60m","C","OTHER",5,137200,0,0,0,0,20534.78],[2019,"DROP","60m","C","OWN",51,1060925,0,31500,0,0,166519.68],[2019,"DROP","60m","C","RENT",116,2199375,0,118000,35000,0,337984.79],[2019,"DROP","60m","D","MORTGAGE",122,2643200,0,61500,20000,0,559812.51],[2019,"DROP","60m","D","OTHER",5,73950,0,0,0,0,16098.8],[2019,"DROP","60m","D","OWN",19,396825,0,82800,0,0,82057.21],[2019,"DROP","60m","D","RENT",76,1418475,0,101200,30400,0,292920.08],[2019,"DROP","60m","E","MORTGAGE",1,10000,0,0,0,0,2897.0],[2019,"HIGH_995","36m","A","MORTGAGE",989,17001025,0,18000,25000,20000,1276175.85],[2019,"HIGH_995","36m","A","OTHER",21,243650,0,0,0,0,18547.8],[2019,"HIGH_995","36m","A","OWN",226,3135750,0,40000,0,7500,238672.6],[2019,"HIGH_995","36m","A","RENT",696,9232375,0,0,12000,0,701687.34],[2019,"HIGH_995","36m","B","MORTGAGE",553,8027400,0,12100,8500,0,921586.82],[2019,"HIGH_995","36m","B","OTHER",22,268350,0,0,0,0,30930.0],[2019,"HIGH_995","36m","B","OWN",156,2118950,0,10000,0,0,245249.37],[2019,"HIGH_995","36m","B","RENT",509,6360375,0,23000,24500,0,735721.81],[2019,"HIGH_995","36m","C","MORTGAGE",410,5904800,0,0,10000,35000,900413.73],[2019,"HIGH_995","36m","C","OTHER",5,34000,0,0,0,0,4847.2],[2019,"HIGH_995","36m","C","OWN",140,1656900,0,12000,30000,28000,257172.94],[2019,"HIGH_995","36m","C","RENT",449,4873125,0,10000,6000,16600,748176.21],[2019,"HIGH_995","36m","D","MORTGAGE",203,2910175,0,30000,0,15000,600579.07],[2019,"HIGH_995","36m","D","OTHER",2,20000,0,0,0,0,4032.0],[2019,"HIGH_995","36m","D","OWN",68,879400,0,1000,0,0,179235.61],[2019,"HIGH_995","36m","D","RENT",222,2677100,0,12400,27775,0,552224.9],[2019,"HIGH_995","36m","E","MORTGAGE",44,531150,0,0,46600,2000,130679.48],[2019,"HIGH_995","36m","E","OTHER",1,2950,0,0,0,0,804.47],[2019,"HIGH_995","36m","E","OWN",10,131725,0,0,0,0,34080.99],[2019,"HIGH_995","36m","E","RENT",41,392275,0,12200,0,5000,95673.09],[2019,"HIGH_995","36m","F","OWN",2,26000,0,0,0,0,7729.0],[2019,"HIGH_995","36m","F","RENT",2,2000,0,0,0,0,595.2],[2019,"HIGH_995","60m","A","MORTGAGE",178,4687100,0,0,0,0,389428.69],[2019,"HIGH_995","60m","A","OTHER",4,77500,0,0,0,0,6427.85],[2019,"HIGH_995","60m","A","OWN",26,587500,0,0,0,0,49396.55],[2019,"HIGH_995","60m","A","RENT",70,1601600,0,0,0,0,133060.8],[2019,"HIGH_995","60m","B","MORTGAGE",535,13183775,0,0,40000,0,1541580.96],[2019,"HIGH_995","60m","B","OTHER",8,192700,0,0,0,0,23330.86],[2019,"HIGH_995","60m","B","OWN",80,1710475,0,0,0,21600,201544.77],[2019,"HIGH_995","60m","B","RENT",214,4581300,0,0,15000,0,545221.85],[2019,"HIGH_995","60m","C","MORTGAGE",450,10213675,0,0,0,0,1558348.14],[2019,"HIGH_995","60m","C","OTHER",2,58000,0,0,0,0,9629.3],[2019,"HIGH_995","60m","C","OWN",68,1399625,0,0,0,0,212914.95],[2019,"HIGH_995","60m","C","RENT",242,5284375,0,10000,0,10000,807176.58],[2019,"HIGH_995","60m","D","MORTGAGE",237,5016975,0,10000,0,0,1034207.01],[2019,"HIGH_995","60m","D","OTHER",2,42000,0,0,0,0,8366.4],[2019,"HIGH_995","60m","D","OWN",50,1005750,0,0,0,0,205085.81],[2019,"HIGH_995","60m","D","RENT",163,3272425,0,16000,35000,0,688557.07],[2019,"HIGH_995","60m","E","MORTGAGE",31,685700,0,0,0,0,181790.29],[2019,"HIGH_995","60m","E","OTHER",2,42600,0,0,0,0,11617.02],[2019,"HIGH_995","60m","E","OWN",11,198175,0,0,0,0,52565.79],[2019,"HIGH_995","60m","E","RENT",12,218600,0,0,0,0,57504.5],[2019,"OTHER","36m","A","MORTGAGE",5137,89174375,0,318000,341800,61050,6669298.31],[2019,"OTHER","36m","A","OTHER",25,343400,0,0,0,0,25292.65],[2019,"OTHER","36m","A","OWN",1212,18106775,0,66525,108000,48525,1359023.27],[2019,"OTHER","36m","A","RENT",3757,51488150,0,168600,206300,117175,3923282.5],[2019,"OTHER","36m","B","MORTGAGE",2734,39310175,0,406650,210175,60275,4531529.81],[2019,"OTHER","36m","B","OTHER",21,213625,0,0,0,0,25176.58],[2019,"OTHER","36m","B","OWN",785,9602925,0,193225,67200,17925,1114131.1],[2019,"OTHER","36m","B","RENT",2739,32875125,0,359400,111100,123900,3811086.07],[2019,"OTHER","36m","C","MORTGAGE",1942,25688350,0,446050,238700,101000,4067829.48],[2019,"OTHER","36m","C","OTHER",8,90225,0,0,0,0,13869.38],[2019,"OTHER","36m","C","OWN",666,8070150,0,302925,20000,28925,1288247.57],[2019,"OTHER","36m","C","RENT",2379,27079575,0,733325,133625,20800,4338681.56],[2019,"OTHER","36m","D","MORTGAGE",1031,13518800,0,449225,197050,71800,2913636.55],[2019,"OTHER","36m","D","OTHER",9,85950,0,10000,0,0,18234.47],[2019,"OTHER","36m","D","OWN",368,4406700,0,205125,20000,0,953416.45],[2019,"OTHER","36m","D","RENT",1312,15043475,0,812725,122250,68500,3244094.55],[2019,"OTHER","36m","E","MORTGAGE",52,678050,0,4000,10000,0,168632.35],[2019,"OTHER","36m","E","OWN",11,162950,0,0,0,0,41818.42],[2019,"OTHER","36m","E","RENT",52,466850,0,0,1000,7900,115354.02],[2019,"OTHER","60m","A","MORTGAGE",986,24634100,0,34000,60075,29000,2052583.56],[2019,"OTHER","60m","A","OTHER",3,66500,0,0,0,0,5446.35],[2019,"OTHER","60m","A","OWN",104,2379175,0,0,0,0,198667.74],[2019,"OTHER","60m","A","RENT",426,9351250,0,17000,0,55000,783203.35],[2019,"OTHER","60m","B","MORTGAGE",2734,65305225,0,310000,355075,106800,7735434.61],[2019,"OTHER","60m","B","OTHER",13,262000,0,25000,0,0,30968.0],[2019,"OTHER","60m","B","OWN",453,9899400,0,95500,46275,32625,1177941.07],[2019,"OTHER","60m","B","RENT",1379,29776525,0,190975,96000,76200,3570138.77],[2019,"OTHER","60m","C","MORTGAGE",1883,42316150,0,560100,225950,53925,6609230.99],[2019,"OTHER","60m","C","OTHER",12,273500,0,0,0,0,42446.7],[2019,"OTHER","60m","C","OWN",421,8792825,0,195650,51600,40000,1385575.38],[2019,"OTHER","60m","C","RENT",1266,24827825,0,566575,204975,110375,3913196.03],[2019,"OTHER","60m","D","MORTGAGE",1202,24792150,0,625125,211625,135775,5268613.76],[2019,"OTHER","60m","D","OTHER",4,68400,0,0,0,0,14540.0],[2019,"OTHER","60m","D","OWN",281,5318925,0,116100,113750,0,1142066.59],[2019,"OTHER","60m","D","RENT",956,18010275,0,427200,89700,129875,3850839.76],[2019,"OTHER","60m","E","MORTGAGE",24,541050,0,0,0,0,140490.34],[2019,"OTHER","60m","E","OWN",7,169000,0,0,10000,0,44055.3],[2019,"OTHER","60m","E","RENT",24,488425,0,0,0,0,129433.74]],"monthly_rich":[["2012-08","OTHER",2,36500,0,0,0,17.1,100.0,0.0,null],["2012-09","OTHER",26,474625,0,15725,0,18.4,100.0,57.7,-3.31],["2012-10","OTHER",22,428950,0,0,0,19.59,100.0,72.7,3.31],["2012-11","LOW_95",35,754150,0,38000,45500,19.05,100.0,74.3,-5.04],["2012-12","LOW_95",27,651950,0,34300,25000,17.92,100.0,40.7,-0.22],["2013-01","OTHER",35,759125,0,24000,18000,15.38,100.0,28.6,2.1],["2013-02","OTHER",44,1068150,0,29100,19200,17.44,100.0,38.6,0.44],["2013-03","OTHER",54,1151075,0,0,44550,16.9,100.0,27.8,2.72],["2013-04","OTHER",58,1236050,0,36000,0,17.31,100.0,36.2,-2.91],["2013-05","LOW_95",85,1864475,0,110000,40825,18.59,100.0,48.2,-2.99],["2013-06","OTHER",74,1683075,0,38800,24000,18.18,100.0,44.6,3.59],["2013-07","OTHER",99,2080500,0,61000,28000,16.84,100.0,36.4,-0.63],["2013-08","OTHER",134,2679525,0,0,167000,16.59,100.0,32.8,2.93],["2013-09","OTHER",148,2938825,0,127400,172950,17.44,100.0,40.5,-4.34],["2013-10","LOW_95",153,3006650,0,163800,24000,17.58,100.0,37.3,-1.11],["2013-11","OTHER",123,2427400,0,41050,83275,17.88,100.0,53.7,3.76],["2013-12","OTHER",162,3091225,35000,113500,36125,17.78,100.0,53.7,-1.98],["2014-01","LOW_95",184,3516725,0,180600,51000,17.52,98.9,52.7,-1.46],["2014-02","OTHER",197,3850425,0,169300,65000,17.52,99.5,51.3,0.74],["2014-03","OTHER",185,3604250,0,73975,131750,17.04,97.8,48.6,2.34],["2014-04","LOW_95",336,5860375,0,393975,209500,16.44,70.5,42.6,-4.67],["2014-05","OTHER",690,10650650,0,244550,231225,14.58,39.6,34.6,4.43],["2014-06","OTHER",694,10627475,0,379400,249250,14.17,39.5,32.7,-1.27],["2014-07","OTHER",1131,17358650,0,650450,476800,14.28,39.1,37.2,-0.18],["2014-08","OTHER",772,11861350,13925,502650,245175,14.2,36.7,34.7,-0.49],["2014-09","OTHER",503,7839225,0,327800,195575,13.11,34.6,26.2,0.06],["2014-10","OTHER",1744,26762850,0,724625,501825,13.15,36.5,26.1,1.47],["2014-11","OTHER",1232,18540550,0,472150,551650,12.85,34.7,24.9,0.16],["2014-12","OTHER",547,8474850,0,289825,227075,12.55,38.6,22.7,-0.87],["2015-01","OTHER",237,4852200,0,10000,36875,14.82,100.0,40.1,3.21],["2015-02","OTHER",208,4261850,0,107425,52575,14.76,100.0,40.4,-2.31],["2015-03","OTHER",224,4439150,0,78575,31475,14.75,100.0,42.9,0.75],["2015-04","OTHER",344,6898350,0,133000,101325,14.1,100.0,35.8,-0.16],["2015-05","OTHER",294,5859200,0,190675,172600,14.37,100.0,36.7,-1.33],["2015-06","OTHER",305,5952625,0,253650,119100,14.42,100.0,41.6,-1.01],["2015-07","OTHER",441,8850575,0,152300,182025,14.18,100.0,36.1,2.54],["2015-08","OTHER",396,8221400,0,282825,185450,14.27,100.0,36.1,-1.72],["2015-09","OTHER",290,5802375,0,92250,121900,14.25,100.0,37.2,1.85],["2015-10","OTHER",539,10960725,0,316000,201875,14.09,99.8,36.0,-1.29],["2015-11","OTHER",436,8771200,0,127100,226700,13.58,100.0,30.7,1.43],["2015-12","OTHER",494,9955250,0,459050,296375,14.07,99.8,36.2,-3.16],["2016-01","OTHER",2478,40162300,35000,1379750,766850,12.47,30.5,20.3,1.18],["2016-02","OTHER",3128,48446675,0,1813000,1156600,12.63,27.3,20.5,-0.31],["2016-03","OTHER",5171,79694550,77150,2381725,1391500,12.28,27.7,21.0,0.75],["2016-04","OTHER",2984,43683050,4000,1127175,773925,12.31,23.4,20.7,0.41],["2016-05","OTHER",2368,35247925,29200,793750,750350,12.38,23.6,20.3,0.33],["2016-06","OTHER",2777,40888750,0,976000,807500,12.69,25.3,16.6,-0.14],["2016-07","OTHER",3032,42420375,0,1238000,895200,14.17,27.5,21.3,-0.53],["2016-08","OTHER",3148,44734450,0,1046650,911800,14.28,25.4,22.7,0.58],["2016-09","OTHER",2554,36119825,0,899650,506025,14.29,24.0,23.6,-0.15],["2016-10","OTHER",3019,42883375,0,532775,587975,13.88,24.3,20.3,1.25],["2016-11","OTHER",3236,46687250,0,493675,677300,14.12,24.2,21.0,0.18],["2016-12","OTHER",3445,48245750,0,466850,724200,14.42,23.0,23.5,0.09],["2017-01","OTHER",1402,21666000,0,564025,374675,13.69,30.2,19.4,-1.64],["2017-02","OTHER",1277,19464350,0,643425,240725,13.11,29.2,16.2,-0.7],["2017-03","OTHER",1806,27749950,0,901775,556000,13.05,30.0,14.8,0.06],["2017-04","OTHER",2153,31905250,0,968750,851150,13.26,27.2,18.6,0.21],["2017-05","OTHER",2727,40348450,0,1539350,1093225,13.19,27.2,15.7,-0.78],["2017-06","OTHER",2853,41990800,0,1169475,1027150,13.33,28.7,15.6,1.03],["2017-07","OTHER",3027,43968500,0,1322025,1127800,13.52,27.8,16.5,-0.22],["2017-08","OTHER",3414,50536775,0,1464700,1159350,13.44,27.2,16.2,0.11],["2017-09","OTHER",3287,50286325,0,1414075,1248675,13.84,32.3,21.3,0.09],["2017-10","OTHER",3237,49524325,0,1141400,1015700,13.16,29.3,19.4,0.51],["2017-11","OTHER",3648,56318775,0,1317825,1098825,12.87,31.0,18.6,-0.04],["2017-12","OTHER",3346,52978500,0,1027050,1306750,12.67,31.1,18.7,0.4],["2018-01","OTHER",3298,55002500,0,569000,844400,12.32,31.1,17.0,0.9],["2018-02","OTHER",2970,50022925,0,772500,819000,12.65,31.2,18.5,-0.51],["2018-03","OTHER",3631,59158300,0,768350,927300,12.47,30.5,17.6,0.25],["2018-04","OTHER",4018,64252750,0,692975,846200,12.57,30.0,17.9,0.22],["2018-05","HIGH_995",4434,69891950,0,322900,678925,12.67,29.7,17.8,0.62],["2018-06","HIGH_995",4054,64157875,0,194000,375050,12.55,29.1,18.3,0.16],["2018-07","DROP",3721,60287025,0,1590450,477150,12.91,30.7,19.2,-2.34],["2018-08","OTHER",4025,64238000,0,1279900,866750,12.89,30.1,18.5,0.65],["2018-09","OTHER",3619,60138800,0,1046150,794325,12.68,32.9,17.6,0.25],["2018-10","OTHER",4141,67606150,0,1143050,588150,12.49,32.9,16.9,0.05],["2018-11","OTHER",3941,62479150,0,1053375,500150,13.14,31.2,20.1,0.0],["2018-12","OTHER",3823,60930025,1000,369525,441425,12.86,31.4,17.7,1.08],["2019-01","OTHER",4111,68287050,0,359050,466925,12.3,31.3,14.4,0.08],["2019-02","HIGH_995",3687,62298975,0,92600,336475,12.71,33.9,15.4,0.38],["2019-03","HIGH_995",3469,58190350,0,124100,104600,12.87,32.7,15.4,-0.06],["2019-04","DROP",3617,62688950,0,1316675,611350,12.44,34.1,13.4,-1.89],["2019-05","OTHER",4018,67677500,0,1111475,707600,12.62,35.6,14.2,0.46],["2019-06","OTHER",3496,58440825,0,1011050,533850,12.51,33.2,13.3,-0.09],["2019-07","OTHER",4510,74529300,0,1249975,634900,12.84,33.0,15.0,0.05],["2019-08","OTHER",4304,71353675,0,926775,545475,12.57,33.2,14.0,0.38],["2019-09","OTHER",4024,67354825,0,1077500,506600,12.75,33.5,14.3,-0.3],["2019-10","OTHER",4256,70114100,0,833500,452025,12.83,31.8,14.7,0.41],["2019-11","OTHER",3660,59483400,0,605975,426925,12.97,33.7,15.2,0.17],["2019-12","OTHER",4039,66437650,0,463700,475275,12.98,35.8,16.5,0.32]],"monthly_buckets":{"LOW_95":{"name":"Low TKB30 (< 95%)","months_count":6,"months":["2012-11","2012-12","2013-05","2013-10","2014-01","2014-04"],"loans":820,"os":15654325,"enr":15654325,"dpd":920675,"watch":395825,"tkb":94.12,"own":8.17,"mort":62.93,"own_mort":71.1,"rent":28.9,"mean_inc":75260.0,"med_inc":68000.0,"mean_emp":6.78,"emp10":39.02,"emp_na":3.29,"avg_rate":16.97,"w_rate":17.34,"t60":87.68,"dg":45.73,"top5_st":[["CA",11.46],["NY",7.93],["TX",7.68],["FL",6.71],["IL",4.76]],"top5_st_sh":38.54,"dc":64.88,"cc":22.8,"top3_pu":[["debt_consolidation",64.88],["credit_card",22.8],["home_improvement",4.76]]},"DROP":{"name":"Sudden Drop Anomaly","months_count":2,"months":["2018-07","2019-04"],"loans":7338,"os":122975975,"enr":122975975,"dpd":2907125,"watch":1088500,"tkb":97.64,"own":12.1,"mort":48.08,"own_mort":60.18,"rent":38.87,"mean_inc":83102.0,"med_inc":70000.0,"mean_emp":5.83,"emp10":31.97,"emp_na":7.86,"avg_rate":12.77,"w_rate":12.67,"t60":32.38,"dg":16.34,"top5_st":[["CA",13.48],["TX",8.42],["NY",7.82],["FL",7.07],["IL",4.27]],"top5_st_sh":41.06,"dc":54.25,"cc":28.4,"top3_pu":[["debt_consolidation",54.25],["credit_card",28.4],["home_improvement",6.3]]},"HIGH_995":{"name":"High TKB30 (> 99.5% Large)","months_count":4,"months":["2018-05","2018-06","2019-02","2019-03"],"loans":15644,"os":254539150,"enr":254539150,"dpd":733600,"watch":1495050,"tkb":99.71,"own":12.32,"mort":48.21,"own_mort":60.53,"rent":39.02,"mean_inc":82192.0,"med_inc":68000.0,"mean_emp":5.8,"emp10":32.09,"emp_na":8.42,"avg_rate":12.68,"w_rate":12.69,"t60":31.19,"dg":16.86,"top5_st":[["CA",13.59],["TX",8.26],["NY",8.04],["FL",7.95],["IL",3.96]],"top5_st_sh":41.8,"dc":52.18,"cc":26.52,"top3_pu":[["debt_consolidation",52.18],["credit_card",26.52],["other",6.83]]},"OTHER":{"name":"Other Cohorts (Baseline)","months_count":77,"months":[],"loans":152285,"os":2407909400,"enr":2407714125,"dpd":48480850,"watch":37623225,"tkb":97.99,"own":11.69,"mort":49.0,"own_mort":60.69,"rent":39.2,"mean_inc":80900.0,"med_inc":67545,"mean_emp":5.85,"emp10":32.58,"emp_na":7.5,"avg_rate":12.94,"w_rate":13.09,"t60":32.78,"dg":19.2,"top5_st":[["CA",13.13],["TX",8.48],["NY",8.14],["FL",7.42],["IL",4.12]],"top5_st_sh":41.29,"dc":55.45,"cc":24.19,"top3_pu":[["debt_consolidation",55.45],["credit_card",24.19],["home_improvement",6.68]]}}};
 
     const fmtInt = n => Math.round(n).toLocaleString('en-US');
     const fmtUsdM = n => Math.abs(n) >= 1e9 ? `$${(n/1e9).toFixed(3)}B` : `$${(n/1e6).toFixed(2)}M`;
@@ -649,6 +743,13 @@
     const BASE_OS = 2801078850;
     const BASE_DPD = 53042250;
     const BASE_LOANS = 176087;
+
+    const BUCKET_META = {
+      LOW_95:   { label: 'Low TKB30 (< 95%)',       short: 'Low <95%',      col: 'var(--error)',   rule: 'TKB30 < 95.00% (6 mos: 14-04, 13-05, 13-10, 12-12, 14-01, 12-11)' },
+      DROP:     { label: 'Sudden Drop Anomaly',     short: 'Sudden Drop',   col: 'var(--warning)', rule: 'Top 2 MoM drops in 2016–19: 18-07 (−2.34 pp) & 19-04 (−1.89 pp)' },
+      HIGH_995: { label: 'High TKB30 (>99.5% Lrg)', short: 'High >99.5%',   col: 'var(--success)', rule: 'TKB30 > 99.50% & ≥1,000 custs (18-05, 18-06, 19-02, 19-03)' },
+      OTHER:    { label: 'Other Cohorts (Base)',    short: 'Other Base',    col: 'var(--teal)',    rule: 'Remaining 77 monthly cohorts used as baseline benchmark' }
+    };
 
     // Theme toggle
     const btnTheme = document.getElementById('btnTheme');
@@ -669,14 +770,17 @@
       });
     });
 
-    // Global Slicers
+    // Global Slicers (5 slicers using cube2: [yr, bucket, term, gr, ho, l, os, def, dpd, grc, l16, ir_os])
+    const fBucket = document.getElementById('fBucket');
     const fYear = document.getElementById('fYear');
     const fTerm = document.getElementById('fTerm');
     const fGrade = document.getElementById('fGrade');
     const fHome = document.getElementById('fHome');
+    let execChartMode = 'buckets';
 
     function matchRow(r) {
-      const [yr, term, gr, ho] = r;
+      const [yr, bkt, term, gr, ho] = r;
+      if (fBucket.value !== 'ALL' && bkt !== fBucket.value) return false;
       const yv = fYear.value;
       if (yv === 'ANOM' && yr > 2014) return false;
       if (yv === 'MOD' && yr < 2015) return false;
@@ -692,16 +796,18 @@
     }
 
     function updateExecView() {
-      const rows = RAW.cube.filter(matchRow);
+      const rows = RAW.cube2.filter(matchRow);
       let loans = 0, os = 0, defOs = 0, dpd = 0, grace = 0, late16 = 0, irOs = 0;
-      const byYr = {}, byGr = {};
+      const byYr = {}, byBkt = {}, byGr = {};
+      ['LOW_95','DROP','HIGH_995','OTHER'].forEach(k => byBkt[k] = {loans:0, os:0, defOs:0, dpd:0, irOs:0});
       ['A','B','C','D','E','F','G'].forEach(g => byGr[g] = {loans:0, os:0, dpd:0, irOs:0});
 
       for (const r of rows) {
-        const [yr, term, gr, ho, l, o, df, dp, gc, l16, io] = r;
+        const [yr, bkt, term, gr, ho, l, o, df, dp, gc, l16, io] = r;
         loans += l; os += o; defOs += df; dpd += dp; grace += gc; late16 += l16; irOs += io;
         if (!byYr[yr]) byYr[yr] = {loans:0, os:0, defOs:0, dpd:0, irOs:0};
         byYr[yr].loans += l; byYr[yr].os += o; byYr[yr].defOs += df; byYr[yr].dpd += dp; byYr[yr].irOs += io;
+        byBkt[bkt].loans += l; byBkt[bkt].os += o; byBkt[bkt].defOs += df; byBkt[bkt].dpd += dp; byBkt[bkt].irOs += io;
         byGr[gr].loans += l; byGr[gr].os += o; byGr[gr].dpd += dp; byGr[gr].irOs += io;
       }
 
@@ -728,108 +834,198 @@
       document.getElementById('kpiWatchSub').textContent = `Early Watch: ${fmtUsdM(watch)}`;
 
       document.getElementById('sliceLabel').textContent =
-        `Slice: ${fYear.options[fYear.selectedIndex].text} • ${fTerm.options[fTerm.selectedIndex].text} • ${fGrade.options[fGrade.selectedIndex].text} • ${fHome.options[fHome.selectedIndex].text}`;
+        `Slice: ${fBucket.options[fBucket.selectedIndex].text} • ${fYear.options[fYear.selectedIndex].text} • ${fTerm.options[fTerm.selectedIndex].text} • ${fGrade.options[fGrade.selectedIndex].text} • ${fHome.options[fHome.selectedIndex].text}`;
 
       const pCurr = os ? curr / os * 100 : 0;
       const pGrc = os ? grace / os * 100 : 0;
       const pL16 = os ? late16 / os * 100 : 0;
       const pDpd = os ? dpd / os * 100 : 0;
       document.getElementById('statusStackBar').innerHTML = `
-        <div style="width:${pCurr}%; background:var(--teal)" title="Current: ${pCurr.toFixed(2)}%"></div>
-        <div style="width:${pGrc}%; background:var(--info)" title="In Grace Period: ${pGrc.toFixed(2)}%"></div>
-        <div style="width:${pL16}%; background:var(--warning)" title="Late 16-30d: ${pL16.toFixed(2)}%"></div>
-        <div style="width:${pDpd}%; background:var(--error)" title="DPD > 30: ${pDpd.toFixed(2)}%"></div>`;
+        <div style="width:${pCurr}%; background:var(--teal)"></div>
+        <div style="width:${pGrc}%; background:var(--info)"></div>
+        <div style="width:${pL16}%; background:var(--warning)"></div>
+        <div style="width:${pDpd}%; background:var(--error)"></div>`;
       document.getElementById('statusLegend').innerHTML = `
         <span class="legend-item"><span class="dot" style="background:var(--teal)"></span>Current: <strong>${fmtUsdM(curr)}</strong> (${pCurr.toFixed(2)}%)</span>
         <span class="legend-item"><span class="dot" style="background:var(--info)"></span>In Grace Period: <strong>${fmtUsdM(grace)}</strong> (${pGrc.toFixed(2)}%)</span>
         <span class="legend-item"><span class="dot" style="background:var(--warning)"></span>Late 16–30d: <strong>${fmtUsdM(late16)}</strong> (${pL16.toFixed(2)}%)</span>
         <span class="legend-item"><span class="dot" style="background:var(--error)"></span>DPD &gt; 30: <strong>${fmtUsdM(dpd)}</strong> (${pDpd.toFixed(2)}%)</span>`;
 
-      renderExecYearlySvg(byYr);
+      renderExecMainChart(byBkt, byYr);
       renderExecGradeBars(byGr, os);
 
       const watchRoll50 = os ? (1 - (dpd + watch * 0.5) / os) * 100 : 100;
       const rollDropBps = Math.round((tkb - watchRoll50) * 100);
       const worstGr = Object.entries(byGr).filter(([,v]) => v.os > 0).sort((a,b) => (1 - a[1].dpd/a[1].os) - (1 - b[1].dpd/b[1].os))[0];
-      const worstYr = Object.entries(byYr).filter(([,v]) => v.os > 0).sort((a,b) => (1 - a[1].dpd/a[1].os) - (1 - b[1].dpd/b[1].os))[0];
+      const worstBkt = Object.entries(byBkt).filter(([,v]) => v.os > 0).sort((a,b) => (1 - a[1].dpd/a[1].os) - (1 - b[1].dpd/b[1].os))[0];
       document.getElementById('execAlerts').innerHTML = `
         <div class="card" style="border-left:4px solid var(--warning)">
           <div style="font-weight:700; color:var(--warning); margin-bottom:4px">Roll-Rate Sensitivity (50% Watch Roll)</div>
           <div style="color:var(--text-body)">If half of the <strong>${fmtUsdM(watch)}</strong> Grace + 16–30d watch book rolls past 30 DPD, slice TKB30 falls <strong>-${rollDropBps} bps</strong> to <strong>${watchRoll50.toFixed(2)}%</strong>.</div>
         </div>
         <div class="card" style="border-left:4px solid var(--error)">
-          <div style="font-weight:700; color:var(--error); margin-bottom:4px">Weakest Credit Grade in Slice</div>
-          <div style="color:var(--text-body)">${worstGr ? `<strong>Grade ${worstGr[0]}</strong> posts <strong>${((1-worstGr[1].dpd/worstGr[1].os)*100).toFixed(2)}% TKB30</strong> with <strong>${fmtUsdM(worstGr[1].dpd)}</strong> DPD&gt;30 on ${fmtUsdM(worstGr[1].os)} OS.` : 'No active grades.'}</div>
+          <div style="font-weight:700; color:var(--error); margin-bottom:4px">Weakest Monthly Bucket in Slice</div>
+          <div style="color:var(--text-body)">${worstBkt ? `<strong>${BUCKET_META[worstBkt[0]].label}</strong> posts <strong>${((1-worstBkt[1].dpd/worstBkt[1].os)*100).toFixed(2)}% TKB30</strong> (${fmtUsdM(worstBkt[1].dpd)} DPD&gt;30 • ${(worstBkt[1].irOs/worstBkt[1].os*100).toFixed(2)}% APR).` : 'No active cohorts.'}</div>
         </div>
         <div class="card" style="border-left:4px solid var(--teal)">
-          <div style="font-weight:700; color:var(--teal); margin-bottom:4px">Weakest Vintage Cohort in Slice</div>
-          <div style="color:var(--text-body)">${worstYr ? `<strong>${worstYr[0]} Cohort</strong> posts <strong>${((1-worstYr[1].dpd/worstYr[1].os)*100).toFixed(2)}% TKB30</strong> (${fmtUsdM(worstYr[1].dpd)} DPD&gt;30 • ${(worstYr[1].irOs/worstYr[1].os*100).toFixed(2)}% APR).` : 'No active cohorts.'}</div>
+          <div style="font-weight:700; color:var(--teal); margin-bottom:4px">Weakest Credit Grade in Slice</div>
+          <div style="color:var(--text-body)">${worstGr ? `<strong>Grade ${worstGr[0]}</strong> posts <strong>${((1-worstGr[1].dpd/worstGr[1].os)*100).toFixed(2)}% TKB30</strong> with <strong>${fmtUsdM(worstGr[1].dpd)}</strong> DPD&gt;30 on ${fmtUsdM(worstGr[1].os)} OS.` : 'No active grades.'}</div>
         </div>`;
     }
 
-    function renderExecYearlySvg(byYr) {
-      const yrs = [2012,2013,2014,2015,2016,2017,2018,2019].filter(y => byYr[y] && byYr[y].os > 0);
-      if (!yrs.length) {
-        document.getElementById('execYearlySvg').innerHTML = '<div style="padding:40px; text-align:center; color:var(--muted)">No loans match the selected slice.</div>';
-        return;
-      }
-      const w = 660, h = 250, pL = 54, pR = 52, pT = 26, pB = 30;
-      const pw = w - pL - pR, ph = h - pT - pB;
-      const maxOs = Math.max(...yrs.map(y => byYr[y].os / 1e6)) * 1.25 || 10;
-      const tkbs = yrs.map(y => (1 - byYr[y].dpd / byYr[y].os) * 100);
-      const minT = Math.max(80, Math.floor(Math.min(...tkbs, 96) - 1));
-      const maxT = 100.3;
-      const step = pw / yrs.length;
-      const bw = Math.min(46, step * 0.52);
-      const yOs = v => pT + ph - (v / maxOs) * ph;
-      const yTk = v => pT + ph - ((v - minT) / (maxT - minT)) * ph;
+    function renderExecMainChart(byBkt, byYr) {
+      const titleEl = document.getElementById('execChartTitle');
+      const wrap = document.getElementById('execMainSvg');
+      if (execChartMode === 'buckets') {
+        titleEl.textContent = 'Monthly 4-Bucket Cohort Performance (TKB30 % & OS Exposure)';
+        const keys = ['LOW_95','DROP','OTHER','HIGH_995'].filter(k => byBkt[k] && byBkt[k].os > 0);
+        if (!keys.length) { wrap.innerHTML = '<div style="padding:40px; text-align:center; color:var(--muted)">No matching loans in slice.</div>'; return; }
+        const w = 660, h = 250, pL = 56, pR = 52, pT = 28, pB = 34;
+        const pw = w - pL - pR, ph = h - pT - pB;
+        const tkbs = keys.map(k => (1 - byBkt[k].dpd / byBkt[k].os) * 100);
+        const minT = Math.max(85, Math.floor(Math.min(...tkbs, 93) - 1));
+        const maxT = 100.3;
+        const step = pw / keys.length;
+        const bw = Math.min(82, step * 0.56);
+        const yTk = v => pT + ph - ((v - minT) / (maxT - minT)) * ph;
 
-      let svg = '';
-      for (let i = 0; i <= 4; i++) {
-        const yy = pT + (ph / 4) * i;
-        const oTick = (maxOs * (1 - i / 4)).toFixed(maxOs < 20 ? 1 : 0);
-        const tTick = (maxT - ((maxT - minT) / 4) * i).toFixed(1);
-        svg += `<line x1="${pL}" y1="${yy}" x2="${w-pR}" y2="${yy}" stroke="var(--border)" stroke-dasharray="3,3" />`;
-        svg += `<text x="${pL-6}" y="${yy+4}" text-anchor="end" font-size="11.5" fill="var(--muted)">$${oTick}M</text>`;
-        svg += `<text x="${w-pR+6}" y="${yy+4}" text-anchor="start" font-size="11.5" fill="var(--muted)">${tTick}%</text>`;
-      }
-      if (98.11 >= minT && 98.11 <= maxT) {
-        const ay = yTk(98.11);
-        svg += `<line x1="${pL}" y1="${ay}" x2="${w-pR}" y2="${ay}" stroke="var(--teal)" stroke-width="1.4" stroke-dasharray="5,4" />`;
-      }
-      const pts = [];
-      yrs.forEach((yr, i) => {
-        const d = byYr[yr];
-        const osM = d.os / 1e6;
-        const t = (1 - d.dpd / d.os) * 100;
-        const cx = pL + step * i + step / 2;
-        const by = yOs(osM);
-        const bh = Math.max(3, pT + ph - by);
-        const col = t < 97.0 ? 'var(--error)' : (yr === 2017 ? 'var(--warning)' : 'var(--teal)');
-        svg += `<rect class="yr-hit" style="cursor:pointer" data-yr="${yr}" x="${cx-bw/2}" y="${by}" width="${bw}" height="${bh}" rx="4" fill="${col}" opacity="0.82" />`;
-        pts.push(`${cx},${yTk(t)}`);
-        svg += `<text x="${cx}" y="${h-8}" text-anchor="middle" font-size="12" font-weight="700" fill="var(--muted)">${yr}</text>`;
-      });
-      svg += `<polyline fill="none" stroke="var(--navy)" stroke-width="2.3" points="${pts.join(' ')}" />`;
-      yrs.forEach((yr, i) => {
-        const d = byYr[yr];
-        const t = (1 - d.dpd / d.os) * 100;
-        const cx = pL + step * i + step / 2;
-        const ty = yTk(t);
-        svg += `<circle class="yr-hit" style="cursor:pointer" data-yr="${yr}" cx="${cx}" cy="${ty}" r="4.8" fill="var(--surface)" stroke="var(--navy)" stroke-width="2.2" />`;
-        svg += `<text x="${cx}" y="${ty-10}" text-anchor="middle" font-size="11.5" font-weight="700" paint-order="stroke" stroke="var(--surface)" stroke-width="3.5" stroke-linejoin="round" fill="${t < 97 ? 'var(--error)' : 'var(--navy)'}">${t.toFixed(1)}%</text>`;
-      });
-
-      const wrap = document.getElementById('execYearlySvg');
-      wrap.innerHTML = `<svg viewBox="0 0 ${w} ${h}" style="width:100%; min-width:500px; height:auto">${svg}</svg>`;
-      wrap.querySelectorAll('.yr-hit').forEach(el => {
-        el.addEventListener('mouseenter', () => {
-          const y = el.dataset.yr, d = byYr[y];
+        let svg = '';
+        for (let i = 0; i <= 4; i++) {
+          const yy = pT + (ph / 4) * i;
+          const tTick = (maxT - ((maxT - minT) / 4) * i).toFixed(1);
+          svg += `<line x1="${pL}" y1="${yy}" x2="${w-pR}" y2="${yy}" stroke="var(--border)" stroke-dasharray="3,3" />`;
+          svg += `<text x="${pL-8}" y="${yy+4}" text-anchor="end" font-size="11.5" fill="var(--muted)">${tTick}%</text>`;
+        }
+        if (98.11 >= minT && 98.11 <= maxT) {
+          const ay = yTk(98.11);
+          svg += `<line x1="${pL}" y1="${ay}" x2="${w-pR}" y2="${ay}" stroke="var(--navy)" stroke-width="1.3" stroke-dasharray="5,4" />`;
+          svg += `<text x="${pL+6}" y="${ay-6}" text-anchor="start" font-size="11" font-weight="700" paint-order="stroke" stroke="var(--surface)" stroke-width="3" fill="var(--navy)">Portfolio Avg 98.11%</text>`;
+        }
+        keys.forEach((k, i) => {
+          const d = byBkt[k], m = BUCKET_META[k];
           const t = (1 - d.dpd / d.os) * 100;
-          document.getElementById('yrHoverBox').textContent = `${y}: ${fmtInt(d.loans)} loans | OS ${fmtUsdM(d.os)} | DPD>30 ${fmtUsdM(d.dpd)} | TKB30 ${t.toFixed(2)}%`;
+          const cx = pL + step * i + step / 2;
+          const by = yTk(t);
+          const bh = Math.max(6, pT + ph - by);
+          svg += `<rect class="bkt-hit" style="cursor:pointer" data-k="${k}" x="${cx-bw/2}" y="${by}" width="${bw}" height="${bh}" rx="6" fill="${m.col}" opacity="0.86" />`;
+          svg += `<text x="${cx}" y="${by-8}" text-anchor="middle" font-size="12" font-weight="800" paint-order="stroke" stroke="var(--surface)" stroke-width="3.5" stroke-linejoin="round" fill="${m.col}">${t.toFixed(2)}%</text>`;
+          svg += `<text x="${cx}" y="${Math.min(pT+ph-10, by+18)}" text-anchor="middle" font-size="11" font-weight="700" fill="#FFFFFF">${fmtUsdM(d.os)}</text>`;
+          svg += `<text x="${cx}" y="${h-10}" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--navy)">${m.short}</text>`;
         });
-      });
+        wrap.innerHTML = `<svg viewBox="0 0 ${w} ${h}" style="width:100%; min-width:480px; height:auto">${svg}</svg>`;
+        wrap.querySelectorAll('.bkt-hit').forEach(el => {
+          el.addEventListener('mouseenter', () => {
+            const k = el.dataset.k, d = byBkt[k];
+            const t = (1 - d.dpd / d.os) * 100;
+            document.getElementById('execHoverBox').textContent = `${BUCKET_META[k].label}: ${fmtInt(d.loans)} loans | OS ${fmtUsdM(d.os)} | DPD>30 ${fmtUsdM(d.dpd)} | TKB30 ${t.toFixed(2)}% | APR ${(d.irOs/d.os*100).toFixed(2)}%`;
+          });
+        });
+      } else if (execChartMode === 'monthly') {
+        titleEl.textContent = 'All 89 Monthly Cohorts TKB30 Trajectory (Color-Coded by Bucket)';
+        const ms = RAW.monthly_rich.filter(m => {
+          if (fBucket.value !== 'ALL' && m[1] !== fBucket.value) return false;
+          const yr = Number(m[0].slice(0,4));
+          if (fYear.value === 'ANOM' && yr > 2014) return false;
+          if (fYear.value === 'MOD' && yr < 2015) return false;
+          if (!['ALL','ANOM','MOD'].includes(fYear.value) && String(yr) !== fYear.value) return false;
+          return true;
+        });
+        if (!ms.length) { wrap.innerHTML = '<div style="padding:40px; text-align:center; color:var(--muted)">No monthly cohorts match filters.</div>'; return; }
+        const w = 660, h = 250, pL = 50, pR = 18, pT = 22, pB = 30;
+        const pw = w - pL - pR, ph = h - pT - pB;
+        const minT = 92.5, maxT = 100.3;
+        const xAt = i => ms.length === 1 ? pL + pw/2 : pL + (i / (ms.length - 1)) * pw;
+        const yAt = v => pT + ph - ((v - minT) / (maxT - minT)) * ph;
+        let svg = '';
+        [93, 95, 97, 99, 100].forEach(tk => {
+          const yy = yAt(tk);
+          svg += `<line x1="${pL}" y1="${yy}" x2="${w-pR}" y2="${yy}" stroke="var(--border)" stroke-dasharray="3,3" />`;
+          svg += `<text x="${pL-6}" y="${yy+4}" text-anchor="end" font-size="11.5" fill="var(--muted)">${tk}%</text>`;
+        });
+        svg += `<line x1="${pL}" y1="${yAt(98.11)}" x2="${w-pR}" y2="${yAt(98.11)}" stroke="var(--success)" stroke-width="1.2" stroke-dasharray="5,4" />`;
+        svg += `<line x1="${pL}" y1="${yAt(95.0)}" x2="${w-pR}" y2="${yAt(95.0)}" stroke="var(--error)" stroke-width="1.1" stroke-dasharray="3,3" />`;
+        const pts = ms.map((m, i) => `${xAt(i).toFixed(1)},${yAt((1-m[5]/m[3])*100).toFixed(1)}`);
+        svg += `<polyline fill="none" stroke="var(--teal)" stroke-width="1.9" points="${pts.join(' ')}" />`;
+        ms.forEach((m, i) => {
+          const [ym, bkt, l, os, df, dpd] = m;
+          const tkb = (1 - dpd/os)*100;
+          const cx = xAt(i), cy = yAt(tkb);
+          if (ym.endsWith('-01') || i === 0) svg += `<text x="${cx}" y="${h-8}" text-anchor="middle" font-size="11" fill="var(--muted)">${ym.slice(0,4)}</text>`;
+          if (bkt !== 'OTHER') {
+            svg += `<circle cx="${cx}" cy="${cy}" r="4.2" fill="${BUCKET_META[bkt].col}" stroke="var(--surface)" stroke-width="1.3" />`;
+          }
+          svg += `<circle class="em-hit" style="cursor:pointer" data-idx="${i}" cx="${cx}" cy="${cy}" r="6" fill="transparent" />`;
+        });
+        wrap.innerHTML = `<svg viewBox="0 0 ${w} ${h}" style="width:100%; min-width:500px; height:auto">${svg}</svg>`;
+        wrap.querySelectorAll('.em-hit').forEach(el => {
+          el.addEventListener('mouseenter', () => {
+            const m = ms[Number(el.dataset.idx)];
+            const tkb = (1 - m[5]/m[3])*100;
+            const mom = m[10] !== null ? ` | MoM ${m[10]>=0?'+':''}${m[10].toFixed(2)} pp` : '';
+            document.getElementById('execHoverBox').textContent = `${m[0]} [${BUCKET_META[m[1]].short}]: ${fmtInt(m[2])} custs | OS ${fmtUsdM(m[3])} | TKB30 ${tkb.toFixed(2)}%${mom}`;
+          });
+        });
+      } else {
+        titleEl.textContent = 'Yearly Cohort Exposure ($M) vs. TKB30 (%)';
+        const yrs = [2012,2013,2014,2015,2016,2017,2018,2019].filter(y => byYr[y] && byYr[y].os > 0);
+        if (!yrs.length) { wrap.innerHTML = '<div style="padding:40px; text-align:center; color:var(--muted)">No loans match slice.</div>'; return; }
+        const w = 660, h = 250, pL = 54, pR = 52, pT = 26, pB = 30;
+        const pw = w - pL - pR, ph = h - pT - pB;
+        const maxOs = Math.max(...yrs.map(y => byYr[y].os / 1e6)) * 1.25 || 10;
+        const tkbs = yrs.map(y => (1 - byYr[y].dpd / byYr[y].os) * 100);
+        const minT = Math.max(80, Math.floor(Math.min(...tkbs, 96) - 1));
+        const maxT = 100.3;
+        const step = pw / yrs.length;
+        const bw = Math.min(46, step * 0.52);
+        const yOs = v => pT + ph - (v / maxOs) * ph;
+        const yTk = v => pT + ph - ((v - minT) / (maxT - minT)) * ph;
+
+        let svg = '';
+        for (let i = 0; i <= 4; i++) {
+          const yy = pT + (ph / 4) * i;
+          const oTick = (maxOs * (1 - i / 4)).toFixed(maxOs < 20 ? 1 : 0);
+          const tTick = (maxT - ((maxT - minT) / 4) * i).toFixed(1);
+          svg += `<line x1="${pL}" y1="${yy}" x2="${w-pR}" y2="${yy}" stroke="var(--border)" stroke-dasharray="3,3" />`;
+          svg += `<text x="${pL-6}" y="${yy+4}" text-anchor="end" font-size="11.5" fill="var(--muted)">$${oTick}M</text>`;
+          svg += `<text x="${w-pR+6}" y="${yy+4}" text-anchor="start" font-size="11.5" fill="var(--muted)">${tTick}%</text>`;
+        }
+        const pts = [];
+        yrs.forEach((yr, i) => {
+          const d = byYr[yr];
+          const t = (1 - d.dpd / d.os) * 100;
+          const cx = pL + step * i + step / 2;
+          const by = yOs(d.os / 1e6);
+          const bh = Math.max(3, pT + ph - by);
+          const col = t < 97.0 ? 'var(--error)' : (yr === 2017 ? 'var(--warning)' : 'var(--teal)');
+          svg += `<rect class="yr-hit" style="cursor:pointer" data-yr="${yr}" x="${cx-bw/2}" y="${by}" width="${bw}" height="${bh}" rx="4" fill="${col}" opacity="0.82" />`;
+          pts.push(`${cx},${yTk(t)}`);
+          svg += `<text x="${cx}" y="${h-8}" text-anchor="middle" font-size="12" font-weight="700" fill="var(--muted)">${yr}</text>`;
+        });
+        svg += `<polyline fill="none" stroke="var(--navy)" stroke-width="2.3" points="${pts.join(' ')}" />`;
+        yrs.forEach((yr, i) => {
+          const d = byYr[yr], t = (1 - d.dpd / d.os) * 100;
+          const cx = pL + step * i + step / 2, ty = yTk(t);
+          svg += `<circle class="yr-hit" style="cursor:pointer" data-yr="${yr}" cx="${cx}" cy="${ty}" r="4.8" fill="var(--surface)" stroke="var(--navy)" stroke-width="2.2" />`;
+          svg += `<text x="${cx}" y="${ty-10}" text-anchor="middle" font-size="11.5" font-weight="700" paint-order="stroke" stroke="var(--surface)" stroke-width="3.5" stroke-linejoin="round" fill="${t < 97 ? 'var(--error)' : 'var(--navy)'}">${t.toFixed(1)}%</text>`;
+        });
+        wrap.innerHTML = `<svg viewBox="0 0 ${w} ${h}" style="width:100%; min-width:500px; height:auto">${svg}</svg>`;
+        wrap.querySelectorAll('.yr-hit').forEach(el => {
+          el.addEventListener('mouseenter', () => {
+            const y = el.dataset.yr, d = byYr[y], t = (1 - d.dpd / d.os) * 100;
+            document.getElementById('execHoverBox').textContent = `${y}: ${fmtInt(d.loans)} loans | OS ${fmtUsdM(d.os)} | DPD>30 ${fmtUsdM(d.dpd)} | TKB30 ${t.toFixed(2)}%`;
+          });
+        });
+      }
     }
+
+    document.querySelectorAll('.emode-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.emode-btn').forEach(b => { b.classList.remove('btn-primary'); b.classList.add('btn-surface'); });
+        btn.classList.remove('btn-surface'); btn.classList.add('btn-primary');
+        execChartMode = btn.dataset.emode;
+        updateExecView();
+      });
+    });
 
     function renderExecGradeBars(byGr, totOs) {
       document.getElementById('execGradeBars').innerHTML = ['A','B','C','D','E','F','G'].map(g => {
@@ -851,138 +1047,256 @@
       }).join('');
     }
 
-    [fYear, fTerm, fGrade, fHome].forEach(sel => sel.addEventListener('change', updateExecView));
+    [fBucket, fYear, fTerm, fGrade, fHome].forEach(sel => sel.addEventListener('change', updateExecView));
     document.getElementById('btnReset').addEventListener('click', () => {
-      fYear.value = 'ALL'; fTerm.value = 'ALL'; fGrade.value = 'ALL'; fHome.value = 'ALL';
+      fBucket.value = 'ALL'; fYear.value = 'ALL'; fTerm.value = 'ALL'; fGrade.value = 'ALL'; fHome.value = 'ALL';
       updateExecView();
     });
 
-    // ==================== TAB 2: MONTHLY TIMELINE & ANOMALY ====================
-    function renderMonthlyTimeline() {
-      const ms = RAW.monthly;
-      const w = 980, h = 235, pL = 52, pR = 20, pT = 22, pB = 34;
+    // ==================== TAB 2: MONTHLY 4-BUCKET FORENSICS ====================
+    function initCohortTab() {
+      const mb = RAW.monthly_buckets;
+      document.getElementById('bucketCards').innerHTML = ['LOW_95','DROP','HIGH_995','OTHER'].map(k => {
+        const b = mb[k], m = BUCKET_META[k];
+        return `
+          <div class="card kpi" style="border-top-color:${m.col}; cursor:pointer" data-jump="${k}" title="Click to filter Executive Overview to this bucket">
+            <div class="kpi-label"><span style="color:${m.col}">${b.name}</span><span class="pill" style="background:${m.col}">${b.months_count} mos</span></div>
+            <div class="kpi-val" style="color:${m.col}">${b.tkb.toFixed(2)}% <span style="font-size:12px; font-weight:600; color:var(--muted)">TKB30</span></div>
+            <div class="kpi-sub"><strong>${fmtInt(b.loans)}</strong> custs • OS <strong>${fmtUsdM(b.os)}</strong> • DPD&gt;30 ${fmtUsdM(b.dpd)}</div>
+            <div class="kpi-sub" style="padding-top:6px; border-top:1px solid var(--border); font-size:11px">${m.rule}</div>
+          </div>`;
+      }).join('');
+
+      document.querySelectorAll('[data-jump]').forEach(card => {
+        card.addEventListener('click', () => {
+          document.getElementById('mBucketFilter').value = card.dataset.jump;
+          renderMonthlyTable();
+        });
+      });
+
+      // Full 89-Month Timeline SVG with 4-Bucket Color Markers
+      const ms = RAW.monthly_rich;
+      const w = 1040, h = 250, pL = 52, pR = 24, pT = 26, pB = 34;
       const pw = w - pL - pR, ph = h - pT - pB;
       const minT = 92.5, maxT = 100.3;
       const xAt = i => pL + (i / (ms.length - 1)) * pw;
       const yAt = v => pT + ph - ((v - minT) / (maxT - minT)) * ph;
 
       let svg = '';
-      [93, 95, 97, 99, 100].forEach(tick => {
-        const yy = yAt(tick);
+      [93, 95, 97, 99, 100].forEach(tk => {
+        const yy = yAt(tk);
         svg += `<line x1="${pL}" y1="${yy}" x2="${w-pR}" y2="${yy}" stroke="var(--border)" stroke-dasharray="3,3" />`;
-        svg += `<text x="${pL-8}" y="${yy+4}" text-anchor="end" font-size="11.5" fill="var(--muted)">${tick}%</text>`;
+        svg += `<text x="${pL-8}" y="${yy+4}" text-anchor="end" font-size="11.5" fill="var(--muted)">${tk}%</text>`;
       });
-      svg += `<line x1="${pL}" y1="${yAt(98.11)}" x2="${w-pR}" y2="${yAt(98.11)}" stroke="var(--success)" stroke-width="1.4" stroke-dasharray="5,4" />`;
-      svg += `<line x1="${pL}" y1="${yAt(97.0)}" x2="${w-pR}" y2="${yAt(97.0)}" stroke="var(--error)" stroke-width="1.2" stroke-dasharray="4,4" />`;
+      svg += `<line x1="${pL}" y1="${yAt(98.11)}" x2="${w-pR}" y2="${yAt(98.11)}" stroke="var(--teal)" stroke-width="1.3" stroke-dasharray="5,4" />`;
+      svg += `<line x1="${pL}" y1="${yAt(95.0)}" x2="${w-pR}" y2="${yAt(95.0)}" stroke="var(--error)" stroke-width="1.2" stroke-dasharray="4,4" />`;
+      svg += `<text x="${w-pR-4}" y="${yAt(95.0)-5}" text-anchor="end" font-size="11" font-weight="700" fill="var(--error)">95.0% Low-TKB30 Cutoff</text>`;
 
-      const pts = ms.map((m, i) => `${xAt(i).toFixed(1)},${yAt((1 - m[4]/m[2])*100).toFixed(1)}`);
-      svg += `<polyline fill="none" stroke="var(--teal)" stroke-width="2.1" points="${pts.join(' ')}" />`;
+      const pts = ms.map((m, i) => `${xAt(i).toFixed(1)},${yAt((1-m[5]/m[3])*100).toFixed(1)}`);
+      svg += `<polyline fill="none" stroke="var(--navy)" stroke-width="1.9" opacity="0.78" points="${pts.join(' ')}" />`;
 
       ms.forEach((m, i) => {
-        const [ym, l, os, df, dpd, apr] = m;
-        const tkb = (1 - dpd / os) * 100;
+        const [ym, bkt, l, os, df, dpd, wt, apr, t60, dg, mom] = m;
+        const tkb = (1 - dpd/os)*100;
         const cx = xAt(i), cy = yAt(tkb);
         if (ym.endsWith('-01') || i === 0) {
           svg += `<text x="${cx}" y="${h-10}" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--muted)">${ym.slice(0,4)}</text>`;
         }
-        if (ym === '2014-04' || ym === '2017-05' || ym === '2019-02') {
-          const col = ym === '2019-02' ? 'var(--success)' : (ym === '2014-04' ? 'var(--error)' : 'var(--warning)');
-          svg += `<circle cx="${cx}" cy="${cy}" r="5" fill="${col}" stroke="var(--surface)" stroke-width="1.5" />`;
-          const ly = ym === '2019-02' ? cy - 9 : cy + 16;
-          svg += `<text x="${cx}" y="${ly}" text-anchor="middle" font-size="11.5" font-weight="700" fill="${col}">${ym} (${tkb.toFixed(1)}%)</text>`;
+        if (bkt === 'LOW_95') {
+          svg += `<circle cx="${cx}" cy="${cy}" r="4.8" fill="var(--error)" stroke="var(--surface)" stroke-width="1.5" />`;
+          if (ym === '2014-04') svg += `<text x="${cx}" y="${cy+15}" text-anchor="middle" font-size="11" font-weight="700" fill="var(--error)">14-04 (93.28%)</text>`;
+        } else if (bkt === 'DROP') {
+          svg += `<polygon points="${cx},${cy-6.5} ${cx+6.5},${cy} ${cx},${cy+6.5} ${cx-6.5},${cy}" fill="var(--warning)" stroke="var(--surface)" stroke-width="1.4" />`;
+          svg += `<text x="${cx}" y="${cy+18}" text-anchor="middle" font-size="11" font-weight="700" fill="var(--warning)">${ym.slice(2)} (${mom.toFixed(2)}pp)</text>`;
+        } else if (bkt === 'HIGH_995') {
+          svg += `<circle cx="${cx}" cy="${cy}" r="5" fill="var(--success)" stroke="var(--surface)" stroke-width="1.5" />`;
+          if (ym === '2019-02') svg += `<text x="${cx}" y="${cy-9}" text-anchor="middle" font-size="11" font-weight="700" fill="var(--success)">19-02 (99.85%)</text>`;
         }
-        svg += `<circle class="m-hit" style="cursor:pointer" data-idx="${i}" cx="${cx}" cy="${cy}" r="6" fill="transparent" />`;
+        svg += `<circle class="m-hit" style="cursor:pointer" data-idx="${i}" cx="${cx}" cy="${cy}" r="6.5" fill="transparent" />`;
       });
 
       const wrap = document.getElementById('monthlyTimelineSvg');
-      wrap.innerHTML = `<svg viewBox="0 0 ${w} ${h}" style="width:100%; min-width:680px; height:auto">${svg}</svg>`;
+      wrap.innerHTML = `<svg viewBox="0 0 ${w} ${h}" style="width:100%; min-width:720px; height:auto">${svg}</svg>`;
       wrap.querySelectorAll('.m-hit').forEach(el => {
         el.addEventListener('mouseenter', () => {
-          const [ym, l, os, df, dpd, apr] = ms[Number(el.dataset.idx)];
-          const tkb = (1 - dpd / os) * 100;
-          document.getElementById('monthReadout').textContent = `${ym} | ${fmtInt(l)} loans | OS ${fmtUsdM(os)} | DPD>30 ${fmtUsdM(dpd)} | TKB30 ${tkb.toFixed(2)}% | APR ${apr.toFixed(2)}%`;
+          const m = ms[Number(el.dataset.idx)];
+          const tkb = (1 - m[5]/m[3])*100;
+          const momStr = m[10] !== null ? ` | MoM ${m[10]>=0?'+':''}${m[10].toFixed(2)} pp` : '';
+          document.getElementById('monthReadout').textContent =
+            `${m[0]} [${BUCKET_META[m[1]].short}] | ${fmtInt(m[2])} custs | OS ${fmtUsdM(m[3])} | TKB30 ${tkb.toFixed(2)}%${momStr} | 60m ${m[8]}% | APR ${m[7]}%`;
         });
       });
-    }
 
-    const ANOM_COMPS = {
-      y1214: {
-        summary: '<strong>2012–2014 Anomaly Vintages</strong> (9,496 loans • $155.28M OS • <strong style="color:var(--error)">96.62% TKB30</strong>) vs. <strong>2015–2019 Cohorts</strong> (166,591 loans • $2.646B OS • <strong style="color:var(--success)">98.19% TKB30</strong>)',
-        cards: [
-          ['1. Lower Home Ownership?', 'NUANCED (OWN: YES)', 'var(--warning)', 'OWN 9.55% | OWN+MORT 62.30%', 'OWN 11.87% | OWN+MORT 60.61%', 'Outright OWN is -2.32 pp lower, while MORTGAGE is higher from surviving 60m homeowners.'],
-          ['2. Lower Annual Income?', 'YES (-7.7% Mean)', 'var(--error)', 'Mean $75,142 | Med $65,000', 'Mean $81,419 | Med $68,000', '$6,277 lower mean income (-$3,000 median) leaves a thinner cash buffer.'],
-          ['3. Lower Employment Length?', 'NO (Longer Tenure)', 'var(--success)', 'Mean 6.38 yrs | 10+y 35.74%', 'Mean 5.82 yrs | 10+y 32.36%', 'Anomaly borrowers hold +0.56 years longer tenure; job tenure is not the driver.'],
-          ['4. Concentrated on States?', 'NO (Same Footprint)', 'var(--success)', 'Top 5 (40.5%): CA NY TX FL IL', 'Top 5 (41.4%): CA TX NY FL IL', 'Exact same top-5 states with slightly lower concentration (-0.9 pp).'],
-          ['5. Concentrated on Purpose?', 'YES (+6.0 pp DC)', 'var(--error)', 'Debt Consol: 60.83% (DC+CC 84.7%)', 'Debt Consol: 54.83% (DC+CC 79.4%)', 'Significantly heavier reliance on debt consolidation loans.'],
-          ['6. Higher Interest Rate?', 'YES (+136 bps #1)', 'var(--error)', 'Avg 14.22% | Wtd 14.62% | D–G 33%', 'Avg 12.86% | Wtd 12.96% | D–G 18%', 'Nearly 2× subprime Grades D–G share and +166 bps weighted APR is the #1 loss driver.']
+      // 4-Bucket 6-Question Deep Dive Matrix
+      const L = mb.LOW_95, D = mb.DROP, H = mb.HIGH_995, O = mb.OTHER;
+      const matrixRows = [
+        [
+          '1. Lower Home Ownership Rate?',
+          `OWN: <strong>${L.own}%</strong><br>OWN+MORT: ${L.own_mort}%<br>RENT: ${L.rent}%`,
+          `OWN: <strong>${D.own}%</strong><br>OWN+MORT: ${D.own_mort}%<br>RENT: ${D.rent}%`,
+          `OWN: <strong>${H.own}%</strong><br>OWN+MORT: ${H.own_mort}%<br>RENT: ${H.rent}%`,
+          `OWN: <strong>${O.own}%</strong><br>OWN+MORT: ${O.own_mort}%<br>RENT: ${O.rent}%`,
+          `<span class="pill" style="background:var(--warning)">NUANCED</span> Low &lt;95% has <strong>-3.52 pp lower outright OWN</strong> (8.17% vs 11.69%) but higher MORTGAGE (62.9%) from 60m borrowers. Sudden Drop matches High TKB30.`
+        ],
+        [
+          '2. Lower Annual Income?',
+          `Mean: <strong>${fmtUsd(L.mean_inc)}</strong><br>Median: ${fmtUsd(L.med_inc)}`,
+          `Mean: <strong>${fmtUsd(D.mean_inc)}</strong><br>Median: ${fmtUsd(D.med_inc)}`,
+          `Mean: <strong>${fmtUsd(H.mean_inc)}</strong><br>Median: ${fmtUsd(H.med_inc)}`,
+          `Mean: <strong>${fmtUsd(O.mean_inc)}</strong><br>Median: ${fmtUsd(O.med_inc)}`,
+          `<span class="pill" style="background:var(--error)">YES for Low &lt;95%</span> Mean is <strong>-7.0% lower</strong> ($75.3K vs $80.9K). <strong>NO for Sudden Drop</strong> ($83.1K—actually highest!).`
+        ],
+        [
+          '3. Lower Employment Length?',
+          `Mean: <strong>${L.mean_emp} yrs</strong><br>10+ yrs: ${L.emp10}%<br>n/a: ${L.emp_na}%`,
+          `Mean: <strong>${D.mean_emp} yrs</strong><br>10+ yrs: ${D.emp10}%<br>n/a: ${D.emp_na}%`,
+          `Mean: <strong>${H.mean_emp} yrs</strong><br>10+ yrs: ${H.emp10}%<br>n/a: ${H.emp_na}%`,
+          `Mean: <strong>${O.mean_emp} yrs</strong><br>10+ yrs: ${O.emp10}%<br>n/a: ${O.emp_na}%`,
+          `<span class="pill" style="background:var(--success)">NO</span> Low &lt;95% has <strong>longer tenure (+0.93 yrs)</strong> and more 10+ yr workers (39.0%). Sudden Drop matches baseline (5.83 yrs).`
+        ],
+        [
+          '4. Concentrated on Certain States?',
+          `Top 5: <strong>${L.top5_st_sh}%</strong><br>${L.top5_st.map(x=>x[0]).join(', ')}`,
+          `Top 5: <strong>${D.top5_st_sh}%</strong><br>${D.top5_st.map(x=>x[0]).join(', ')}`,
+          `Top 5: <strong>${H.top5_st_sh}%</strong><br>${H.top5_st.map(x=>x[0]).join(', ')}`,
+          `Top 5: <strong>${O.top5_st_sh}%</strong><br>${O.top5_st.map(x=>x[0]).join(', ')}`,
+          `<span class="pill" style="background:var(--success)">NO</span> All 4 buckets share the exact same top-5 populous states (CA, TX, NY, FL, IL); Low &lt;95% is actually least concentrated (38.5%).`
+        ],
+        [
+          '5. Concentrated on Loan Purpose?',
+          `Debt Consol: <strong>${L.dc}%</strong><br>Credit Card: ${L.cc}%`,
+          `Debt Consol: <strong>${D.dc}%</strong><br>Credit Card: ${D.cc}%`,
+          `Debt Consol: <strong>${H.dc}%</strong><br>Credit Card: ${H.cc}%`,
+          `Debt Consol: <strong>${O.dc}%</strong><br>Credit Card: ${O.cc}%`,
+          `<span class="pill" style="background:var(--error)">YES for Low &lt;95%</span> Debt consolidation surges to <strong>64.88% (+9.43 pp vs base; +12.7 pp vs High TKB30)</strong>. Sudden Drop shows slight +2.1 pp DC &amp; +1.9 pp CC shift vs High TKB30.`
+        ],
+        [
+          '6. Higher Interest Rate &amp; Risk Mix?',
+          `Avg: <strong>${L.avg_rate}%</strong> | Wtd: ${L.w_rate}%<br>60m: ${L.t60}% | D–G: ${L.dg}%`,
+          `Avg: <strong>${D.avg_rate}%</strong> | Wtd: ${D.w_rate}%<br>60m: ${D.t60}% | D–G: ${D.dg}%`,
+          `Avg: <strong>${H.avg_rate}%</strong> | Wtd: ${H.w_rate}%<br>60m: ${H.t60}% | D–G: ${H.dg}%`,
+          `Avg: <strong>${O.avg_rate}%</strong> | Wtd: ${O.w_rate}%<br>60m: ${O.t60}% | D–G: ${O.dg}%`,
+          `<span class="pill" style="background:var(--error)">YES (#1 for Low &lt;95%)</span> <strong>+403 bps higher APR</strong> (16.97% vs 12.94%), 45.7% D–G &amp; 87.7% 60m. <strong>NO for Sudden Drop</strong> (12.77% ≈ High TKB30 12.68%).`
         ]
-      },
-      y2012: {
-        summary: '<strong>2012 Lowest Yearly Cohort</strong> (112 loans • $2.35M OS • <strong style="color:var(--error)">96.25% TKB30</strong>) vs. <strong>2013–2019</strong> (175,975 loans • $2.799B OS • <strong style="color:var(--success)">98.11% TKB30</strong>)',
-        cards: [
-          ['1. Lower Home Ownership?', 'NUANCED (OWN -1.0 pp)', 'var(--warning)', 'OWN 10.71% | OWN+MORT 63.39%', 'OWN 11.75% | OWN+MORT 60.70%', 'Outright OWN slightly lower; MORTGAGE higher across 100% surviving 60m loans.'],
-          ['2. Lower Annual Income?', 'YES (-6.1% Mean)', 'var(--error)', 'Mean $76,163 | Med $69,500', 'Mean $81,084 | Med $68,000', 'Mean income is $4,921 lower than peers (small n=112 sample).'],
-          ['3. Lower Employment Length?', 'NO (+0.74 yrs)', 'var(--success)', 'Mean 6.59 yrs | 10+y 36.61%', 'Mean 5.85 yrs | 10+y 32.54%', 'Longer job tenure across remaining 2012 active loans.'],
-          ['4. Concentrated on States?', 'SLIGHTLY (Small n)', 'var(--warning)', 'Top 5 (50.0%): CA FL NY TX NJ', 'Top 5 (41.3%): CA TX NY FL IL', 'Same core states; higher top-5 share reflects small n=112 sample.'],
-          ['5. Concentrated on Purpose?', 'YES (+9.1 pp DC)', 'var(--error)', 'Debt Consol: 64.29%', 'Debt Consol: 55.15%', 'Nearly two-thirds of active 2012 loans are debt consolidation.'],
-          ['6. Higher Interest Rate?', 'YES (+543 bps!)', 'var(--error)', 'Avg 18.36% | Wtd 18.67% | D–G 61%', 'Avg 12.93% | Wtd 13.05% | D–G 19%', 'Extreme subprime concentration: 60.7% Grades D–G and 100% 60m terms.']
-        ]
-      },
-      m1404: {
-        summary: '<strong>April 2014 Lowest Monthly Cohort</strong> (336 loans • $5.86M OS • <strong style="color:var(--error)">93.28% TKB30</strong>) vs. <strong>All Other Months</strong> (175,751 loans • <strong style="color:var(--success)">98.12% TKB30</strong>)',
-        cards: [
-          ['1. Lower Home Ownership?', 'NUANCED (OWN -4.9 pp)', 'var(--warning)', 'OWN 6.85% | OWN+MORT 66.96%', 'OWN 11.76% | OWN+MORT 60.69%', 'Outright OWN drops to 6.85% while MORTGAGE spikes to 60.12%.'],
-          ['2. Lower Annual Income?', 'YES (-8.6% Mean)', 'var(--error)', 'Mean $74,094 | Med $67,500', 'Mean $81,094 | Med $68,000', '$7,000 lower mean income vs. all other months.'],
-          ['3. Lower Employment Length?', 'NO (+0.61 yrs)', 'var(--success)', 'Mean 6.46 yrs | 10+y 35.42%', 'Mean 5.85 yrs | 10+y 32.54%', 'Longer tenure; employment length did not cause the April 2014 dip.'],
-          ['4. Concentrated on States?', 'NO (-2.6 pp)', 'var(--success)', 'Top 5 (38.7%): CA NY TX IL FL', 'Top 5 (41.3%): CA TX NY FL IL', 'Broadly distributed across core states (lower top-5 share).'],
-          ['5. Concentrated on Purpose?', 'YES (86.9% DC+CC)', 'var(--error)', 'Debt Consol 60.42% | CC 26.49%', 'Debt Consol 55.14% | CC 24.57%', 'Heavily concentrated in consumer debt refinancing.'],
-          ['6. Higher Interest Rate?', 'YES (+318 bps!)', 'var(--error)', 'Avg 16.11% | Wtd 16.44% | D–G 43%', 'Avg 12.93% | Wtd 13.05% | D–G 19%', '70.5% 60-month loans and 42.6% Grades D–G explain the 93.28% trough.']
-        ]
-      }
-    };
+      ];
+      document.getElementById('monthlyMatrixBody').innerHTML = matrixRows.map(r => `
+        <tr>
+          <td style="font-weight:700; color:var(--navy); min-width:155px">${r[0]}</td>
+          <td style="background:var(--red-bg)">${r[1]}</td>
+          <td style="background:var(--amber-bg)">${r[2]}</td>
+          <td style="background:var(--green-bg)">${r[3]}</td>
+          <td>${r[4]}</td>
+          <td style="min-width:240px; white-space:normal">${r[5]}</td>
+        </tr>`).join('');
 
-    function renderAnomComp(key) {
-      const c = ANOM_COMPS[key];
-      document.getElementById('compSummary').innerHTML = c.summary;
-      document.getElementById('compGrid').innerHTML = c.cards.map(cd => `
-        <div class="card-alt" style="display:flex; flex-direction:column; justify-content:space-between; gap:8px">
-          <div>
-            <div style="font-weight:700; color:var(--navy); margin-bottom:5px">${cd[0]}</div>
-            <span class="pill" style="background:${cd[2]}">${cd[1]}</span>
-          </div>
+      // Yearly backup cards
+      const yCards = [
+        ['1. Lower Home Ownership?', 'NUANCED (OWN: YES)', 'var(--warning)', 'OWN 9.55% | OWN+MORT 62.30%', 'OWN 11.87% | OWN+MORT 60.61%'],
+        ['2. Lower Annual Income?', 'YES (-7.7% Mean)', 'var(--error)', 'Mean $75,142 | Med $65,000', 'Mean $81,419 | Med $68,000'],
+        ['3. Lower Employment Length?', 'NO (Longer)', 'var(--success)', 'Mean 6.38 yrs | 10+y 35.74%', 'Mean 5.82 yrs | 10+y 32.36%'],
+        ['4. Concentrated on States?', 'NO (Same Mix)', 'var(--success)', 'Top 5 (40.5%): CA NY TX FL IL', 'Top 5 (41.4%): CA TX NY FL IL'],
+        ['5. Concentrated on Purpose?', 'YES (+6.0 pp DC)', 'var(--error)', 'Debt Consol: 60.83%', 'Debt Consol: 54.83%'],
+        ['6. Higher Interest Rate?', 'YES (+136 bps)', 'var(--error)', 'Avg 14.22% | Wtd 14.62% | D–G 33%', 'Avg 12.86% | Wtd 12.96% | D–G 18%']
+      ];
+      document.getElementById('yearlyCardsGrid').innerHTML = yCards.map(cd => `
+        <div class="card-alt" style="display:flex; flex-direction:column; gap:7px">
+          <div style="font-weight:700; color:var(--navy)">${cd[0]}</div>
+          <div><span class="pill" style="background:${cd[2]}">${cd[1]}</span></div>
           <div class="card mono tabular" style="padding:8px; font-size:11.5px; box-shadow:none">
-            <div><span style="color:var(--muted)">Anomaly:</span> <strong>${cd[3]}</strong></div>
-            <div><span style="color:var(--muted)">Peers:</span> ${cd[4]}</div>
+            <div><span style="color:var(--muted)">2012–14:</span> <strong>${cd[3]}</strong></div>
+            <div><span style="color:var(--muted)">2015–19:</span> ${cd[4]}</div>
           </div>
-          <div style="font-size:12px; color:var(--muted)">${cd[5]}</div>
         </div>`).join('');
+
+      document.querySelectorAll('.dd-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.dd-btn').forEach(b => { b.classList.remove('btn-primary'); b.classList.add('btn-surface'); });
+          btn.classList.remove('btn-surface'); btn.classList.add('btn-primary');
+          const isM = btn.dataset.dd === 'monthly4';
+          document.getElementById('ddMonthlyView').style.display = isM ? 'block' : 'none';
+          document.getElementById('ddYearlyView').style.display = isM ? 'none' : 'block';
+        });
+      });
+
+      // Toggle Monthly vs Yearly Scorecard Table
+      const btnTM = document.getElementById('btnTblMonthly');
+      const btnTY = document.getElementById('btnTblYearly');
+      btnTM.addEventListener('click', () => {
+        btnTM.classList.add('btn-primary'); btnTM.classList.remove('btn-surface');
+        btnTY.classList.add('btn-surface'); btnTY.classList.remove('btn-primary');
+        document.getElementById('monthlyTableWrap').style.display = 'block';
+        document.getElementById('yearlyTableWrap').style.display = 'none';
+        document.getElementById('monthlyTblCtrls').style.display = 'inline-flex';
+        document.getElementById('cohortTblTitle').textContent = 'Complete 89-Month Cohort Scorecard (with MoM Δ TKB30 & Bucket Classification)';
+      });
+      btnTY.addEventListener('click', () => {
+        btnTY.classList.add('btn-primary'); btnTY.classList.remove('btn-surface');
+        btnTM.classList.add('btn-surface'); btnTM.classList.remove('btn-primary');
+        document.getElementById('monthlyTableWrap').style.display = 'none';
+        document.getElementById('yearlyTableWrap').style.display = 'block';
+        document.getElementById('monthlyTblCtrls').style.display = 'none';
+        document.getElementById('cohortTblTitle').textContent = 'Complete Yearly Cohort Scorecard (2012–2019)';
+      });
+
+      ['mSearch','mBucketFilter','mSort'].forEach(id => {
+        document.getElementById(id).addEventListener('input', renderMonthlyTable);
+        document.getElementById(id).addEventListener('change', renderMonthlyTable);
+      });
+      renderMonthlyTable();
+      renderYearlyTable();
     }
 
-    document.querySelectorAll('.comp-btn').forEach(b => {
-      b.addEventListener('click', () => {
-        document.querySelectorAll('.comp-btn').forEach(x => { x.classList.remove('btn-primary'); x.classList.add('btn-surface'); });
-        b.classList.remove('btn-surface'); b.classList.add('btn-primary');
-        renderAnomComp(b.dataset.comp);
-      });
-    });
+    function renderMonthlyTable() {
+      const q = document.getElementById('mSearch').value.trim().toLowerCase();
+      const bf = document.getElementById('mBucketFilter').value;
+      const sort = document.getElementById('mSort').value;
+      let list = RAW.monthly_rich.map(m => ({
+        ym: m[0], bkt: m[1], l: m[2], os: m[3], df: m[4], dpd: m[5], wt: m[6],
+        apr: m[7], t60: m[8], dg: m[9], mom: m[10], tkb: (1 - m[5]/m[3])*100
+      }));
+      if (bf !== 'ALL') list = list.filter(x => x.bkt === bf);
+      if (q) list = list.filter(x => x.ym.includes(q) || x.ym.slice(2).includes(q) || BUCKET_META[x.bkt].label.toLowerCase().includes(q));
+      if (sort === 'ym_desc') list.sort((a,b) => b.ym.localeCompare(a.ym));
+      else if (sort === 'ym_asc') list.sort((a,b) => a.ym.localeCompare(b.ym));
+      else if (sort === 'tkb_asc') list.sort((a,b) => a.tkb - b.tkb);
+      else if (sort === 'tkb_desc') list.sort((a,b) => b.tkb - a.tkb);
+      else if (sort === 'mom_asc') list.sort((a,b) => (a.mom ?? 999) - (b.mom ?? 999));
+      else if (sort === 'os_desc') list.sort((a,b) => b.os - a.os);
+
+      document.getElementById('monthlyTableBody').innerHTML = list.map(x => {
+        const bm = BUCKET_META[x.bkt];
+        const momTxt = x.mom === null ? '—' : `${x.mom >= 0 ? '+' : ''}${x.mom.toFixed(2)}`;
+        const momCol = x.mom === null ? 'var(--muted)' : (x.mom <= -1.5 ? 'var(--error)' : (x.mom < 0 ? 'var(--warning)' : 'var(--success)'));
+        return `
+          <tr>
+            <td class="nw"><strong>${x.ym}</strong></td>
+            <td class="nw"><span class="pill" style="background:${bm.col}">${bm.short}</span></td>
+            <td class="r">${fmtInt(x.l)}</td>
+            <td class="r">${fmtUsd(x.os)}</td>
+            <td class="r">${fmtUsd(x.os - x.df)}</td>
+            <td class="r">${fmtUsd(x.dpd)}</td>
+            <td class="r" style="font-weight:700; color:${tkbCol(x.tkb)}">${x.tkb.toFixed(2)}%</td>
+            <td class="r" style="font-weight:700; color:${momCol}">${momTxt}</td>
+            <td class="r">${x.t60.toFixed(1)}%</td>
+            <td class="r">${x.dg.toFixed(1)}%</td>
+            <td class="r">${x.apr.toFixed(2)}%</td>
+          </tr>`;
+      }).join('');
+    }
 
     function renderYearlyTable() {
       const byYr = {};
-      for (const r of RAW.cube) {
-        const [yr, term, gr, ho, l, o, df, dp, gc, l16, io] = r;
+      for (const r of RAW.cube2) {
+        const [yr, bkt, term, gr, ho, l, o, df, dp, gc, l16, io] = r;
         if (!byYr[yr]) byYr[yr] = {l:0, o:0, df:0, dp:0, io:0, l60:0};
         byYr[yr].l += l; byYr[yr].o += o; byYr[yr].df += df; byYr[yr].dp += dp; byYr[yr].io += io;
         if (term === '60m') byYr[yr].l60 += l;
       }
       document.getElementById('yearlyTableBody').innerHTML = Object.keys(byYr).sort().map(yr => {
-        const d = byYr[yr];
-        const t = (1 - d.dp / d.o) * 100;
-        const apr = (d.io / d.o) * 100;
-        const sh60 = (d.l60 / d.l) * 100;
-        const tag = Number(yr) <= 2014 ? ' <span style="color:var(--error)">(Anomaly)</span>' : (yr === '2017' ? ' <span style="color:var(--warning)">(Peak $)</span>' : '');
+        const d = byYr[yr], t = (1 - d.dp / d.o) * 100, apr = (d.io / d.o) * 100, sh60 = (d.l60 / d.l) * 100;
         return `
           <tr>
-            <td><strong>${yr}</strong>${tag}</td>
+            <td class="nw"><strong>${yr}</strong></td>
             <td class="r">${fmtInt(d.l)}</td>
             <td class="r">${fmtUsd(d.o)}</td>
             <td class="r">${(d.o/BASE_OS*100).toFixed(2)}%</td>
@@ -998,9 +1312,7 @@
     // ==================== TAB 3: RISK SEGMENTS ====================
     function renderSegBars(elId, arr, minScale) {
       document.getElementById(elId).innerHTML = arr.map(([name, l, o, dp, apr]) => {
-        const t = (1 - dp / o) * 100;
-        const sh = (o / BASE_OS) * 100;
-        const dSh = (dp / BASE_DPD) * 100;
+        const t = (1 - dp / o) * 100, sh = (o / BASE_OS) * 100, dSh = (dp / BASE_DPD) * 100;
         const wPct = Math.max(8, Math.min(100, (t - minScale) / (100 - minScale) * 100));
         const col = tkbCol(t);
         return `
@@ -1020,16 +1332,12 @@
       renderSegBars('segVerif', RAW.verif, 96.5);
       renderSegBars('segIncome', RAW.income, 97);
       renderSegBars('segEmp', RAW.emp, 97);
-
       document.getElementById('segPurposeBody').innerHTML = RAW.purposes.map(([name, l, o, dp, apr]) => {
-        const osSh = o / BASE_OS * 100;
-        const dpSh = dp / BASE_DPD * 100;
-        const spread = dpSh - osSh;
-        const t = (1 - dp / o) * 100;
+        const osSh = o / BASE_OS * 100, dpSh = dp / BASE_DPD * 100, spread = dpSh - osSh, t = (1 - dp / o) * 100;
         const sCol = spread > 0.5 ? 'var(--error)' : (spread < -0.5 ? 'var(--success)' : 'var(--muted)');
         return `
           <tr>
-            <td><strong>${name}</strong></td>
+            <td class="nw"><strong>${name}</strong></td>
             <td class="r">${fmtInt(l)}</td>
             <td class="r">${fmtUsd(o)}</td>
             <td class="r">${osSh.toFixed(2)}%</td>
@@ -1081,15 +1389,15 @@
           const badge = x.tkb < 97.5 ? ['Elevated', 'var(--error)'] : (x.tkb < 98.1 ? ['Watch', 'var(--warning)'] : ['Strong', 'var(--success)']);
           return `
             <tr>
-              <td><strong>${x.st}</strong></td>
-              <td style="color:var(--muted)">${x.r}</td>
+              <td class="nw"><strong>${x.st}</strong></td>
+              <td class="nw" style="color:var(--muted)">${x.r}</td>
               <td class="r">${fmtInt(x.l)}</td>
               <td class="r">${fmtUsd(x.o)}</td>
               <td class="r">${(x.o/BASE_OS*100).toFixed(2)}%</td>
               <td class="r">${fmtUsd(x.dp)}</td>
               <td class="r">${x.apr.toFixed(2)}%</td>
               <td class="r" style="font-weight:700; color:${tkbCol(x.tkb)}">${x.tkb.toFixed(2)}%</td>
-              <td><span class="pill" style="background:${badge[1]}">${badge[0]}</span></td>
+              <td class="nw"><span class="pill" style="background:${badge[1]}">${badge[0]}</span></td>
             </tr>`;
         }).join('');
       };
@@ -1105,8 +1413,8 @@
       let totOs = 0, totDpd = 0, totWatch = 0, totIrOs = 0;
       let egOs = 0, egDpd = 0, egWatch = 0, egIrOs = 0;
       let d60Os = 0, d60Dpd = 0, d60Watch = 0, d60IrOs = 0;
-      for (const r of RAW.cube) {
-        const [yr, term, gr, ho, l, o, df, dp, gc, l16, io] = r;
+      for (const r of RAW.cube2) {
+        const [yr, bkt, term, gr, ho, l, o, df, dp, gc, l16, io] = r;
         const w = gc + l16;
         totOs += o; totDpd += dp; totWatch += w; totIrOs += io;
         if (['E','F','G'].includes(gr)) { egOs += o; egDpd += dp; egWatch += w; egIrOs += io; }
@@ -1121,11 +1429,8 @@
     const slCure = document.getElementById('slCure');
 
     function updateSimulator() {
-      const fEG = Number(slCutEG.value) / 100;
-      const fD60 = Number(slCutD60.value) / 100;
-      const fRoll = Number(slRoll.value) / 100;
-      const fCure = Number(slCure.value) / 100;
-
+      const fEG = Number(slCutEG.value) / 100, fD60 = Number(slCutD60.value) / 100;
+      const fRoll = Number(slRoll.value) / 100, fCure = Number(slCure.value) / 100;
       document.getElementById('valCutEG').textContent = `${slCutEG.value}%`;
       document.getElementById('valCutD60').textContent = `${slCutD60.value}%`;
       document.getElementById('valRoll').textContent = `${slRoll.value}%`;
@@ -1147,17 +1452,14 @@
       const dpdDiff = simDpd - p.totDpd;
 
       const tkbEl = document.getElementById('simTKB');
-      tkbEl.textContent = fmtPct(simTkb);
-      tkbEl.style.color = tkbCol(simTkb);
+      tkbEl.textContent = fmtPct(simTkb); tkbEl.style.color = tkbCol(simTkb);
       const dtEl = document.getElementById('simTKBDelta');
       dtEl.textContent = `${bpsDelta >= 0 ? '+' : ''}${bpsDelta} bps vs base`;
       dtEl.style.color = bpsDelta >= 0 ? 'var(--success)' : 'var(--error)';
-
       document.getElementById('simDPD').textContent = fmtUsdM(simDpd);
       const ddEl = document.getElementById('simDPDDelta');
       ddEl.textContent = `${dpdDiff <= 0 ? '-' : '+'}${fmtUsdM(Math.abs(dpdDiff))} vs base`;
       ddEl.style.color = dpdDiff <= 0 ? 'var(--success)' : 'var(--error)';
-
       document.getElementById('simOS').textContent = fmtUsdM(remOs);
       document.getElementById('simOSDelta').textContent = `${((remOs - p.totOs)/p.totOs*100).toFixed(1)}% volume`;
       document.getElementById('simYield').textContent = fmtPct(simRiskAdj);
@@ -1194,9 +1496,7 @@
 
     // Boot
     updateExecView();
-    renderMonthlyTimeline();
-    renderAnomComp('y1214');
-    renderYearlyTable();
+    initCohortTab();
     initRiskSegments();
     initGeoTab();
     updateSimulator();
