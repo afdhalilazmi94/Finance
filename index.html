@@ -3,527 +3,1051 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Finance Desktop Dashboard</title>
+  <title>RevoFin — Risk Management &amp; Executive Control Tower</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
   <style>
-    :root {
-      --bg: #f4f6f9;
-      --sidebar: #1e293b;
-      --card: #ffffff;
-      --text: #1e293b;
-      --muted: #64748b;
-      --primary: #2563eb;
-      --primary-hover: #1d4ed8;
-      --green: #10b981;
-      --red: #ef4444;
-      --border: #e2e8f0;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    }
-
-    body {
-      background: var(--bg);
-      color: var(--text);
-      display: flex;
-      min-height: 100vh;
-    }
-
-    /* Sidebar */
-    .sidebar {
-      width: 240px;
-      background: var(--sidebar);
-      color: #fff;
-      padding: 24px 20px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      flex-shrink: 0;
-    }
-
-    .brand {
-      font-size: 1.35rem;
-      font-weight: 700;
-      letter-spacing: 0.5px;
-      margin-bottom: 32px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .nav-item {
-      padding: 12px 14px;
-      border-radius: 8px;
-      background: rgba(255, 255, 255, 0.1);
-      font-weight: 500;
-      margin-bottom: 10px;
-      cursor: pointer;
-    }
-
-    .data-tools {
-      border-top: 1px solid rgba(255, 255, 255, 0.15);
-      padding-top: 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .data-tools label, .data-tools button {
-      background: rgba(255, 255, 255, 0.1);
-      color: #fff;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      padding: 10px;
-      border-radius: 6px;
-      font-size: 0.85rem;
-      text-align: center;
-      cursor: pointer;
-      transition: 0.2s;
-    }
-
-    .data-tools label:hover, .data-tools button:hover {
-      background: rgba(255, 255, 255, 0.2);
-    }
-
-    /* Main Content */
-    .main {
-      flex: 1;
-      padding: 32px 40px;
-      max-width: 1400px;
-    }
-
-    header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 28px;
-    }
-
-    header h1 {
-      font-size: 1.75rem;
-    }
-
-    /* Summary Cards */
-    .cards {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
-      margin-bottom: 32px;
-    }
-
-    .card {
-      background: var(--card);
-      padding: 24px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
-    }
-
-    .card-title {
-      font-size: 0.85rem;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      margin-bottom: 8px;
-    }
-
-    .card-value {
-      font-size: 1.9rem;
-      font-weight: 700;
-    }
-
-    .income-text { color: var(--green); }
-    .expense-text { color: var(--red); }
-
-    /* Workspace Grid */
-    .workspace {
-      display: grid;
-      grid-template-columns: 350px 1fr;
-      gap: 24px;
-      align-items: start;
-    }
-
-    .panel {
-      background: var(--card);
-      padding: 24px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
-    }
-
-    .panel h2 {
-      font-size: 1.15rem;
-      margin-bottom: 18px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    /* Form */
-    .form-group {
-      margin-bottom: 14px;
-    }
-
-    .form-group label {
-      display: block;
-      font-size: 0.85rem;
-      font-weight: 600;
-      margin-bottom: 6px;
-      color: var(--muted);
-    }
-
-    .form-group input, .form-group select {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      font-size: 0.95rem;
-      outline: none;
-    }
-
-    .form-group input:focus, .form-group select:focus {
-      border-color: var(--primary);
-    }
-
-    .btn-primary {
-      width: 100%;
-      padding: 12px;
-      background: var(--primary);
-      color: #fff;
-      border: none;
-      border-radius: 8px;
-      font-size: 0.95rem;
-      font-weight: 600;
-      cursor: pointer;
-      margin-top: 6px;
-    }
-
-    .btn-primary:hover {
-      background: var(--primary-hover);
-    }
-
-    /* Table */
-    .table-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 16px;
-    }
-
-    .filter-select {
-      padding: 8px 12px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      font-size: 0.9rem;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-    }
-
-    th, td {
-      text-align: left;
-      padding: 14px 12px;
-      border-bottom: 1px solid var(--border);
-      font-size: 0.95rem;
-    }
-
-    th {
-      color: var(--muted);
-      font-weight: 600;
-      font-size: 0.85rem;
-      text-transform: uppercase;
-    }
-
-    .badge {
-      padding: 4px 10px;
-      border-radius: 20px;
-      font-size: 0.8rem;
-      font-weight: 600;
-    }
-
-    .badge-income {
-      background: #d1fae5;
-      color: #065f46;
-    }
-
-    .badge-expense {
-      background: #fee2e2;
-      color: #991b1b;
-    }
-
-    .delete-btn {
-      background: none;
-      border: none;
-      color: var(--muted);
-      cursor: pointer;
-      font-size: 0.9rem;
-    }
-
-    .delete-btn:hover {
-      color: var(--red);
-    }
-
-    .empty-state {
-      text-align: center;
-      padding: 40px 0;
-      color: var(--muted);
-    }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
   </style>
 </head>
-<body>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-w-0">
+  <div class="max-w-7xl mx-auto px-3 sm:px-5 py-4 space-y-4">
 
-  <!-- Sidebar -->
-  <aside class="sidebar">
-    <div>
-      <div class="brand">📊 FinanceDesk</div>
-      <div class="nav-item">Dashboard Overview</div>
-    </div>
-
-    <div class="data-tools">
-      <p style="font-size: 0.75rem; color: #94a3b8; margin-bottom: 4px;">DATA PROCESSING</p>
-      <label for="csvInput">📂 Import CSV File</label>
-      <input type="file" id="csvInput" accept=".csv" style="display: none;" />
-      <button onclick="exportCSV()">💾 Export CSV Backup</button>
-      <button onclick="clearAllData()" style="color: #fca5a5;">🗑️ Clear All Data</button>
-    </div>
-  </aside>
-
-  <!-- Main Workspace -->
-  <main class="main">
-    <header>
-      <div>
-        <h1>Financial Overview</h1>
-        <p style="color: var(--muted); font-size: 0.9rem;">Process, track, and export your financial records</p>
+    <!-- ==================== HEADER & GLOBAL SLICERS ==================== -->
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="min-w-0">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-2 py-0.5 rounded-md text-xs font-bold bg-[var(--primary)] text-[var(--primary-foreground)]">RevoFin</span>
+            <h1 class="text-base sm:text-lg font-extrabold tracking-tight truncate">Risk Management &amp; Executive Control Tower</h1>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)] mt-0.5">Live BigQuery Active Portfolio (2012–2019 • n = 176,087 Loans • $2.801B OS) • Interactive Risk &amp; Underwriting Console</p>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="btnToggleFilters" type="button" class="sm:hidden px-2.5 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--background)]">Filters</button>
+          <button id="btnResetFilters" type="button" class="px-2.5 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--accent)] transition">Reset Slice</button>
+        </div>
       </div>
-      <div id="currentDate" style="color: var(--muted); font-weight: 500;"></div>
+
+      <!-- Global Cross-Filters (applies to Executive Overview & KPI Ribbon) -->
+      <div id="filterBar" class="hidden sm:grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 pt-2 border-t border-[var(--border)] text-xs">
+        <label class="space-y-1 min-w-0">
+          <span class="text-[var(--muted-foreground)] font-medium block">Vintage Cohort</span>
+          <select id="fYear" class="w-full px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)]">
+            <option value="ALL">All Cohorts (2012–2019)</option>
+            <option value="ANOM">Anomaly Vintages (2012–2014)</option>
+            <option value="MOD">Modern Vintages (2015–2019)</option>
+            <option value="2012">2012 (Lowest TKB30)</option>
+            <option value="2013">2013</option>
+            <option value="2014">2014</option>
+            <option value="2015">2015</option>
+            <option value="2016">2016</option>
+            <option value="2017">2017 (Peak $ Delinquency)</option>
+            <option value="2018">2018</option>
+            <option value="2019">2019 (Highest TKB30)</option>
+          </select>
+        </label>
+        <label class="space-y-1 min-w-0">
+          <span class="text-[var(--muted-foreground)] font-medium block">Loan Term</span>
+          <select id="fTerm" class="w-full px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)]">
+            <option value="ALL">All Terms (36m &amp; 60m)</option>
+            <option value="36m">36 Months</option>
+            <option value="60m">60 Months</option>
+          </select>
+        </label>
+        <label class="space-y-1 min-w-0">
+          <span class="text-[var(--muted-foreground)] font-medium block">Credit Grade</span>
+          <select id="fGrade" class="w-full px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)]">
+            <option value="ALL">All Grades (A–G)</option>
+            <option value="PRIME">Prime (A–C)</option>
+            <option value="SUB">Subprime (D–G)</option>
+            <option value="HIGH">High-Risk Tail (E–G)</option>
+            <option value="A">Grade A</option>
+            <option value="B">Grade B</option>
+            <option value="C">Grade C</option>
+            <option value="D">Grade D</option>
+            <option value="E">Grade E</option>
+            <option value="F">Grade F</option>
+            <option value="G">Grade G</option>
+          </select>
+        </label>
+        <label class="space-y-1 min-w-0">
+          <span class="text-[var(--muted-foreground)] font-medium block">Home Ownership</span>
+          <select id="fHome" class="w-full px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)]">
+            <option value="ALL">All Borrowers</option>
+            <option value="MORTGAGE">MORTGAGE</option>
+            <option value="RENT">RENT</option>
+            <option value="OWN">OWN (Outright)</option>
+            <option value="OTHER">OTHER / ANY</option>
+          </select>
+        </label>
+      </div>
+
+      <!-- 5-Tab Strip -->
+      <nav id="tabBar" class="flex items-center gap-1.5 overflow-x-auto pt-1 whitespace-nowrap text-xs" role="tablist">
+        <button data-tab="t-exec" class="tab-btn px-3 py-1.5 rounded-lg font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] shrink-0">1. Executive Overview</button>
+        <button data-tab="t-cohort" class="tab-btn px-3 py-1.5 rounded-lg font-medium border border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)] shrink-0">2. Cohort &amp; Anomaly Forensics</button>
+        <button data-tab="t-seg" class="tab-btn px-3 py-1.5 rounded-lg font-medium border border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)] shrink-0">3. Risk Segments (Loan &amp; Customer)</button>
+        <button data-tab="t-geo" class="tab-btn px-3 py-1.5 rounded-lg font-medium border border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)] shrink-0">4. Geographic &amp; 50-State Explorer</button>
+        <button data-tab="t-sim" class="tab-btn px-3 py-1.5 rounded-lg font-medium border border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)] shrink-0">5. Underwriting &amp; Stress Simulator</button>
+      </nav>
     </header>
 
-    <!-- Summary Cards -->
-    <section class="cards">
-      <div class="card">
-        <div class="card-title">Net Balance</div>
-        <div class="card-value" id="totalBalance">$0.00</div>
-      </div>
-      <div class="card">
-        <div class="card-title">Total Income</div>
-        <div class="card-value income-text" id="totalIncome">+$0.00</div>
-      </div>
-      <div class="card">
-        <div class="card-title">Total Expenses</div>
-        <div class="card-value expense-text" id="totalExpense">-$0.00</div>
-      </div>
-    </section>
-
-    <!-- Form + Table Grid -->
-    <section class="workspace">
-      <!-- Add Transaction Form -->
-      <div class="panel">
-        <h2>Add Entry</h2>
-        <form id="financeForm">
-          <div class="form-group">
-            <label>Date</label>
-            <input type="date" id="date" required />
+    <!-- ==================== TAB 1: EXECUTIVE OVERVIEW ==================== -->
+    <section id="t-exec" class="tab-panel active space-y-4">
+      <!-- Live KPI Ribbon -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4">
+          <div class="text-xs text-[var(--muted-foreground)] font-medium">Active Customers / Loans</div>
+          <div id="kpiLoans" class="text-2xl font-extrabold tabular-nums mt-1">176,087</div>
+          <div id="kpiLoansSub" class="text-xs text-[var(--muted-foreground)] mt-1">100.0% of active portfolio</div>
+        </div>
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4">
+          <div class="text-xs text-[var(--muted-foreground)] font-medium">Outstanding Amount (OS)</div>
+          <div id="kpiOS" class="text-2xl font-extrabold tabular-nums mt-1">$2,801.08M</div>
+          <div id="kpiOSSub" class="text-xs text-[var(--muted-foreground)] mt-1">Avg loan: $15,907</div>
+        </div>
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4">
+          <div class="text-xs text-[var(--muted-foreground)] font-medium">Current ENR (ex-Default)</div>
+          <div id="kpiENR" class="text-2xl font-extrabold tabular-nums mt-1">$2,800.88M</div>
+          <div id="kpiENRSub" class="text-xs text-[var(--success)] mt-1">99.99% of OS</div>
+        </div>
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4">
+          <div class="flex items-center justify-between">
+            <span class="text-xs text-[var(--muted-foreground)] font-medium">TKB30 Quality</span>
+            <span id="kpiTkbBadge" class="px-1.5 py-0.5 rounded text-xs font-bold bg-[var(--success)] text-[var(--primary-foreground)]">Healthy</span>
           </div>
-          <div class="form-group">
-            <label>Description</label>
-            <input type="text" id="description" placeholder="e.g., Monthly Salary, Groceries" required />
-          </div>
-          <div class="form-group">
-            <label>Category</label>
-            <select id="category">
-              <option value="Salary">Salary</option>
-              <option value="Business">Business</option>
-              <option value="Food & Dining">Food & Dining</option>
-              <option value="Bills & Utilities">Bills & Utilities</option>
-              <option value="Transport">Transport</option>
-              <option value="Other">Other</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label>Type</label>
-            <select id="type">
-              <option value="income">Income (+)</option>
-              <option value="expense">Expense (-)</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label>Amount</label>
-            <input type="number" id="amount" step="0.01" min="0.01" placeholder="0.00" required />
-          </div>
-          <button type="submit" class="btn-primary">+ Add Record</button>
-        </form>
+          <div id="kpiTKB" class="text-2xl font-extrabold tabular-nums mt-1 text-[var(--success)]">98.11%</div>
+          <div id="kpiTKBSub" class="text-xs text-[var(--error)] mt-1">DPD&gt;30: $53.04M (1.89%)</div>
+        </div>
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4">
+          <div class="text-xs text-[var(--muted-foreground)] font-medium">Weighted APR &amp; Watch</div>
+          <div id="kpiAPR" class="text-2xl font-extrabold tabular-nums mt-1">13.06%</div>
+          <div id="kpiWatchSub" class="text-xs text-[var(--warning)] mt-1">Early Watch: $40.60M</div>
+        </div>
       </div>
 
-      <!-- Data Table -->
-      <div class="panel">
-        <div class="table-header">
-          <h2 style="border: none; margin: 0; padding: 0;">Processed Transactions</h2>
-          <select id="filterType" class="filter-select" onchange="renderTable()">
-            <option value="all">All Records</option>
-            <option value="income">Income Only</option>
-            <option value="expense">Expenses Only</option>
-          </select>
+      <!-- Status Composition & Alert Bar -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+          <h2 class="text-sm font-bold">Live Active Portfolio Status Composition (Filtered Slice)</h2>
+          <span id="sliceLabel" class="text-[var(--muted-foreground)] font-mono">Slice: All Cohorts • All Terms • All Grades • All Borrowers</span>
+        </div>
+        <div id="statusStackBar" class="w-full h-5 rounded-lg overflow-hidden flex border border-[var(--border)]"></div>
+        <div id="statusLegend" class="flex flex-wrap gap-x-5 gap-y-1.5 text-xs tabular-nums"></div>
+      </div>
+
+      <!-- Two Live Interactive Charts -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <div class="lg:col-span-7 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2 min-w-0">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-sm font-bold">Yearly Cohort Exposure ($M) vs. TKB30 (%)</h2>
+              <p class="text-xs text-[var(--muted-foreground)]">Hover any bar/point for exact slice figures • Red = &lt;97% TKB30</p>
+            </div>
+            <span id="yrHoverBox" class="text-xs font-mono text-[var(--muted-foreground)] tabular-nums">Hover a year</span>
+          </div>
+          <div id="execYearlySvg" class="w-full overflow-x-auto"></div>
         </div>
 
-        <table>
-          <thead>
-            <tr>
-              <th>Date</th>
-              <th>Description</th>
-              <th>Category</th>
-              <th>Type</th>
-              <th>Amount</th>
-              <th>Action</th>
-            </tr>
-          </thead>
-          <tbody id="transactionTable"></tbody>
-        </table>
-        <div id="emptyState" class="empty-state">No records found. Add an entry or import a CSV file.</div>
+        <div class="lg:col-span-5 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2 min-w-0">
+          <div>
+            <h2 class="text-sm font-bold">Credit Grade Risk Decay (A → G)</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Live TKB30 &amp; OS exposure across grades in current slice</p>
+          </div>
+          <div id="execGradeBars" class="space-y-2.5 pt-1 text-xs"></div>
+        </div>
+      </div>
+
+      <!-- Dynamic Risk Management Callout Strip -->
+      <div id="execAlerts" class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs"></div>
+    </section>
+
+    <!-- ==================== TAB 2: COHORT & ANOMALY FORENSICS ==================== -->
+    <section id="t-cohort" class="tab-panel space-y-4">
+      <!-- 89-Month TKB30 Timeline -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm font-bold">89-Month Vintage TKB30 Trajectory (Aug 2012 – Dec 2019)</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Monthly low: <strong>Apr 2014 (93.28%)</strong> • Modern dip: <strong>May 2017 (96.18%)</strong> • Peak: <strong>Feb 2019 (99.85%)</strong></p>
+          </div>
+          <div id="monthReadout" class="px-2.5 py-1 rounded-lg bg-[var(--background)] border border-[var(--border)] text-xs font-mono tabular-nums">
+            Hover timeline to inspect any month
+          </div>
+        </div>
+        <div id="monthlyTimelineSvg" class="w-full overflow-x-auto"></div>
+      </div>
+
+      <!-- 6-Question Anomaly Deep Dive -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm font-bold">Anomaly Cohort Deep Dive — All 6 Hypothesis Questions Verified</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Compare Low-TKB30 anomaly vintages against peer cohorts across every borrower &amp; loan dimension</p>
+          </div>
+          <div class="flex flex-wrap gap-1.5 text-xs">
+            <button data-comp="y1214" class="comp-btn px-2.5 py-1 rounded-lg font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]">2012–2014 vs. 2015–2019</button>
+            <button data-comp="y2012" class="comp-btn px-2.5 py-1 rounded-lg font-medium border border-[var(--border)] bg-[var(--background)]">2012 vs. 2013–2019</button>
+            <button data-comp="m1404" class="comp-btn px-2.5 py-1 rounded-lg font-medium border border-[var(--border)] bg-[var(--background)]">Apr 2014 vs. Others</button>
+          </div>
+        </div>
+        <div id="compSummary" class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)] text-xs"></div>
+        <div id="compGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+      </div>
+
+      <!-- Yearly Cohort Full Table -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2">
+        <h2 class="text-sm font-bold">Complete Yearly Cohort Scorecard (OS, ENR, DPD &gt; 30 &amp; TKB30)</h2>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs border-collapse tabular-nums">
+            <thead>
+              <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)] text-left">
+                <th class="py-2 pr-3">Cohort Year</th>
+                <th class="py-2 px-3 text-right">Active Loans</th>
+                <th class="py-2 px-3 text-right">OS ($)</th>
+                <th class="py-2 px-3 text-right">OS Share</th>
+                <th class="py-2 px-3 text-right">ENR ($)</th>
+                <th class="py-2 px-3 text-right">DPD &gt; 30 ($)</th>
+                <th class="py-2 px-3 text-right">TKB30</th>
+                <th class="py-2 px-3 text-right">60-Mo %</th>
+                <th class="py-2 pl-3 text-right">Wtd APR</th>
+              </tr>
+            </thead>
+            <tbody id="yearlyTableBody" class="divide-y divide-[var(--border)]"></tbody>
+          </table>
+        </div>
       </div>
     </section>
-  </main>
+
+    <!-- ==================== TAB 3: RISK SEGMENTS ==================== -->
+    <section id="t-seg" class="tab-panel space-y-4">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <!-- Interest Rate Tiers -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <h2 class="text-sm font-bold">Interest Rate Tiers (APR Risk Cliff)</h2>
+            <span class="text-xs text-[var(--error)] font-semibold">20%+ APR = 25.6% of DPD&gt;30</span>
+          </div>
+          <div id="segRates" class="space-y-2.5 text-xs"></div>
+        </div>
+
+        <!-- Application Type & Verification -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-4">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between">
+              <h2 class="text-sm font-bold">Application Type (Normalized)</h2>
+              <span class="text-xs text-[var(--error)] font-semibold">Direct Pay: 94.15% TKB30</span>
+            </div>
+            <div id="segTypes" class="space-y-2 text-xs"></div>
+          </div>
+          <div class="pt-3 border-t border-[var(--border)] space-y-2.5">
+            <div class="flex items-center justify-between">
+              <h2 class="text-sm font-bold">Income Verification (Selection Effect)</h2>
+              <span class="text-xs text-[var(--muted-foreground)]">Riskier files trigger verification</span>
+            </div>
+            <div id="segVerif" class="space-y-2 text-xs"></div>
+          </div>
+        </div>
+
+        <!-- Annual Income -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+          <h2 class="text-sm font-bold">Annual Income Tiers</h2>
+          <div id="segIncome" class="space-y-2.5 text-xs"></div>
+        </div>
+
+        <!-- Employment Tenure -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+          <h2 class="text-sm font-bold">Employment Length Cohorts</h2>
+          <div id="segEmp" class="space-y-2.5 text-xs"></div>
+        </div>
+      </div>
+
+      <!-- Loan Purpose Full Breakdown -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm font-bold">Loan Purpose Risk Matrix — Exposure Share vs. Delinquency Share</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Debt consolidation over-indexes in losses (+4.9 pp spread); Credit Card refinancing outperforms (-7.2 pp spread)</p>
+          </div>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs border-collapse tabular-nums">
+            <thead>
+              <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)] text-left">
+                <th class="py-2 pr-3">Loan Purpose</th>
+                <th class="py-2 px-3 text-right">Loans</th>
+                <th class="py-2 px-3 text-right">OS ($)</th>
+                <th class="py-2 px-3 text-right">% of OS</th>
+                <th class="py-2 px-3 text-right">DPD &gt; 30 ($)</th>
+                <th class="py-2 px-3 text-right">% of DPD&gt;30</th>
+                <th class="py-2 px-3 text-right">Risk Spread</th>
+                <th class="py-2 px-3 text-right">TKB30</th>
+                <th class="py-2 pl-3 text-right">Wtd APR</th>
+              </tr>
+            </thead>
+            <tbody id="segPurposeBody" class="divide-y divide-[var(--border)]"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: GEOGRAPHIC & 50-STATE EXPLORER ==================== -->
+    <section id="t-geo" class="tab-panel space-y-4">
+      <!-- Regional Cards -->
+      <div id="regionCards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs"></div>
+
+      <!-- 50-State Interactive Explorer -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm font-bold">50-State Portfolio Exposure &amp; TKB30 Explorer</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Search, filter by region or minimum volume, and sort by any risk metric</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 text-xs">
+            <input id="geoSearch" type="text" placeholder="Search state (e.g. CA, AR)..." class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] w-44" />
+            <select id="geoRegion" class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)]">
+              <option value="ALL">All Regions</option>
+              <option value="South">South</option>
+              <option value="West">West</option>
+              <option value="Northeast">Northeast</option>
+              <option value="Midwest">Midwest</option>
+            </select>
+            <select id="geoSort" class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)]">
+              <option value="os_desc">Sort: Highest OS</option>
+              <option value="tkb_asc">Sort: Lowest TKB30</option>
+              <option value="tkb_desc">Sort: Highest TKB30</option>
+              <option value="dpd_desc">Sort: Highest DPD&gt;30 $</option>
+              <option value="apr_desc">Sort: Highest APR</option>
+            </select>
+            <label class="inline-flex items-center gap-1.5 cursor-pointer select-none">
+              <input id="geoMin500" type="checkbox" class="accent-[var(--primary)]" />
+              <span>≥ 500 Loans</span>
+            </label>
+          </div>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs border-collapse tabular-nums">
+            <thead>
+              <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)] text-left">
+                <th class="py-2 pr-3">State</th>
+                <th class="py-2 px-3">Region</th>
+                <th class="py-2 px-3 text-right">Active Loans</th>
+                <th class="py-2 px-3 text-right">OS ($)</th>
+                <th class="py-2 px-3 text-right">OS Share</th>
+                <th class="py-2 px-3 text-right">DPD &gt; 30 ($)</th>
+                <th class="py-2 px-3 text-right">Wtd APR</th>
+                <th class="py-2 px-3 text-right">TKB30</th>
+                <th class="py-2 pl-3">Risk Status</th>
+              </tr>
+            </thead>
+            <tbody id="geoTableBody" class="divide-y divide-[var(--border)]"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: UNDERWRITING & STRESS SIMULATOR ==================== -->
+    <section id="t-sim" class="tab-panel space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm font-bold">Underwriting Policy &amp; Early-Watch Stress Simulator</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Model live portfolio impact of tightening underwriting gates, collections cures, and roll-rate stress</p>
+          </div>
+          <div class="flex flex-wrap gap-1.5 text-xs">
+            <button data-preset="base" class="preset-btn px-2.5 py-1 rounded-lg font-medium border border-[var(--border)] bg-[var(--background)]">Baseline</button>
+            <button data-preset="stress" class="preset-btn px-2.5 py-1 rounded-lg font-medium border border-[var(--border)] bg-[var(--background)]">Stress: 50% Watch Roll</button>
+            <button data-preset="uw2" class="preset-btn px-2.5 py-1 rounded-lg font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]">Underwriting 2.0 Policy</button>
+            <button data-preset="full" class="preset-btn px-2.5 py-1 rounded-lg font-medium border border-[var(--border)] bg-[var(--background)]">Full Transformation</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 pt-1">
+          <!-- Sliders -->
+          <div class="lg:col-span-5 space-y-4 bg-[var(--background)] border border-[var(--border)] rounded-xl p-4 text-xs">
+            <div class="space-y-1.5">
+              <div class="flex justify-between">
+                <span class="font-semibold">1. Cut Grades E–G Originations (Tail Cap)</span>
+                <span id="valCutEG" class="font-mono font-bold text-[var(--primary)]">75%</span>
+              </div>
+              <input id="slCutEG" type="range" min="0" max="100" step="5" value="75" class="w-full accent-[var(--primary)]" />
+              <div class="text-[var(--muted-foreground)]">Baseline E–G pool: $160.8M OS • $9.82M DPD&gt;30 (93.90% TKB30)</div>
+            </div>
+
+            <div class="space-y-1.5 pt-2 border-t border-[var(--border)]">
+              <div class="flex justify-between">
+                <span class="font-semibold">2. Restrict Grade D 60-Month Loans</span>
+                <span id="valCutD60" class="font-mono font-bold text-[var(--primary)]">50%</span>
+              </div>
+              <input id="slCutD60" type="range" min="0" max="100" step="5" value="50" class="w-full accent-[var(--primary)]" />
+              <div class="text-[var(--muted-foreground)]">Baseline Grade D 60m pool: $239.5M OS • $7.19M DPD&gt;30 (97.00% TKB30)</div>
+            </div>
+
+            <div class="space-y-1.5 pt-2 border-t border-[var(--border)]">
+              <div class="flex justify-between">
+                <span class="font-semibold">3. Early-Watch Roll Rate (Grace + 16–30d)</span>
+                <span id="valRoll" class="font-mono font-bold text-[var(--warning)]">0%</span>
+              </div>
+              <input id="slRoll" type="range" min="0" max="100" step="5" value="0" class="w-full accent-[var(--warning)]" />
+              <div class="text-[var(--muted-foreground)]">$40.60M watch pool rolling past 30 DPD without early collections</div>
+            </div>
+
+            <div class="space-y-1.5 pt-2 border-t border-[var(--border)]">
+              <div class="flex justify-between">
+                <span class="font-semibold">4. Collections Cure Rate on DPD &gt; 30</span>
+                <span id="valCure" class="font-mono font-bold text-[var(--success)]">20%</span>
+              </div>
+              <input id="slCure" type="range" min="0" max="50" step="5" value="20" class="w-full accent-[var(--success)]" />
+              <div class="text-[var(--muted-foreground)]">Targeted workouts on remaining delinquent OS (incl. 2017's $13.47M)</div>
+            </div>
+          </div>
+
+          <!-- Live Simulation Output -->
+          <div class="lg:col-span-7 space-y-3">
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs tabular-nums">
+              <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)]">
+                <div class="text-[var(--muted-foreground)]">Projected TKB30</div>
+                <div id="simTKB" class="text-xl font-extrabold mt-1 text-[var(--success)]">98.71%</div>
+                <div id="simTKBDelta" class="font-semibold text-[var(--success)] mt-0.5">+60 bps vs base</div>
+              </div>
+              <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)]">
+                <div class="text-[var(--muted-foreground)]">Projected DPD &gt; 30</div>
+                <div id="simDPD" class="text-xl font-extrabold mt-1">$33.78M</div>
+                <div id="simDPDDelta" class="font-semibold text-[var(--success)] mt-0.5">-$19.26M saved</div>
+              </div>
+              <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)]">
+                <div class="text-[var(--muted-foreground)]">Simulated OS</div>
+                <div id="simOS" class="text-xl font-extrabold mt-1">$2,571.0M</div>
+                <div id="simOSDelta" class="text-[var(--muted-foreground)] mt-0.5">-8.2% volume</div>
+              </div>
+              <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)]">
+                <div class="text-[var(--muted-foreground)]">Net Risk-Adj Yield</div>
+                <div id="simYield" class="text-xl font-extrabold mt-1">10.97%</div>
+                <div id="simYieldSub" class="text-[var(--muted-foreground)] mt-0.5">APR minus DPD&gt;30 %</div>
+              </div>
+            </div>
+
+            <!-- Visual Comparison SVG -->
+            <div class="bg-[var(--background)] border border-[var(--border)] rounded-xl p-4 space-y-2">
+              <div class="flex items-center justify-between text-xs">
+                <span class="font-bold">Baseline vs. Simulated Delinquency Exposure ($M)</span>
+                <span id="simAPRNote" class="text-[var(--muted-foreground)] font-mono">Wtd APR: 13.06% → 12.24%</span>
+              </div>
+              <div id="simBarsSvg" class="w-full overflow-x-auto"></div>
+            </div>
+
+            <!-- Executive Action Summary -->
+            <div class="bg-[var(--background)] border border-[var(--border)] rounded-xl p-4 space-y-2 text-xs">
+              <div class="font-bold text-sm">4-Pillar Underwriting &amp; Governance Action Checklist</div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[var(--muted-foreground)]">
+                <div class="p-2.5 rounded-lg bg-[var(--card)] border border-[var(--border)]"><strong class="text-[var(--foreground)]">1. Grade E–G &amp; 20%+ APR Cap:</strong> Restrict 60m terms on D–G; require Joint App co-borrower above 20% APR.</div>
+                <div class="p-2.5 rounded-lg bg-[var(--card)] border border-[var(--border)]"><strong class="text-[var(--foreground)]">2. Debt Consol &amp; Renter DTI:</strong> Direct creditor disbursement + strict DTI ≤35% on RENT + &lt;$40K income.</div>
+                <div class="p-2.5 rounded-lg bg-[var(--card)] border border-[var(--border)]"><strong class="text-[var(--foreground)]">3. Universal API Verification:</strong> Replace risk-triggered manual checks (97.34%) with universal payroll/bank APIs.</div>
+                <div class="p-2.5 rounded-lg bg-[var(--card)] border border-[var(--border)]"><strong class="text-[var(--foreground)]">4. Direct Pay &amp; Numeric DPD:</strong> Pause Direct Pay (94.15% TKB30) &amp; store exact numeric DPD for true TKB90/ENR.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
 
   <script>
-    let transactions = JSON.parse(localStorage.getItem('finance_records')) || [];
+    const RAW = {"cube":[[2012,"60m","A","MORTGAGE",1,12800,0,0,0,0,1139.2],[2012,"60m","A","OWN",2,33375,0,0,0,0,2866.62],[2012,"60m","B","MORTGAGE",7,108100,0,0,0,0,13339.82],[2012,"60m","B","OWN",1,17500,0,0,0,0,2121.0],[2012,"60m","B","RENT",7,149200,0,0,0,0,19806.14],[2012,"60m","C","MORTGAGE",18,396375,0,25000,25000,0,62281.43],[2012,"60m","C","OWN",1,6500,0,0,0,0,1058.85],[2012,"60m","C","RENT",7,118200,0,0,0,0,19090.14],[2012,"60m","D","MORTGAGE",12,292175,0,0,25000,0,55572.71],[2012,"60m","D","OWN",5,109825,0,0,0,20500,21154.96],[2012,"60m","D","RENT",7,115650,0,0,0,0,22331.1],[2012,"60m","E","MORTGAGE",16,440400,0,0,0,0,94119.87],[2012,"60m","E","OWN",2,44425,0,0,0,0,9519.88],[2012,"60m","E","RENT",12,222875,0,15725,0,0,47736.62],[2012,"60m","F","MORTGAGE",4,83000,0,38000,0,0,19660.9],[2012,"60m","F","OWN",1,24000,0,0,0,0,5587.2],[2012,"60m","F","RENT",7,138775,0,9300,0,0,32489.33],[2012,"60m","G","MORTGAGE",1,25000,0,0,0,0,6207.5],[2012,"60m","G","RENT",1,8000,0,0,0,0,1976.0],[2013,"60m","A","MORTGAGE",22,412575,0,0,16000,0,36796.18],[2013,"60m","A","RENT",2,48000,0,24000,0,0,4356.0],[2013,"60m","B","MORTGAGE",118,2434450,0,40000,21000,0,288907.78],[2013,"60m","B","OWN",13,260850,0,0,0,0,30533.34],[2013,"60m","B","RENT",23,466700,0,0,0,0,54846.37],[2013,"60m","C","MORTGAGE",344,6924025,0,110800,76100,30600,1092696.53],[2013,"60m","C","OWN",37,643200,0,0,18000,0,102147.82],[2013,"60m","C","RENT",123,2178125,0,48500,16200,47375,347057.52],[2013,"60m","D","MORTGAGE",127,2875575,0,99325,17500,49000,531698.62],[2013,"60m","D","OWN",21,391075,0,29100,0,0,72206.33],[2013,"60m","D","RENT",62,1092775,0,23425,15000,0,203771.52],[2013,"60m","E","MORTGAGE",88,2267900,0,201700,151925,0,490408.23],[2013,"60m","E","OWN",13,247300,0,0,0,0,54230.43],[2013,"60m","E","RENT",63,1303925,0,18800,40000,30025,284723.78],[2013,"60m","F","MORTGAGE",38,951050,0,35000,62050,0,225959.77],[2013,"60m","F","OWN",7,134800,0,0,0,0,32541.16],[2013,"60m","F","RENT",49,930625,0,35000,19200,14000,223680.88],[2013,"60m","G","MORTGAGE",7,191350,0,30000,0,0,48376.53],[2013,"60m","G","OWN",1,10000,0,0,0,0,2599.0],[2013,"60m","G","RENT",11,221775,35000,49000,33950,0,56127.3],[2014,"36m","A","MORTGAGE",640,10127275,0,175375,39300,20000,734059.99],[2014,"36m","A","OWN",121,1618350,0,0,0,0,118789.59],[2014,"36m","A","RENT",392,5105875,0,105200,69100,0,370078.24],[2014,"36m","B","MORTGAGE",695,9799050,0,249750,166750,112000,1046980.55],[2014,"36m","B","OWN",171,2012150,0,128250,17700,0,220142.29],[2014,"36m","B","RENT",660,7406350,0,197475,182500,85750,809444.07],[2014,"36m","C","MORTGAGE",492,6185850,0,362575,161000,28550,855343.15],[2014,"36m","C","OWN",107,1246625,0,6450,18000,12525,171740.82],[2014,"36m","C","RENT",599,6143475,0,175250,142150,70775,846529.77],[2014,"36m","D","MORTGAGE",204,2413275,0,113625,129175,32500,400276.2],[2014,"36m","D","OWN",74,727850,0,25825,7200,5000,120427.97],[2014,"36m","D","RENT",304,3154825,0,144425,115250,93125,525902.86],[2014,"36m","E","MORTGAGE",70,888675,0,21975,5000,9525,177127.35],[2014,"36m","E","OWN",16,128525,0,0,0,0,26335.07],[2014,"36m","E","RENT",97,856225,13925,32900,28050,0,170945.61],[2014,"36m","F","MORTGAGE",18,123400,0,0,10750,32600,30203.69],[2014,"36m","F","OWN",6,48225,0,0,0,0,11787.91],[2014,"36m","F","RENT",28,186325,0,19525,0,0,45557.82],[2014,"36m","G","MORTGAGE",2,38600,0,0,0,0,9969.3],[2014,"36m","G","RENT",1,26000,0,0,0,0,6715.8],[2014,"60m","A","MORTGAGE",46,860050,0,0,0,0,70671.39],[2014,"60m","A","OWN",7,132700,0,0,0,0,11037.53],[2014,"60m","A","RENT",5,76000,0,0,0,0,6344.4],[2014,"60m","B","MORTGAGE",331,7086525,0,63975,43000,54000,797151.28],[2014,"60m","B","OWN",40,852875,0,30000,0,20000,92986.5],[2014,"60m","B","RENT",118,2161225,0,48000,33900,0,240067.28],[2014,"60m","C","MORTGAGE",706,14594900,0,434050,169800,91100,2078672.26],[2014,"60m","C","OWN",91,1755175,0,86600,34000,18000,251883.01],[2014,"60m","C","RENT",389,6946600,0,254000,79175,79800,992317.86],[2014,"60m","D","MORTGAGE",600,12883850,0,500000,149950,89450,2204740.63],[2014,"60m","D","OWN",99,1893025,0,47000,58200,40000,324352.97],[2014,"60m","D","RENT",351,6587100,0,309200,121500,15000,1129419.4],[2014,"60m","E","MORTGAGE",302,6491025,0,303300,187375,35000,1315562.51],[2014,"60m","E","OWN",45,805525,0,83050,0,0,165579.39],[2014,"60m","E","RENT",186,3610675,0,199250,53625,25000,729776.05],[2014,"60m","F","MORTGAGE",71,1523875,0,88800,76875,12000,367799.02],[2014,"60m","F","OWN",20,380725,0,0,0,5000,87434.13],[2014,"60m","F","RENT",55,955400,0,93700,15275,10000,231665.15],[2014,"60m","G","MORTGAGE",29,578175,0,52275,11975,12550,149628.67],[2014,"60m","G","OWN",6,106600,0,0,0,0,27563.05],[2014,"60m","G","RENT",21,428425,0,57500,0,0,110779.19],[2015,"36m","C","MORTGAGE",1,23925,0,23925,0,0,3036.08],[2015,"36m","D","MORTGAGE",1,15000,0,15000,0,0,2311.5],[2015,"60m","A","MORTGAGE",116,2366550,0,0,0,0,185446.62],[2015,"60m","A","OWN",25,475425,0,25000,26000,0,37193.93],[2015,"60m","A","RENT",26,430000,0,0,0,0,33819.24],[2015,"60m","B","MORTGAGE",619,13045650,0,176700,71000,16000,1317699.87],[2015,"60m","B","OWN",107,2163775,0,27600,30000,0,214434.49],[2015,"60m","B","RENT",290,5540050,0,86200,36600,60000,564210.88],[2015,"60m","C","MORTGAGE",803,16920575,0,317850,189075,140000,2250290.77],[2015,"60m","C","OWN",161,3121150,0,34000,83900,0,417008.24],[2015,"60m","C","RENT",510,9482650,0,432175,114000,80000,1273966.85],[2015,"60m","D","MORTGAGE",411,8700000,0,170025,130925,116000,1460582.26],[2015,"60m","D","OWN",75,1428925,0,44000,15000,17500,239905.51],[2015,"60m","D","RENT",320,5983950,0,226150,54200,28000,1003759.6],[2015,"60m","E","MORTGAGE",297,6329575,0,156950,140450,77850,1218767.79],[2015,"60m","E","OWN",66,1325750,0,106200,0,0,256894.46],[2015,"60m","E","RENT",232,4409875,0,220075,129775,74150,850321.95],[2015,"60m","F","MORTGAGE",70,1552600,0,67400,41375,56475,367641.58],[2015,"60m","F","OWN",14,278100,0,0,0,0,66943.87],[2015,"60m","F","RENT",43,803425,0,34775,0,0,190046.33],[2015,"60m","G","MORTGAGE",6,156900,0,0,0,0,40880.73],[2015,"60m","G","OWN",2,39075,0,27600,0,0,10442.47],[2015,"60m","G","RENT",13,231975,0,11225,0,0,61472.78],[2016,"36m","A","MORTGAGE",3384,50156775,0,292675,292650,66200,3365902.17],[2016,"36m","A","OWN",713,9943425,0,78250,31200,0,682096.12],[2016,"36m","A","RENT",1766,21522975,11900,43100,119000,37700,1480505.03],[2016,"36m","B","MORTGAGE",4573,61457125,0,698750,514350,153500,6239133.05],[2016,"36m","B","OTHER",6,107650,0,0,0,0,11944.99],[2016,"36m","B","OWN",1148,13563000,0,221875,175300,17000,1382405.63],[2016,"36m","B","RENT",4373,47087750,0,952500,428925,282350,4857771.44],[2016,"36m","C","MORTGAGE",3147,44497550,35000,1187375,638975,350675,6109970.3],[2016,"36m","C","OTHER",3,56825,0,0,0,0,7440.69],[2016,"36m","C","OWN",988,11507825,25000,237700,261775,114200,1578836.68],[2016,"36m","C","RENT",3659,39682025,7300,1020700,550550,221225,5438560.99],[2016,"36m","D","MORTGAGE",1152,17623300,0,845750,263075,154650,3188912.27],[2016,"36m","D","OWN",453,5923325,4200,237825,127800,35000,1068617.41],[2016,"36m","D","RENT",1383,16823950,4000,667675,312400,227650,3048320.11],[2016,"36m","E","MORTGAGE",268,4150750,0,236800,129950,35000,937259.43],[2016,"36m","E","OTHER",1,3850,0,0,0,0,962.12],[2016,"36m","E","OWN",124,1600450,0,67200,47950,72550,358931.44],[2016,"36m","E","RENT",433,4882225,15000,263350,173500,95825,1107705.76],[2016,"36m","F","MORTGAGE",54,932850,0,117100,97050,0,237404.8],[2016,"36m","F","OWN",24,237075,0,10925,0,0,63084.5],[2016,"36m","F","RENT",78,774150,0,84950,23100,40450,199309.71],[2016,"36m","G","MORTGAGE",11,178025,0,33700,0,0,52412.65],[2016,"36m","G","OWN",6,50500,22075,22075,0,0,14493.91],[2016,"36m","G","RENT",30,324650,0,22950,7000,0,93767.09],[2016,"60m","A","MORTGAGE",276,5710425,0,29100,0,19200,436540.94],[2016,"60m","A","OWN",36,662900,0,0,0,0,50457.11],[2016,"60m","A","RENT",67,1254775,0,0,0,10000,95946.79],[2016,"60m","B","MORTGAGE",1134,24439150,0,126000,130400,59475,2476658.98],[2016,"60m","B","OWN",213,4436075,0,139000,0,24000,445785.2],[2016,"60m","B","RENT",412,8026875,0,109750,33000,60000,824278.51],[2016,"60m","C","MORTGAGE",2119,44654550,0,617750,430350,174000,6246007.95],[2016,"60m","C","OTHER",2,40000,0,0,0,0,5996.0],[2016,"60m","C","OWN",323,6459725,0,80000,73000,16000,909223.47],[2016,"60m","C","RENT",1151,21438075,0,354400,92000,43200,3008303.23],[2016,"60m","D","MORTGAGE",1068,22635600,0,688825,426025,121800,4192552.9],[2016,"60m","D","OWN",181,3759750,0,152000,35000,43675,701516.07],[2016,"60m","D","RENT",668,12484875,0,522725,294450,153425,2322522.0],[2016,"60m","E","MORTGAGE",639,14167000,0,894300,421425,186400,3209882.95],[2016,"60m","E","OWN",130,2606100,0,54925,20000,30000,588768.4],[2016,"60m","E","RENT",460,8915700,0,722800,140700,68075,2026027.39],[2016,"60m","F","MORTGAGE",231,5112600,0,211050,155875,119500,1321815.57],[2016,"60m","F","OWN",68,1376250,0,125150,35000,0,361485.09],[2016,"60m","F","RENT",232,4777950,20875,589600,198075,64275,1241915.37],[2016,"60m","G","MORTGAGE",61,1461600,0,189575,12000,30000,425064.18],[2016,"60m","G","OWN",20,407875,0,68400,0,15775,116233.43],[2016,"60m","G","RENT",72,1298400,0,130425,114600,0,376358.57],[2017,"36m","A","MORTGAGE",3271,49909275,0,185200,287100,129975,3417026.34],[2017,"36m","A","OTHER",4,62000,0,0,0,0,3857.7],[2017,"36m","A","OWN",697,9106075,0,50000,66400,37000,624918.79],[2017,"36m","A","RENT",1869,22624775,0,188400,100600,31200,1597603.61],[2017,"36m","B","MORTGAGE",3501,48187200,0,866375,515150,193825,5060862.39],[2017,"36m","B","OTHER",2,10500,0,3000,0,0,1181.55],[2017,"36m","B","OWN",975,10796325,0,308300,198400,107000,1140090.72],[2017,"36m","B","RENT",3394,37419075,0,832200,501775,242875,3955481.52],[2017,"36m","C","MORTGAGE",2401,32404650,0,893250,750875,210625,4570246.74],[2017,"36m","C","OTHER",4,83000,0,0,0,0,11721.7],[2017,"36m","C","OWN",788,9110400,0,389800,128575,78000,1292629.78],[2017,"36m","C","RENT",2933,31329425,0,1262450,724075,183000,4450627.68],[2017,"36m","D","MORTGAGE",809,11427550,0,911025,403000,181175,2146567.74],[2017,"36m","D","OWN",321,3604725,0,137475,98150,70800,676302.11],[2017,"36m","D","RENT",1094,12332325,0,663000,348625,197600,2311405.78],[2017,"36m","E","MORTGAGE",214,3386075,0,278925,212600,134725,834562.61],[2017,"36m","E","OWN",62,751650,0,57900,8000,5775,183075.69],[2017,"36m","E","RENT",293,3367275,0,209350,104500,80500,820254.07],[2017,"36m","F","MORTGAGE",23,370850,0,15500,0,0,110098.17],[2017,"36m","F","OWN",6,64550,0,0,0,0,19516.51],[2017,"36m","F","RENT",49,510150,0,70175,11600,0,153688.36],[2017,"36m","G","MORTGAGE",16,389675,0,58700,18400,0,120466.22],[2017,"36m","G","OWN",4,55875,0,19000,0,0,17244.55],[2017,"36m","G","RENT",14,173275,0,0,0,0,53544.7],[2017,"60m","A","MORTGAGE",166,3627725,0,25000,10000,0,280833.82],[2017,"60m","A","OWN",21,445300,0,0,0,0,34395.17],[2017,"60m","A","RENT",36,838400,0,0,0,0,65779.42],[2017,"60m","B","MORTGAGE",1310,30342300,0,317950,398000,146000,3193521.21],[2017,"60m","B","OWN",219,4598025,0,187525,95725,21000,488165.08],[2017,"60m","B","RENT",505,10467850,0,172000,158200,24000,1106294.96],[2017,"60m","C","MORTGAGE",2597,57584150,0,1207750,699375,307000,8222829.0],[2017,"60m","C","OTHER",5,112000,0,0,0,0,15329.4],[2017,"60m","C","OWN",403,7994550,0,199925,156200,137000,1148477.02],[2017,"60m","C","RENT",1374,26149250,0,783100,212775,215500,3774407.12],[2017,"60m","D","MORTGAGE",892,19094300,0,750250,496450,73300,3567938.12],[2017,"60m","D","OWN",151,3077650,0,74750,93000,0,576959.76],[2017,"60m","D","RENT",645,12267575,0,698750,274200,117150,2327918.1],[2017,"60m","E","MORTGAGE",339,7298100,0,557400,133625,53000,1805620.06],[2017,"60m","E","OWN",74,1483225,0,107025,46500,34925,370637.61],[2017,"60m","E","RENT",286,5403400,0,401350,185275,106150,1348287.91],[2017,"60m","F","MORTGAGE",121,2711300,0,250225,20750,98725,807431.5],[2017,"60m","F","OWN",29,629675,0,21000,44500,22000,189024.08],[2017,"60m","F","RENT",109,1984675,0,97850,103900,50350,589635.22],[2017,"60m","G","MORTGAGE",64,1369050,0,50100,65000,74300,422617.09],[2017,"60m","G","OWN",16,331900,0,0,0,24000,102483.49],[2017,"60m","G","RENT",71,1450925,0,171900,14500,25750,448109.49],[2018,"36m","A","MORTGAGE",5759,95694675,0,290925,368300,186175,6642081.85],[2018,"36m","A","OTHER",13,133100,0,0,0,0,9615.2],[2018,"36m","A","OWN",1372,19454400,0,67700,91000,39200,1357983.79],[2018,"36m","A","RENT",4087,54579650,0,338600,99150,84800,3871676.67],[2018,"36m","B","MORTGAGE",4013,57387000,0,351600,386200,71000,6201451.58],[2018,"36m","B","OTHER",13,116400,0,12000,0,0,12768.47],[2018,"36m","B","OWN",1241,15895225,0,208900,115250,25275,1717020.36],[2018,"36m","B","RENT",4020,50100700,0,499075,213600,233700,5448198.88],[2018,"36m","C","MORTGAGE",2605,36818300,0,501800,470775,170000,5409655.99],[2018,"36m","C","OTHER",6,65900,0,0,7500,0,10557.44],[2018,"36m","C","OWN",910,11234100,1000,154200,61800,40000,1648403.0],[2018,"36m","C","RENT",3466,40795350,0,976800,464800,248575,6010012.69],[2018,"36m","D","MORTGAGE",1260,16155250,0,525375,252100,119750,3145634.47],[2018,"36m","D","OTHER",2,10200,0,0,0,0,2031.84],[2018,"36m","D","OWN",423,4774425,0,58000,60625,69000,926479.99],[2018,"36m","D","RENT",1577,17676225,0,588275,254500,227675,3449079.6],[2018,"36m","E","MORTGAGE",280,3338825,0,112775,105000,68400,826282.92],[2018,"36m","E","OTHER",2,14200,0,0,0,0,3395.55],[2018,"36m","E","OWN",112,1130675,0,74700,5000,7300,276230.43],[2018,"36m","E","RENT",384,3355425,0,98025,77000,83000,826796.76],[2018,"36m","F","MORTGAGE",5,42350,0,0,0,0,12259.94],[2018,"36m","F","OWN",4,10900,0,0,0,0,3252.05],[2018,"36m","F","RENT",18,75475,0,30175,6500,0,22686.9],[2018,"36m","G","MORTGAGE",1,1000,0,0,1000,0,308.4],[2018,"36m","G","OWN",1,1000,0,0,0,0,308.4],[2018,"36m","G","RENT",4,9100,0,0,0,0,2805.44],[2018,"60m","A","MORTGAGE",825,20746450,0,0,0,15000,1518617.6],[2018,"60m","A","OTHER",3,54500,0,0,0,0,3745.95],[2018,"60m","A","OWN",90,2187900,0,0,55000,0,161288.64],[2018,"60m","A","RENT",277,6067200,0,0,10000,0,452397.96],[2018,"60m","B","MORTGAGE",2465,58597725,0,454400,175000,107000,6432364.28],[2018,"60m","B","OTHER",1,26500,0,0,0,0,2774.55],[2018,"60m","B","OWN",402,9223550,0,115000,44400,61000,1010729.6],[2018,"60m","B","RENT",1066,23178850,0,280500,58500,0,2581619.8],[2018,"60m","C","MORTGAGE",2686,60479050,0,893950,390175,243200,8846326.82],[2018,"60m","C","OWN",505,10778600,0,83400,125000,111750,1585087.74],[2018,"60m","C","RENT",1584,32692500,0,408775,190200,102000,4842527.04],[2018,"60m","D","MORTGAGE",1471,31202300,0,755750,446000,133800,6082914.49],[2018,"60m","D","OWN",360,7180275,0,181000,37000,50600,1403227.53],[2018,"60m","D","RENT",1207,23352500,0,475575,308400,101000,4568291.65],[2018,"60m","E","MORTGAGE",387,8077625,0,359000,118800,58800,2083885.5],[2018,"60m","E","OWN",106,2096575,0,118800,31500,39000,539274.64],[2018,"60m","E","RENT",343,6727200,0,290125,82000,70000,1730170.92],[2018,"60m","F","MORTGAGE",117,2526475,0,221975,64000,44150,738596.4],[2018,"60m","F","OWN",34,698550,0,48000,0,0,205051.79],[2018,"60m","F","RENT",123,2387625,0,139000,133250,14350,702817.54],[2018,"60m","G","MORTGAGE",23,508500,0,52000,0,24000,156645.56],[2018,"60m","G","OWN",8,153525,0,11000,0,0,47270.35],[2018,"60m","G","RENT",14,351625,0,25000,0,0,108444.65],[2019,"36m","A","MORTGAGE",6664,115817800,0,402075,366800,114050,8656897.84],[2019,"36m","A","OTHER",64,838450,0,18000,0,0,62827.36],[2019,"36m","A","OWN",1571,22912950,0,108525,136000,56025,1722999.72],[2019,"36m","A","RENT",4819,66217350,0,214300,218300,117175,5040660.24],[2019,"36m","B","MORTGAGE",3508,50426900,0,489750,234675,63275,5810879.65],[2019,"36m","B","OTHER",54,633775,0,0,3500,0,74112.92],[2019,"36m","B","OWN",1027,12931525,0,213225,67200,17925,1499846.59],[2019,"36m","B","RENT",3520,42796775,0,420400,181600,123900,4959896.89],[2019,"36m","C","MORTGAGE",2535,34149975,0,563050,295700,143000,5363575.74],[2019,"36m","C","OTHER",23,234625,0,6000,0,0,35664.48],[2019,"36m","C","OWN",871,10473650,0,314925,70000,56925,1663369.7],[2019,"36m","C","RENT",3045,34306225,0,840200,165425,37400,5449213.89],[2019,"36m","D","MORTGAGE",1343,18053500,0,547225,215050,113800,3849273.7],[2019,"36m","D","OTHER",15,168250,0,10000,0,20000,36469.79],[2019,"36m","D","OWN",462,5567650,0,225325,26000,0,1193090.76],[2019,"36m","D","RENT",1657,19261300,0,914600,178025,68500,4125678.53],[2019,"36m","E","MORTGAGE",96,1209200,0,4000,56600,2000,299311.83],[2019,"36m","E","OTHER",1,2950,0,0,0,0,804.47],[2019,"36m","E","OWN",21,294675,0,0,0,0,75899.41],[2019,"36m","E","RENT",93,859125,0,12200,1000,12900,211027.11],[2019,"36m","F","MORTGAGE",1,30000,0,0,0,0,8907.0],[2019,"36m","F","OWN",2,26000,0,0,0,0,7729.0],[2019,"36m","F","RENT",2,2000,0,0,0,0,595.2],[2019,"60m","A","MORTGAGE",1266,31884075,0,34000,73075,29000,2655321.71],[2019,"60m","A","OTHER",12,261150,0,0,0,0,21468.78],[2019,"60m","A","OWN",139,3183175,0,0,0,0,266403.24],[2019,"60m","A","RENT",529,11767350,0,31000,0,55000,984422.5],[2019,"60m","B","MORTGAGE",3544,85593350,0,380000,439525,106800,10122457.52],[2019,"60m","B","OTHER",31,650100,0,25000,10000,0,77072.56],[2019,"60m","B","OWN",569,12417300,0,115500,76275,54225,1475535.96],[2019,"60m","B","RENT",1736,37549175,0,285325,127000,76200,4492797.58],[2019,"60m","C","MORTGAGE",2559,57889725,0,636100,310150,53925,8992635.5],[2019,"60m","C","OTHER",19,468700,0,0,0,0,72610.78],[2019,"60m","C","OWN",540,11253375,0,227150,51600,40000,1765010.0],[2019,"60m","C","RENT",1624,32311575,0,694575,239975,120375,5058357.4],[2019,"60m","D","MORTGAGE",1561,32452325,0,696625,231625,135775,6862633.28],[2019,"60m","D","OTHER",11,184350,0,0,0,0,39005.2],[2019,"60m","D","OWN",350,6721500,0,198900,113750,0,1429209.61],[2019,"60m","D","RENT",1195,22701175,0,544400,155100,129875,4832316.91],[2019,"60m","E","MORTGAGE",56,1236750,0,0,0,0,325177.63],[2019,"60m","E","OTHER",2,42600,0,0,0,0,11617.02],[2019,"60m","E","OWN",18,367175,0,0,10000,0,96621.09],[2019,"60m","E","RENT",36,707025,0,0,0,0,186938.24]],"monthly":[["2012-08",2,36500,0,0,17.1],["2012-09",26,474625,0,15725,18.4],["2012-10",22,428950,0,0,19.59],["2012-11",35,754150,0,38000,19.05],["2012-12",27,651950,0,34300,17.92],["2013-01",35,759125,0,24000,15.38],["2013-02",44,1068150,0,29100,17.44],["2013-03",54,1151075,0,0,16.9],["2013-04",58,1236050,0,36000,17.31],["2013-05",85,1864475,0,110000,18.59],["2013-06",74,1683075,0,38800,18.18],["2013-07",99,2080500,0,61000,16.84],["2013-08",134,2679525,0,0,16.59],["2013-09",148,2938825,0,127400,17.44],["2013-10",153,3006650,0,163800,17.58],["2013-11",123,2427400,0,41050,17.88],["2013-12",162,3091225,35000,113500,17.78],["2014-01",184,3516725,0,180600,17.52],["2014-02",197,3850425,0,169300,17.52],["2014-03",185,3604250,0,73975,17.04],["2014-04",336,5860375,0,393975,16.44],["2014-05",690,10650650,0,244550,14.58],["2014-06",694,10627475,0,379400,14.17],["2014-07",1131,17358650,0,650450,14.28],["2014-08",772,11861350,13925,502650,14.2],["2014-09",503,7839225,0,327800,13.11],["2014-10",1744,26762850,0,724625,13.15],["2014-11",1232,18540550,0,472150,12.85],["2014-12",547,8474850,0,289825,12.55],["2015-01",237,4852200,0,10000,14.82],["2015-02",208,4261850,0,107425,14.76],["2015-03",224,4439150,0,78575,14.75],["2015-04",344,6898350,0,133000,14.1],["2015-05",294,5859200,0,190675,14.37],["2015-06",305,5952625,0,253650,14.42],["2015-07",441,8850575,0,152300,14.18],["2015-08",396,8221400,0,282825,14.27],["2015-09",290,5802375,0,92250,14.25],["2015-10",539,10960725,0,316000,14.09],["2015-11",436,8771200,0,127100,13.58],["2015-12",494,9955250,0,459050,14.07],["2016-01",2478,40162300,35000,1379750,12.47],["2016-02",3128,48446675,0,1813000,12.63],["2016-03",5171,79694550,77150,2381725,12.28],["2016-04",2984,43683050,4000,1127175,12.31],["2016-05",2368,35247925,29200,793750,12.38],["2016-06",2777,40888750,0,976000,12.69],["2016-07",3032,42420375,0,1238000,14.17],["2016-08",3148,44734450,0,1046650,14.28],["2016-09",2554,36119825,0,899650,14.29],["2016-10",3019,42883375,0,532775,13.88],["2016-11",3236,46687250,0,493675,14.12],["2016-12",3445,48245750,0,466850,14.42],["2017-01",1402,21666000,0,564025,13.69],["2017-02",1277,19464350,0,643425,13.11],["2017-03",1806,27749950,0,901775,13.05],["2017-04",2153,31905250,0,968750,13.26],["2017-05",2727,40348450,0,1539350,13.19],["2017-06",2853,41990800,0,1169475,13.33],["2017-07",3027,43968500,0,1322025,13.52],["2017-08",3414,50536775,0,1464700,13.44],["2017-09",3287,50286325,0,1414075,13.84],["2017-10",3237,49524325,0,1141400,13.16],["2017-11",3648,56318775,0,1317825,12.87],["2017-12",3346,52978500,0,1027050,12.67],["2018-01",3298,55002500,0,569000,12.32],["2018-02",2970,50022925,0,772500,12.65],["2018-03",3631,59158300,0,768350,12.47],["2018-04",4018,64252750,0,692975,12.57],["2018-05",4434,69891950,0,322900,12.67],["2018-06",4054,64157875,0,194000,12.55],["2018-07",3721,60287025,0,1590450,12.91],["2018-08",4025,64238000,0,1279900,12.89],["2018-09",3619,60138800,0,1046150,12.68],["2018-10",4141,67606150,0,1143050,12.49],["2018-11",3941,62479150,0,1053375,13.14],["2018-12",3823,60930025,1000,369525,12.86],["2019-01",4111,68287050,0,359050,12.3],["2019-02",3687,62298975,0,92600,12.71],["2019-03",3469,58190350,0,124100,12.87],["2019-04",3617,62688950,0,1316675,12.44],["2019-05",4018,67677500,0,1111475,12.62],["2019-06",3496,58440825,0,1011050,12.51],["2019-07",4510,74529300,0,1249975,12.84],["2019-08",4304,71353675,0,926775,12.57],["2019-09",4024,67354825,0,1077500,12.75],["2019-10",4256,70114100,0,833500,12.83],["2019-11",3660,59483400,0,605975,12.97],["2019-12",4039,66437650,0,463700,12.98]],"states":[["CA","West",23206,379147750,8377700,12.9],["TX","South",14890,244724600,4564050,12.96],["NY","Northeast",14290,223084000,4722325,13.0],["FL","South",13114,202369100,4113600,13.06],["IL","Midwest",7248,118305125,1683725,12.89],["NJ","Northeast",6456,107154800,2079875,13.02],["GA","South",5854,94741250,1485275,13.28],["OH","Midwest",6011,92547375,1371700,13.28],["PA","Northeast",5883,91365325,1396175,13.03],["VA","South",4743,81122575,1521600,12.9],["NC","South",4848,75880700,1759875,13.22],["MD","South",4181,69707675,1169800,13.21],["MI","Midwest",4491,66642650,1249000,13.25],["MA","Northeast",4022,65245500,1167575,12.8],["AZ","West",4179,63686150,1198550,13.06],["CO","West",3614,57116250,1077350,12.73],["WA","West",3515,57095100,831925,13.08],["CT","Northeast",2963,47762800,790625,12.99],["IN","Midwest",3070,47543525,993325,13.14],["MN","Midwest",3049,47454000,979550,12.96],["TN","South",2978,46640700,764475,13.35],["MO","Midwest",2828,43314175,952875,12.92],["NV","West",2526,38875050,848300,13.26],["WI","Midwest",2393,37333925,535050,12.79],["SC","South",2294,35885700,668950,13.45],["OR","West",2116,32559125,489050,12.9],["LA","South",1948,30883525,793250,13.19],["AL","South",1979,30492150,545125,13.62],["OK","South",1636,26629275,536625,13.52],["KY","South",1692,25613675,394425,13.38],["KS","Midwest",1433,22594300,385975,13.19],["AR","South",1307,19641150,603250,13.27],["UT","West",1050,16797250,234600,12.75],["MS","South",1049,16076775,387850,13.57],["NM","West",877,14146050,238800,13.32],["NH","Northeast",877,14056475,164025,12.87],["HI","West",765,13161350,275425,13.98],["WV","South",742,11932700,118075,13.38],["RI","Northeast",785,11339975,176725,13.17],["NE","Midwest",785,11323725,208725,13.21],["ID","West",534,8317925,149800,13.26],["DE","South",509,8008575,58300,13.22],["ME","Northeast",525,7917675,104275,12.91],["MT","West",517,7540725,165500,13.15],["AK","West",399,7232150,254250,13.36],["DC","South",390,6599625,70000,12.19],["VT","Northeast",417,5950225,76225,13.59],["WY","West",364,5937900,98775,13.05],["SD","Midwest",386,5928925,136200,13.21],["ND","Midwest",359,5651825,73750,13.29]],"purposes":[["debt_consolidation",97117,1651479475,33878050,13.52],["credit_card",43263,689543500,9219300,11.78],["home_improvement",11683,178230450,3071500,12.63],["other",11153,123048900,2659500,14.1],["major_purchase",3703,50522075,1349175,13.19],["small_business",1677,29547450,778950,14.12],["medical",2130,21697050,367575,13.32],["house",1282,20641125,763775,13.49],["car",1684,16794350,227000,12.51],["moving",1057,9821150,339875,14.51],["vacation",1238,8512125,340350,13.56],["renewable_energy",93,1098500,47200,14.95],["wedding",7,142700,0,21.36]],"income":[["<$40k",26027,250487225,5458425,14.3],["$40k-$75k",73769,1008247700,20661400,13.63],["$75k-$120k",48753,901479825,16445850,12.86],["$120k+",27538,640864100,10476575,11.94]],"verif":[["Source Verified",68948,1118724750,21509000,13.05],["Not Verified",68851,976008900,12750250,11.97],["Verified",38288,706345200,18783000,14.57]],"emp":[["10+ years",57305,977154250,16251875,13.02],["4-9 years",47110,747942675,14619075,13.11],["1-3 years",41231,628967225,12545075,13.09],["< 1 year",17097,276535925,5887400,12.87],["n/a",13344,170478775,3738825,13.21]],"types":[["Individual",158868,2453302100,47448250,12.97],["Joint App",16978,344577175,5406875,13.58],["Direct Pay",241,3199575,187125,19.12]],"rates":[["<10%",53428,833847100,4883800,7.72],["10%-15%",69837,1097572325,17419025,12.37],["15%-20%",36615,597791275,17184200,17.01],["20%+",16207,271868150,13555225,23.49]]};
 
-    // Set default date to today
-    document.getElementById('date').valueAsDate = new Date();
-    document.getElementById('currentDate').textContent = new Date().toLocaleDateString('en-US', {
-      weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
+    // Formatters
+    const fmtInt = n => Math.round(n).toLocaleString('en-US');
+    const fmtUsdM = n => Math.abs(n) >= 1e9 ? `$${(n/1e9).toFixed(3)}B` : `$${(n/1e6).toFixed(2)}M`;
+    const fmtUsd = n => '$' + Math.round(n).toLocaleString('en-US');
+    const fmtPct = n => `${n.toFixed(2)}%`;
+    const tkbCol = t => t >= 98.1 ? 'var(--success)' : (t >= 97.0 ? 'var(--warning)' : 'var(--error)');
+
+    const BASE_OS = 2801078850;
+    const BASE_DPD = 53042250;
+    const BASE_LOANS = 176087;
+
+    // ==================== TAB NAVIGATION ====================
+    const tabs = document.querySelectorAll('.tab-btn');
+    const panels = document.querySelectorAll('.tab-panel');
+    tabs.forEach(btn => {
+      btn.addEventListener('click', () => {
+        tabs.forEach(b => {
+          b.className = 'tab-btn px-3 py-1.5 rounded-lg font-medium border border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)] shrink-0';
+        });
+        btn.className = 'tab-btn px-3 py-1.5 rounded-lg font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] shrink-0';
+        panels.forEach(p => p.classList.toggle('active', p.id === btn.dataset.tab));
+      });
     });
 
-    // Save & Refresh UI
-    function saveAndRender() {
-Use code with caution.
-localStorage.setItem('finance_records', JSON.stringify(transactions));
-updateSummary();
-renderTable();
-}
-// Add New Record
-document.getElementById('financeForm').addEventListener('submit', function(e) {
-e.preventDefault();
-const record = {
-id: Date.now(),
-date: document.getElementById('date').value,
-description: document.getElementById('description').value,
-category: document.getElementById('category').value,
-type: document.getElementById('type').value,
-amount: parseFloat(document.getElementById('amount').value)
-};
-transactions.unshift(record);
-this.reset();
-document.getElementById('date').valueAsDate = new Date();
-saveAndRender();
-});
-// Delete Record
-function deleteRecord(id) {
-transactions = transactions.filter(item => item.id !== id);
-saveAndRender();
-}
-// Update Summary Totals
-function updateSummary() {
-const income = transactions
-.filter(t => t.type === 'income')
-.reduce((sum, t) => sum + t.amount, 0);
-const expense = transactions
-.filter(t => t.type === 'expense')
-.reduce((sum, t) => sum + t.amount, 0);
-const balance = income - expense;
-document.getElementById('totalBalance').textContent = formatCurrency(balance);
-document.getElementById('totalIncome').textContent = '+' + formatCurrency(income);
-document.getElementById('totalExpense').textContent = '-' + formatCurrency(expense);
-}
-// Render Table Rows
-function renderTable() {
-const tbody = document.getElementById('transactionTable');
-const emptyState = document.getElementById('emptyState');
-const filter = document.getElementById('filterType').value;
-const filtered = transactions.filter(t => filter === 'all' || t.type === filter);
-tbody.innerHTML = '';
-if (filtered.length === 0) {
-emptyState.style.display = 'block';
-return;
-}
-emptyState.style.display = 'none';
-filtered.forEach(item => {
-const row = document.createElement('tr');
-const isIncome = item.type === 'income';
-row.innerHTML = `
-${item.date}
-${item.description}
-${item.category}
-${item.type.toUpperCase()}
-Delete
-`;
-tbody.appendChild(row);
-});
-}
-// Format Currency
-function formatCurrency(num) {
-return '$' + num.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-}
-// Export CSV
-function exportCSV() {
-if (transactions.length === 0) return alert('No data to export.');
-let csv = 'Date,Description,Category,Type,Amount\n';
-transactions.forEach(t => {
-csv += ${t.date},"${t.description}",${t.category},${t.type},${t.amount}\n;
-});
-const blob = new Blob([csv], { type: 'text/csv' });
-const url = URL.createObjectURL(blob);
-const a = document.createElement('a');
-a.href = url;
-a.download = 'finance_data.csv';
-a.click();
-}
-// Import CSV (Format: Date,Description,Category,Type,Amount)
-document.getElementById('csvInput').addEventListener('change', function(e) {
-const file = e.target.files[0];
-if (!file) return;
-const reader = new FileReader();
-reader.onload = function(event) {
-const lines = event.target.result.split('\n').slice(1);
-lines.forEach(line => {
-const cols = line.split(',');
-if (cols.length >= 5) {
-transactions.push({
-id: Date.now() + Math.random(),
-date: cols[0].trim(),
-description: cols[1].replace(/"/g, '').trim(),
-category: cols[2].trim(),
-type: cols[3].trim().toLowerCase(),
-amount: parseFloat(cols[4].trim()) || 0
-});
-}
-});
-saveAndRender();
-alert('CSV data processed and imported!');
-};
-reader.readAsText(file);
-});
-// Clear All
-function clearAllData() {
-if (confirm('Delete all stored financial records?')) {
-transactions = [];
-saveAndRender();
-}
-}
-// Initial Load
-saveAndRender();
+    // Mobile filters toggle
+    document.getElementById('btnToggleFilters').addEventListener('click', () => {
+      document.getElementById('filterBar').classList.toggle('hidden');
+    });
 
+    // ==================== TAB 1: LIVE FILTERING ====================
+    const fYear = document.getElementById('fYear');
+    const fTerm = document.getElementById('fTerm');
+    const fGrade = document.getElementById('fGrade');
+    const fHome = document.getElementById('fHome');
 
+    function matchRow(r) {
+      const [yr, term, gr, ho] = r;
+      const yv = fYear.value;
+      if (yv === 'ANOM' && yr > 2014) return false;
+      if (yv === 'MOD' && yr < 2015) return false;
+      if (yv !== 'ALL' && yv !== 'ANOM' && yv !== 'MOD' && String(yr) !== yv) return false;
+      if (fTerm.value !== 'ALL' && term !== fTerm.value) return false;
+      const gv = fGrade.value;
+      if (gv === 'PRIME' && !['A','B','C'].includes(gr)) return false;
+      if (gv === 'SUB' && !['D','E','F','G'].includes(gr)) return false;
+      if (gv === 'HIGH' && !['E','F','G'].includes(gr)) return false;
+      if (!['ALL','PRIME','SUB','HIGH'].includes(gv) && gr !== gv) return false;
+      if (fHome.value !== 'ALL' && ho !== fHome.value) return false;
+      return true;
+    }
 
-### Features Included:
-* **CSV File Processor:** Click **Import CSV File** in the left sidebar to upload and calculate spreadsheets (`Date,Description,Category,Type,Amount`), or click **Export CSV Backup** to download your processed data.
-* **Auto-Save:** Uses browser `localStorage` so your numbers stay saved even when you refresh or close Firefox.
-* **Live Calculations:** Automatically calculates Net Balance, Total Income, and Total Expenses.
+    function updateExecView() {
+      const rows = RAW.cube.filter(matchRow);
+      let loans = 0, os = 0, defOs = 0, dpd = 0, grace = 0, late16 = 0, irOs = 0;
+      const byYr = {};
+      const byGr = {};
+      ['A','B','C','D','E','F','G'].forEach(g => byGr[g] = {loans:0, os:0, dpd:0, irOs:0});
 
-<FollowUp>
-Would you like me to customize this template with:
-* **IDR (Rupiah)** currency formatting instead of USD (`$`)
-* **Interactive charts** (like a spending breakdown pie chart or monthly bar chart)
-* Custom **columns or formulas** for the specific data you are processing?
-</FollowUp>
+      for (const r of rows) {
+        const [yr, term, gr, ho, l, o, df, dp, gc, l16, io] = r;
+        loans += l; os += o; defOs += df; dpd += dp; grace += gc; late16 += l16; irOs += io;
+        if (!byYr[yr]) byYr[yr] = {loans:0, os:0, defOs:0, dpd:0, irOs:0};
+        byYr[yr].loans += l; byYr[yr].os += o; byYr[yr].defOs += df; byYr[yr].dpd += dp; byYr[yr].irOs += io;
+        byGr[gr].loans += l; byGr[gr].os += o; byGr[gr].dpd += dp; byGr[gr].irOs += io;
+      }
+
+      const enr = os - defOs;
+      const tkb = os ? (1 - dpd / os) * 100 : 100;
+      const apr = os ? (irOs / os) * 100 : 0;
+      const watch = grace + late16;
+      const curr = Math.max(0, os - dpd - watch);
+
+      // KPIs
+      document.getElementById('kpiLoans').textContent = fmtInt(loans);
+      document.getElementById('kpiLoansSub').textContent = `${(loans/BASE_LOANS*100).toFixed(1)}% of active portfolio`;
+      document.getElementById('kpiOS').textContent = fmtUsdM(os);
+      document.getElementById('kpiOSSub').textContent = loans ? `Avg loan: ${fmtUsd(os/loans)}` : 'No matching loans';
+      document.getElementById('kpiENR').textContent = fmtUsdM(enr);
+      document.getElementById('kpiENRSub').textContent = os ? `${(enr/os*100).toFixed(2)}% of OS (Def: ${fmtUsd(defOs)})` : '—';
+      const tkbEl = document.getElementById('kpiTKB');
+      tkbEl.textContent = fmtPct(tkb);
+      tkbEl.style.color = tkbCol(tkb);
+      const badge = document.getElementById('kpiTkbBadge');
+      badge.textContent = tkb >= 98.1 ? 'Healthy' : (tkb >= 97.0 ? 'Watch' : 'Elevated Risk');
+      badge.style.background = tkbCol(tkb);
+      document.getElementById('kpiTKBSub').textContent = `DPD>30: ${fmtUsdM(dpd)} (${os ? (dpd/os*100).toFixed(2) : '0.00'}%)`;
+      document.getElementById('kpiAPR').textContent = fmtPct(apr);
+      document.getElementById('kpiWatchSub').textContent = `Early Watch: ${fmtUsdM(watch)}`;
+
+      const sliceText = `Slice: ${fYear.options[fYear.selectedIndex].text} • ${fTerm.options[fTerm.selectedIndex].text} • ${fGrade.options[fGrade.selectedIndex].text} • ${fHome.options[fHome.selectedIndex].text}`;
+      document.getElementById('sliceLabel').textContent = sliceText;
+
+      // Status stacked bar
+      const pCurr = os ? curr / os * 100 : 0;
+      const pGrc = os ? grace / os * 100 : 0;
+      const pL16 = os ? late16 / os * 100 : 0;
+      const pDpd = os ? dpd / os * 100 : 0;
+      document.getElementById('statusStackBar').innerHTML = `
+        <div style="width:${pCurr}%; background:var(--success)" title="Current: ${pCurr.toFixed(2)}%"></div>
+        <div style="width:${pGrc}%; background:var(--chart-2)" title="In Grace Period: ${pGrc.toFixed(2)}%"></div>
+        <div style="width:${pL16}%; background:var(--warning)" title="Late 16-30d: ${pL16.toFixed(2)}%"></div>
+        <div style="width:${pDpd}%; background:var(--error)" title="DPD > 30: ${pDpd.toFixed(2)}%"></div>
+      `;
+      document.getElementById('statusLegend').innerHTML = `
+        <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm" style="background:var(--success)"></span>Current: <strong>${fmtUsdM(curr)}</strong> (${pCurr.toFixed(2)}%)</span>
+        <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm" style="background:var(--chart-2)"></span>In Grace Period: <strong>${fmtUsdM(grace)}</strong> (${pGrc.toFixed(2)}%)</span>
+        <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm" style="background:var(--warning)"></span>Late 16–30d: <strong>${fmtUsdM(late16)}</strong> (${pL16.toFixed(2)}%)</span>
+        <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm" style="background:var(--error)"></span>DPD &gt; 30 (31–120d + Def): <strong>${fmtUsdM(dpd)}</strong> (${pDpd.toFixed(2)}%)</span>
+      `;
+
+      renderExecYearlySvg(byYr);
+      renderExecGradeBars(byGr, os);
+
+      // Dynamic executive alert cards
+      const watchRoll50 = os ? (1 - (dpd + watch * 0.5) / os) * 100 : 100;
+      const rollDropBps = Math.round((tkb - watchRoll50) * 100);
+      const worstGr = Object.entries(byGr).filter(([,v]) => v.os > 0).sort((a,b) => (1 - a[1].dpd/a[1].os) - (1 - b[1].dpd/b[1].os))[0];
+      const worstYr = Object.entries(byYr).filter(([,v]) => v.os > 0).sort((a,b) => (1 - a[1].dpd/a[1].os) - (1 - b[1].dpd/b[1].os))[0];
+      document.getElementById('execAlerts').innerHTML = `
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 space-y-1">
+          <div class="font-bold text-[var(--warning)]">Roll-Rate Sensitivity (50% Watch Roll)</div>
+          <p class="text-[var(--muted-foreground)]">If half of the <strong>${fmtUsdM(watch)}</strong> Grace + 16–30d bucket rolls past 30 DPD, slice TKB30 drops <strong>-${rollDropBps} bps</strong> to <strong>${watchRoll50.toFixed(2)}%</strong>.</p>
+        </div>
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 space-y-1">
+          <div class="font-bold text-[var(--error)]">Weakest Credit Grade in Slice</div>
+          <p class="text-[var(--muted-foreground)]">${worstGr ? `<strong>Grade ${worstGr[0]}</strong> posts <strong>${((1-worstGr[1].dpd/worstGr[1].os)*100).toFixed(2)}% TKB30</strong> with <strong>${fmtUsdM(worstGr[1].dpd)}</strong> DPD&gt;30 on ${fmtUsdM(worstGr[1].os)} OS.` : 'No active grades in slice.'}</p>
+        </div>
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 space-y-1">
+          <div class="font-bold text-[var(--primary)]">Weakest Vintage Cohort in Slice</div>
+          <p class="text-[var(--muted-foreground)]">${worstYr ? `<strong>${worstYr[0]} Cohort</strong> posts <strong>${((1-worstYr[1].dpd/worstYr[1].os)*100).toFixed(2)}% TKB30</strong> (${fmtUsdM(worstYr[1].dpd)} DPD&gt;30 • ${(worstYr[1].irOs/worstYr[1].os*100).toFixed(2)}% APR).` : 'No active cohorts in slice.'}</p>
+        </div>
+      `;
+    }
+
+    function renderExecYearlySvg(byYr) {
+      const yrs = [2012,2013,2014,2015,2016,2017,2018,2019].filter(y => byYr[y] && byYr[y].os > 0);
+      if (!yrs.length) {
+        document.getElementById('execYearlySvg').innerHTML = '<div class="py-12 text-center text-xs text-[var(--muted-foreground)]">No loans match the selected filter slice.</div>';
+        return;
+      }
+      const w = 640, h = 250, pL = 54, pR = 50, pT = 28, pB = 30;
+      const pw = w - pL - pR, ph = h - pT - pB;
+      const maxOs = Math.max(...yrs.map(y => byYr[y].os / 1e6)) * 1.25 || 10;
+      const tkbs = yrs.map(y => (1 - byYr[y].dpd / byYr[y].os) * 100);
+      const minT = Math.max(80, Math.floor(Math.min(...tkbs, 96) - 1));
+      const maxT = 100.3;
+      const step = pw / yrs.length;
+      const bw = Math.min(46, step * 0.52);
+
+      const yOs = v => pT + ph - (v / maxOs) * ph;
+      const yTk = v => pT + ph - ((v - minT) / (maxT - minT)) * ph;
+
+      let svg = '';
+      for (let i = 0; i <= 4; i++) {
+        const yy = pT + (ph / 4) * i;
+        const oTick = (maxOs * (1 - i / 4)).toFixed(maxOs < 20 ? 1 : 0);
+        const tTick = (maxT - ((maxT - minT) / 4) * i).toFixed(1);
+        svg += `<line x1="${pL}" y1="${yy}" x2="${w-pR}" y2="${yy}" stroke="var(--border)" stroke-dasharray="3,3" />`;
+        svg += `<text x="${pL-6}" y="${yy+4}" text-anchor="end" font-size="12" fill="var(--muted-foreground)">$${oTick}M</text>`;
+        svg += `<text x="${w-pR+6}" y="${yy+4}" text-anchor="start" font-size="12" fill="var(--muted-foreground)">${tTick}%</text>`;
+      }
+      if (98.11 >= minT && 98.11 <= maxT) {
+        const ay = yTk(98.11);
+        svg += `<line x1="${pL}" y1="${ay}" x2="${w-pR}" y2="${ay}" stroke="var(--success)" stroke-width="1.3" stroke-dasharray="5,4" />`;
+      }
+
+      const pts = [];
+      yrs.forEach((yr, i) => {
+        const d = byYr[yr];
+        const osM = d.os / 1e6;
+        const t = (1 - d.dpd / d.os) * 100;
+        const cx = pL + step * i + step / 2;
+        const by = yOs(osM);
+        const bh = Math.max(3, pT + ph - by);
+        const col = t < 97.0 ? 'var(--error)' : (yr === 2017 ? 'var(--warning)' : 'var(--chart-1)');
+        svg += `<rect class="yr-hit cursor-pointer" data-yr="${yr}" x="${cx-bw/2}" y="${by}" width="${bw}" height="${bh}" rx="4" fill="${col}" opacity="0.78" />`;
+        const ty = yTk(t);
+        pts.push(`${cx},${ty}`);
+        svg += `<text x="${cx}" y="${h-8}" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">${yr}</text>`;
+      });
+
+      svg += `<polyline fill="none" stroke="var(--foreground)" stroke-width="2.2" points="${pts.join(' ')}" />`;
+      yrs.forEach((yr, i) => {
+        const d = byYr[yr];
+        const t = (1 - d.dpd / d.os) * 100;
+        const cx = pL + step * i + step / 2;
+        const ty = yTk(t);
+        svg += `<circle class="yr-hit cursor-pointer" data-yr="${yr}" cx="${cx}" cy="${ty}" r="4.5" fill="var(--card)" stroke="var(--foreground)" stroke-width="2" />`;
+        svg += `<text x="${cx}" y="${ty-9}" text-anchor="middle" font-size="12" font-weight="700" fill="${t < 97 ? 'var(--error)' : 'var(--foreground)'}">${t.toFixed(1)}%</text>`;
+      });
+
+      const wrap = document.getElementById('execYearlySvg');
+      wrap.innerHTML = `<svg viewBox="0 0 ${w} ${h}" class="w-full min-w-[500px] h-auto">${svg}</svg>`;
+      wrap.querySelectorAll('.yr-hit').forEach(el => {
+        el.addEventListener('mouseenter', () => {
+          const y = el.dataset.yr, d = byYr[y];
+          const t = (1 - d.dpd / d.os) * 100;
+          document.getElementById('yrHoverBox').textContent = `${y}: ${fmtInt(d.loans)} loans | OS ${fmtUsdM(d.os)} | DPD>30 ${fmtUsdM(d.dpd)} | TKB30 ${t.toFixed(2)}%`;
+        });
+      });
+    }
+
+    function renderExecGradeBars(byGr, totOs) {
+      const html = ['A','B','C','D','E','F','G'].map(g => {
+        const d = byGr[g];
+        if (!d || d.os === 0) return `
+          <div class="opacity-40 flex justify-between"><span>Grade ${g}</span><span>No loans</span></div>`;
+        const t = (1 - d.dpd / d.os) * 100;
+        const apr = (d.irOs / d.os) * 100;
+        const sh = totOs ? (d.os / totOs * 100) : 0;
+        const wPct = Math.max(6, Math.min(100, (t - 85) / 15 * 100));
+        const col = tkbCol(t);
+        return `
+          <div class="space-y-1 tabular-nums">
+            <div class="flex justify-between gap-2">
+              <span class="font-semibold">Grade ${g} <span class="font-normal text-[var(--muted-foreground)]">(${fmtUsdM(d.os)} • ${sh.toFixed(1)}% • ${apr.toFixed(1)}% APR)</span></span>
+              <span class="font-bold shrink-0" style="color:${col}">${t.toFixed(2)}%</span>
+            </div>
+            <div class="w-full h-2.5 rounded-full bg-[var(--border)] overflow-hidden">
+              <div class="h-full rounded-full" style="width:${wPct.toFixed(1)}%; background:${col}"></div>
+            </div>
+          </div>`;
+      }).join('');
+      document.getElementById('execGradeBars').innerHTML = html;
+    }
+
+    [fYear, fTerm, fGrade, fHome].forEach(sel => sel.addEventListener('change', updateExecView));
+    document.getElementById('btnResetFilters').addEventListener('click', () => {
+      fYear.value = 'ALL'; fTerm.value = 'ALL'; fGrade.value = 'ALL'; fHome.value = 'ALL';
+      updateExecView();
+    });
+
+    // ==================== TAB 2: MONTHLY TIMELINE & ANOMALY PROFILER ====================
+    function renderMonthlyTimeline() {
+      const ms = RAW.monthly;
+      const w = 960, h = 230, pL = 52, pR = 20, pT = 22, pB = 34;
+      const pw = w - pL - pR, ph = h - pT - pB;
+      const minT = 92.5, maxT = 100.3;
+      const xAt = i => pL + (i / (ms.length - 1)) * pw;
+      const yAt = v => pT + ph - ((v - minT) / (maxT - minT)) * ph;
+
+      let svg = '';
+      [93, 95, 97, 99, 100].forEach(tick => {
+        const yy = yAt(tick);
+        svg += `<line x1="${pL}" y1="${yy}" x2="${w-pR}" y2="${yy}" stroke="var(--border)" stroke-dasharray="3,3" />`;
+        svg += `<text x="${pL-8}" y="${yy+4}" text-anchor="end" font-size="12" fill="var(--muted-foreground)">${tick}%</text>`;
+      });
+      // Threshold lines
+      const yAvg = yAt(98.11), y97 = yAt(97.0);
+      svg += `<line x1="${pL}" y1="${yAvg}" x2="${w-pR}" y2="${yAvg}" stroke="var(--success)" stroke-width="1.4" stroke-dasharray="5,4" />`;
+      svg += `<line x1="${pL}" y1="${y97}" x2="${w-pR}" y2="${y97}" stroke="var(--error)" stroke-width="1.2" stroke-dasharray="4,4" />`;
+
+      const pts = ms.map((m, i) => `${xAt(i).toFixed(1)},${yAt((1 - m[4]/m[2])*100).toFixed(1)}`);
+      svg += `<polyline fill="none" stroke="var(--primary)" stroke-width="2" points="${pts.join(' ')}" />`;
+
+      // Year ticks & interactive dots
+      ms.forEach((m, i) => {
+        const [ym, l, os, df, dpd, apr] = m;
+        const tkb = (1 - dpd / os) * 100;
+        const cx = xAt(i), cy = yAt(tkb);
+        if (ym.endsWith('-01') || i === 0) {
+          svg += `<text x="${cx}" y="${h-10}" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">${ym.slice(0,4)}</text>`;
+        }
+        const isKey = ym === '2014-04' || ym === '2017-05' || ym === '2019-02';
+        if (isKey) {
+          const col = ym === '2019-02' ? 'var(--success)' : (ym === '2014-04' ? 'var(--error)' : 'var(--warning)');
+          svg += `<circle cx="${cx}" cy="${cy}" r="5" fill="${col}" stroke="var(--card)" stroke-width="1.5" />`;
+          const ly = ym === '2019-02' ? cy - 9 : cy + 16;
+          svg += `<text x="${cx}" y="${ly}" text-anchor="middle" font-size="12" font-weight="700" fill="${col}">${ym} (${tkb.toFixed(1)}%)</text>`;
+        }
+        svg += `<circle class="m-hit cursor-pointer" data-idx="${i}" cx="${cx}" cy="${cy}" r="6" fill="transparent" />`;
+      });
+
+      const wrap = document.getElementById('monthlyTimelineSvg');
+      wrap.innerHTML = `<svg viewBox="0 0 ${w} ${h}" class="w-full min-w-[680px] h-auto">${svg}</svg>`;
+      wrap.querySelectorAll('.m-hit').forEach(el => {
+        el.addEventListener('mouseenter', () => {
+          const [ym, l, os, df, dpd, apr] = ms[Number(el.dataset.idx)];
+          const tkb = (1 - dpd / os) * 100;
+          document.getElementById('monthReadout').textContent = `${ym} | ${fmtInt(l)} loans | OS ${fmtUsdM(os)} | DPD>30 ${fmtUsdM(dpd)} | TKB30 ${tkb.toFixed(2)}% | APR ${apr.toFixed(2)}%`;
+        });
+      });
+    }
+
+    const ANOM_COMPS = {
+      y1214: {
+        summary: '<strong>2012–2014 Anomaly Vintages</strong> (9,496 loans • $155.28M OS • <strong style="color:var(--error)">96.62% TKB30</strong>) vs. <strong>2015–2019 Cohorts</strong> (166,591 loans • $2.646B OS • <strong style="color:var(--success)">98.19% TKB30</strong>)',
+        cards: [
+          ['1. Lower Home Ownership?', 'NUANCED (OWN: YES)', 'var(--warning)', 'OWN 9.55% | OWN+MORT 62.30%', 'OWN 11.87% | OWN+MORT 60.61%', 'Outright OWN is -2.32 pp lower, while MORTGAGE is higher from surviving 60m homeowners.'],
+          ['2. Lower Annual Income?', 'YES (-7.7% Mean)', 'var(--error)', 'Mean $75,142 | Med $65,000', 'Mean $81,419 | Med $68,000', '$6,277 lower mean income (-$3,000 median) creates a thinner debt-service buffer.'],
+          ['3. Lower Employment Length?', 'NO (Longer Tenure)', 'var(--success)', 'Mean 6.38 yrs | 10+y 35.74%', 'Mean 5.82 yrs | 10+y 32.36%', 'Anomaly borrowers actually hold +0.56 years longer tenure; job tenure is not the driver.'],
+          ['4. Concentrated on States?', 'NO (Same Footprint)', 'var(--success)', 'Top 5 (40.5%): CA NY TX FL IL', 'Top 5 (41.4%): CA TX NY FL IL', 'Exact same top-5 states with slightly lower concentration (-0.9 pp).'],
+          ['5. Concentrated on Purpose?', 'YES (+6.0 pp DC)', 'var(--error)', 'Debt Consol: 60.83% (DC+CC 84.7%)', 'Debt Consol: 54.83% (DC+CC 79.4%)', 'Significantly heavier reliance on debt consolidation loans.'],
+          ['6. Higher Interest Rate?', 'YES (+136 bps #1)', 'var(--error)', 'Avg 14.22% | Wtd 14.62% | D–G 33%', 'Avg 12.86% | Wtd 12.96% | D–G 18%', 'Nearly 2x subprime Grades D–G share and +166 bps weighted APR is the #1 loss driver.']
+        ]
+      },
+      y2012: {
+        summary: '<strong>2012 Lowest Yearly Cohort</strong> (112 loans • $2.35M OS • <strong style="color:var(--error)">96.25% TKB30</strong>) vs. <strong>2013–2019</strong> (175,975 loans • $2.799B OS • <strong style="color:var(--success)">98.11% TKB30</strong>)',
+        cards: [
+          ['1. Lower Home Ownership?', 'NUANCED (OWN -1.0 pp)', 'var(--warning)', 'OWN 10.71% | OWN+MORT 63.39%', 'OWN 11.75% | OWN+MORT 60.70%', 'Outright OWN slightly lower; MORTGAGE higher across 100% surviving 60m loans.'],
+          ['2. Lower Annual Income?', 'YES (-6.1% Mean)', 'var(--error)', 'Mean $76,163 | Med $69,500', 'Mean $81,084 | Med $68,000', 'Mean income is $4,921 lower than peers (small n=112 sample).'],
+          ['3. Lower Employment Length?', 'NO (+0.74 yrs)', 'var(--success)', 'Mean 6.59 yrs | 10+y 36.61%', 'Mean 5.85 yrs | 10+y 32.54%', 'Longer job tenure across remaining 2012 active loans.'],
+          ['4. Concentrated on States?', 'SLIGHTLY (Small n)', 'var(--warning)', 'Top 5 (50.0%): CA FL NY TX NJ', 'Top 5 (41.3%): CA TX NY FL IL', 'Same major coastal states; higher top-5 share reflects n=112 sample size.'],
+          ['5. Concentrated on Purpose?', 'YES (+9.1 pp DC)', 'var(--error)', 'Debt Consol: 64.29%', 'Debt Consol: 55.15%', 'Nearly two-thirds of active 2012 loans are debt consolidation.'],
+          ['6. Higher Interest Rate?', 'YES (+543 bps!)', 'var(--error)', 'Avg 18.36% | Wtd 18.67% | D–G 61%', 'Avg 12.93% | Wtd 13.05% | D–G 19%', 'Extreme subprime concentration: 60.7% Grades D–G and 100% 60m terms.']
+        ]
+      },
+      m1404: {
+        summary: '<strong>April 2014 Lowest Monthly Cohort</strong> (336 loans • $5.86M OS • <strong style="color:var(--error)">93.28% TKB30</strong>) vs. <strong>All Other Months</strong> (175,751 loans • <strong style="color:var(--success)">98.12% TKB30</strong>)',
+        cards: [
+          ['1. Lower Home Ownership?', 'NUANCED (OWN -4.9 pp)', 'var(--warning)', 'OWN 6.85% | OWN+MORT 66.96%', 'OWN 11.76% | OWN+MORT 60.69%', 'Outright OWN drops to 6.85% while MORTGAGE spikes to 60.12%.'],
+          ['2. Lower Annual Income?', 'YES (-8.6% Mean)', 'var(--error)', 'Mean $74,094 | Med $67,500', 'Mean $81,094 | Med $68,000', '$7,000 lower mean income vs. all other months.'],
+          ['3. Lower Employment Length?', 'NO (+0.61 yrs)', 'var(--success)', 'Mean 6.46 yrs | 10+y 35.42%', 'Mean 5.85 yrs | 10+y 32.54%', 'Longer tenure; employment length did not cause the April 2014 dip.'],
+          ['4. Concentrated on States?', 'NO (-2.6 pp)', 'var(--success)', 'Top 5 (38.7%): CA NY TX IL FL', 'Top 5 (41.3%): CA TX NY FL IL', 'Broadly distributed across core states (lower top-5 share).'],
+          ['5. Concentrated on Purpose?', 'YES (86.9% DC+CC)', 'var(--error)', 'Debt Consol 60.42% | CC 26.49%', 'Debt Consol 55.14% | CC 24.57%', 'Heavily concentrated in consumer debt refinancing.'],
+          ['6. Higher Interest Rate?', 'YES (+318 bps!)', 'var(--error)', 'Avg 16.11% | Wtd 16.44% | D–G 43%', 'Avg 12.93% | Wtd 13.05% | D–G 19%', '70.5% 60-month loans and 42.6% Grades D–G explain the 93.28% trough.']
+        ]
+      }
+    };
+
+    function renderAnomComp(key) {
+      const c = ANOM_COMPS[key];
+      document.getElementById('compSummary').innerHTML = c.summary;
+      document.getElementById('compGrid').innerHTML = c.cards.map(cd => `
+        <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)] flex flex-col justify-between space-y-2 text-xs">
+          <div class="space-y-1">
+            <div class="font-bold">${cd[0]}</div>
+            <span class="inline-block px-2 py-0.5 rounded font-semibold text-[var(--primary-foreground)]" style="background:${cd[2]}">${cd[1]}</span>
+          </div>
+          <div class="p-2 rounded-lg bg-[var(--card)] border border-[var(--border)] font-mono space-y-0.5 tabular-nums">
+            <div><span class="text-[var(--muted-foreground)]">Anomaly:</span> <strong>${cd[3]}</strong></div>
+            <div><span class="text-[var(--muted-foreground)]">Peers:</span> ${cd[4]}</div>
+          </div>
+          <p class="text-[var(--muted-foreground)]">${cd[5]}</p>
+        </div>
+      `).join('');
+    }
+
+    document.querySelectorAll('.comp-btn').forEach(b => {
+      b.addEventListener('click', () => {
+        document.querySelectorAll('.comp-btn').forEach(x => x.className = 'comp-btn px-2.5 py-1 rounded-lg font-medium border border-[var(--border)] bg-[var(--background)]');
+        b.className = 'comp-btn px-2.5 py-1 rounded-lg font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]';
+        renderAnomComp(b.dataset.comp);
+      });
+    });
+
+    function renderYearlyTable() {
+      const byYr = {};
+      for (const r of RAW.cube) {
+        const [yr, term, gr, ho, l, o, df, dp, gc, l16, io] = r;
+        if (!byYr[yr]) byYr[yr] = {l:0, o:0, df:0, dp:0, io:0, l60:0};
+        byYr[yr].l += l; byYr[yr].o += o; byYr[yr].df += df; byYr[yr].dp += dp; byYr[yr].io += io;
+        if (term === '60m') byYr[yr].l60 += l;
+      }
+      document.getElementById('yearlyTableBody').innerHTML = Object.keys(byYr).sort().map(yr => {
+        const d = byYr[yr];
+        const t = (1 - d.dp / d.o) * 100;
+        const apr = (d.io / d.o) * 100;
+        const sh60 = (d.l60 / d.l) * 100;
+        return `
+          <tr>
+            <td class="py-2 pr-3 font-bold">${yr}${Number(yr)<=2014 ? ' <span style="color:var(--error)">(Anomaly)</span>' : (yr==='2017' ? ' <span style="color:var(--warning)">(Peak $)</span>' : '')}</td>
+            <td class="py-2 px-3 text-right">${fmtInt(d.l)}</td>
+            <td class="py-2 px-3 text-right">${fmtUsd(d.o)}</td>
+            <td class="py-2 px-3 text-right">${(d.o/BASE_OS*100).toFixed(2)}%</td>
+            <td class="py-2 px-3 text-right">${fmtUsd(d.o - d.df)}</td>
+            <td class="py-2 px-3 text-right">${fmtUsd(d.dp)}</td>
+            <td class="py-2 px-3 text-right font-bold" style="color:${tkbCol(t)}">${t.toFixed(2)}%</td>
+            <td class="py-2 px-3 text-right">${sh60.toFixed(1)}%</td>
+            <td class="py-2 pl-3 text-right">${apr.toFixed(2)}%</td>
+          </tr>`;
+      }).join('');
+    }
+
+    // ==================== TAB 3: RISK SEGMENTS ====================
+    function renderSegBars(elId, arr, minScale) {
+      document.getElementById(elId).innerHTML = arr.map(([name, l, o, dp, apr]) => {
+        const t = (1 - dp / o) * 100;
+        const sh = (o / BASE_OS) * 100;
+        const dSh = (dp / BASE_DPD) * 100;
+        const wPct = Math.max(8, Math.min(100, (t - minScale) / (100 - minScale) * 100));
+        const col = tkbCol(t);
+        return `
+          <div class="space-y-1 tabular-nums">
+            <div class="flex flex-wrap justify-between gap-1">
+              <span class="font-semibold">${name} <span class="font-normal text-[var(--muted-foreground)]">(${fmtUsdM(o)} • ${sh.toFixed(1)}% OS • ${dSh.toFixed(1)}% DPD&gt;30 • ${apr.toFixed(2)}% APR)</span></span>
+              <span class="font-bold" style="color:${col}">${t.toFixed(2)}%</span>
+            </div>
+            <div class="w-full h-2.5 rounded-full bg-[var(--border)] overflow-hidden">
+              <div class="h-full rounded-full" style="width:${wPct.toFixed(1)}%; background:${col}"></div>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    function initRiskSegments() {
+      renderSegBars('segRates', RAW.rates, 93);
+      renderSegBars('segTypes', RAW.types, 92);
+      renderSegBars('segVerif', RAW.verif, 96.5);
+      renderSegBars('segIncome', RAW.income, 97);
+      renderSegBars('segEmp', RAW.emp, 97);
+
+      document.getElementById('segPurposeBody').innerHTML = RAW.purposes.map(([name, l, o, dp, apr]) => {
+        const osSh = o / BASE_OS * 100;
+        const dpSh = dp / BASE_DPD * 100;
+        const spread = dpSh - osSh;
+        const t = (1 - dp / o) * 100;
+        return `
+          <tr>
+            <td class="py-2 pr-3 font-semibold">${name}</td>
+            <td class="py-2 px-3 text-right">${fmtInt(l)}</td>
+            <td class="py-2 px-3 text-right">${fmtUsd(o)}</td>
+            <td class="py-2 px-3 text-right">${osSh.toFixed(2)}%</td>
+            <td class="py-2 px-3 text-right">${fmtUsd(dp)}</td>
+            <td class="py-2 px-3 text-right font-semibold">${dpSh.toFixed(2)}%</td>
+            <td class="py-2 px-3 text-right font-bold" style="color:${spread > 0.5 ? 'var(--error)' : (spread < -0.5 ? 'var(--success)' : 'var(--muted-foreground)')}">${spread >= 0 ? '+' : ''}${spread.toFixed(2)} pp</td>
+            <td class="py-2 px-3 text-right font-bold" style="color:${tkbCol(t)}">${t.toFixed(2)}%</td>
+            <td class="py-2 pl-3 text-right">${apr.toFixed(2)}%</td>
+          </tr>`;
+      }).join('');
+    }
+
+    // ==================== TAB 4: GEOGRAPHIC EXPLORER ====================
+    function initGeoTab() {
+      const regMap = {};
+      RAW.states.forEach(([st, reg, l, o, dp, apr]) => {
+        if (!regMap[reg]) regMap[reg] = {l:0, o:0, dp:0, states:0};
+        regMap[reg].l += l; regMap[reg].o += o; regMap[reg].dp += dp; regMap[reg].states += 1;
+      });
+      document.getElementById('regionCards').innerHTML = Object.entries(regMap).sort((a,b) => b[1].o - a[1].o).map(([reg, d]) => {
+        const t = (1 - d.dp / d.o) * 100;
+        return `
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 tabular-nums">
+            <div class="flex justify-between items-center">
+              <span class="font-bold text-sm">${reg}</span>
+              <span class="text-[var(--muted-foreground)]">${d.states} states</span>
+            </div>
+            <div class="text-xl font-extrabold mt-1">${fmtUsdM(d.o)}</div>
+            <div class="flex justify-between mt-1.5 pt-1.5 border-t border-[var(--border)]">
+              <span class="text-[var(--muted-foreground)]">${(d.o/BASE_OS*100).toFixed(1)}% OS</span>
+              <span class="font-bold" style="color:${tkbCol(t)}">${t.toFixed(2)}% TKB30</span>
+            </div>
+          </div>`;
+      }).join('');
+
+      const renderStates = () => {
+        const q = document.getElementById('geoSearch').value.trim().toUpperCase();
+        const reg = document.getElementById('geoRegion').value;
+        const sort = document.getElementById('geoSort').value;
+        const min500 = document.getElementById('geoMin500').checked;
+
+        let list = RAW.states.map(([st, r, l, o, dp, apr]) => ({st, r, l, o, dp, apr, tkb: (1 - dp/o)*100}));
+        if (q) list = list.filter(x => x.st.includes(q) || x.r.toUpperCase().includes(q));
+        if (reg !== 'ALL') list = list.filter(x => x.r === reg);
+        if (min500) list = list.filter(x => x.l >= 500);
+
+        if (sort === 'os_desc') list.sort((a,b) => b.o - a.o);
+        else if (sort === 'tkb_asc') list.sort((a,b) => a.tkb - b.tkb);
+        else if (sort === 'tkb_desc') list.sort((a,b) => b.tkb - a.tkb);
+        else if (sort === 'dpd_desc') list.sort((a,b) => b.dp - a.dp);
+        else if (sort === 'apr_desc') list.sort((a,b) => b.apr - a.apr);
+
+        document.getElementById('geoTableBody').innerHTML = list.map(x => {
+          const badge = x.tkb < 97.5 ? ['Elevated', 'var(--error)'] : (x.tkb < 98.1 ? ['Watch', 'var(--warning)'] : ['Strong', 'var(--success)']);
+          return `
+            <tr>
+              <td class="py-1.5 pr-3 font-bold">${x.st}</td>
+              <td class="py-1.5 px-3 text-[var(--muted-foreground)]">${x.r}</td>
+              <td class="py-1.5 px-3 text-right">${fmtInt(x.l)}</td>
+              <td class="py-1.5 px-3 text-right">${fmtUsd(x.o)}</td>
+              <td class="py-1.5 px-3 text-right">${(x.o/BASE_OS*100).toFixed(2)}%</td>
+              <td class="py-1.5 px-3 text-right">${fmtUsd(x.dp)}</td>
+              <td class="py-1.5 px-3 text-right">${x.apr.toFixed(2)}%</td>
+              <td class="py-1.5 px-3 text-right font-bold" style="color:${tkbCol(x.tkb)}">${x.tkb.toFixed(2)}%</td>
+              <td class="py-1.5 pl-3"><span class="px-2 py-0.5 rounded text-xs font-semibold text-[var(--primary-foreground)]" style="background:${badge[1]}">${badge[0]}</span></td>
+            </tr>`;
+        }).join('');
+      };
+
+      ['geoSearch','geoRegion','geoSort','geoMin500'].forEach(id => {
+        document.getElementById(id).addEventListener('input', renderStates);
+        document.getElementById(id).addEventListener('change', renderStates);
+      });
+      renderStates();
+    }
+
+    // ==================== TAB 5: UNDERWRITING & STRESS SIMULATOR ====================
+    // Exact pool baselines computed directly from RAW.cube
+    const SIM_POOLS = (() => {
+      let totOs = 0, totDpd = 0, totWatch = 0, totIrOs = 0;
+      let egOs = 0, egDpd = 0, egWatch = 0, egIrOs = 0;
+      let d60Os = 0, d60Dpd = 0, d60Watch = 0, d60IrOs = 0;
+      for (const r of RAW.cube) {
+        const [yr, term, gr, ho, l, o, df, dp, gc, l16, io] = r;
+        const w = gc + l16;
+        totOs += o; totDpd += dp; totWatch += w; totIrOs += io;
+        if (['E','F','G'].includes(gr)) { egOs += o; egDpd += dp; egWatch += w; egIrOs += io; }
+        if (gr === 'D' && term === '60m') { d60Os += o; d60Dpd += dp; d60Watch += w; d60IrOs += io; }
+      }
+      return {totOs, totDpd, totWatch, totIrOs, egOs, egDpd, egWatch, egIrOs, d60Os, d60Dpd, d60Watch, d60IrOs};
+    })();
+
+    const slCutEG = document.getElementById('slCutEG');
+    const slCutD60 = document.getElementById('slCutD60');
+    const slRoll = document.getElementById('slRoll');
+    const slCure = document.getElementById('slCure');
+
+    function updateSimulator() {
+      const fEG = Number(slCutEG.value) / 100;
+      const fD60 = Number(slCutD60.value) / 100;
+      const fRoll = Number(slRoll.value) / 100;
+      const fCure = Number(slCure.value) / 100;
+
+      document.getElementById('valCutEG').textContent = `${slCutEG.value}%`;
+      document.getElementById('valCutD60').textContent = `${slCutD60.value}%`;
+      document.getElementById('valRoll').textContent = `${slRoll.value}%`;
+      document.getElementById('valCure').textContent = `${slCure.value}%`;
+
+      const p = SIM_POOLS;
+      const remOs = p.totOs - fEG * p.egOs - fD60 * p.d60Os;
+      const remIrOs = p.totIrOs - fEG * p.egIrOs - fD60 * p.d60IrOs;
+      const remWatch = p.totWatch - fEG * p.egWatch - fD60 * p.d60Watch;
+      const dpdAfterUW = p.totDpd - fEG * p.egDpd - fD60 * p.d60Dpd;
+      const dpdAfterCure = dpdAfterUW * (1 - fCure);
+      const simDpd = dpdAfterCure + remWatch * fRoll;
+
+      const baseTkb = (1 - p.totDpd / p.totOs) * 100;
+      const simTkb = (1 - simDpd / remOs) * 100;
+      const bpsDelta = Math.round((simTkb - baseTkb) * 100);
+      const baseApr = (p.totIrOs / p.totOs) * 100;
+      const simApr = (remIrOs / remOs) * 100;
+      const simRiskAdj = simApr - (simDpd / remOs * 100);
+      const dpdDiff = simDpd - p.totDpd;
+
+      const tkbEl = document.getElementById('simTKB');
+      tkbEl.textContent = fmtPct(simTkb);
+      tkbEl.style.color = tkbCol(simTkb);
+      const dtEl = document.getElementById('simTKBDelta');
+      dtEl.textContent = `${bpsDelta >= 0 ? '+' : ''}${bpsDelta} bps vs base`;
+      dtEl.style.color = bpsDelta >= 0 ? 'var(--success)' : 'var(--error)';
+
+      document.getElementById('simDPD').textContent = fmtUsdM(simDpd);
+      const ddEl = document.getElementById('simDPDDelta');
+      ddEl.textContent = `${dpdDiff <= 0 ? '-' : '+'}${fmtUsdM(Math.abs(dpdDiff))} vs base`;
+      ddEl.style.color = dpdDiff <= 0 ? 'var(--success)' : 'var(--error)';
+
+      document.getElementById('simOS').textContent = fmtUsdM(remOs);
+      document.getElementById('simOSDelta').textContent = `${((remOs - p.totOs)/p.totOs*100).toFixed(1)}% volume`;
+      document.getElementById('simYield').textContent = fmtPct(simRiskAdj);
+      document.getElementById('simAPRNote').textContent = `Wtd APR: ${baseApr.toFixed(2)}% → ${simApr.toFixed(2)}%`;
+
+      // SVG visual comparison bar
+      const maxD = Math.max(p.totDpd, simDpd, 75e6) / 1e6;
+      const bW = (p.totDpd / 1e6) / maxD * 420;
+      const sW = (simDpd / 1e6) / maxD * 420;
+      const sCol = simDpd <= p.totDpd ? 'var(--success)' : 'var(--error)';
+      document.getElementById('simBarsSvg').innerHTML = `
+        <svg viewBox="0 0 600 96" class="w-full min-w-[440px] h-auto">
+          <text x="8" y="28" font-size="12" font-weight="700" fill="var(--muted-foreground)">Baseline DPD&gt;30</text>
+          <rect x="128" y="14" width="${bW.toFixed(1)}" height="22" rx="4" fill="var(--chart-1)" opacity="0.75" />
+          <text x="${(136 + bW).toFixed(1)}" y="29" font-size="12" font-weight="700" fill="var(--foreground)">$${(p.totDpd/1e6).toFixed(2)}M (${baseTkb.toFixed(2)}%)</text>
+
+          <text x="8" y="70" font-size="12" font-weight="700" fill="var(--foreground)">Simulated DPD&gt;30</text>
+          <rect x="128" y="56" width="${sW.toFixed(1)}" height="22" rx="4" fill="${sCol}" />
+          <text x="${(136 + sW).toFixed(1)}" y="71" font-size="12" font-weight="700" fill="${sCol}">$${(simDpd/1e6).toFixed(2)}M (${simTkb.toFixed(2)}%)</text>
+        </svg>`;
+    }
+
+    [slCutEG, slCutD60, slRoll, slCure].forEach(sl => sl.addEventListener('input', updateSimulator));
+    document.querySelectorAll('.preset-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.preset-btn').forEach(b => b.className = 'preset-btn px-2.5 py-1 rounded-lg font-medium border border-[var(--border)] bg-[var(--background)]');
+        btn.className = 'preset-btn px-2.5 py-1 rounded-lg font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]';
+        const p = btn.dataset.preset;
+        if (p === 'base') { slCutEG.value = 0; slCutD60.value = 0; slRoll.value = 0; slCure.value = 0; }
+        else if (p === 'stress') { slCutEG.value = 0; slCutD60.value = 0; slRoll.value = 50; slCure.value = 0; }
+        else if (p === 'uw2') { slCutEG.value = 75; slCutD60.value = 50; slRoll.value = 0; slCure.value = 20; }
+        else if (p === 'full') { slCutEG.value = 90; slCutD60.value = 75; slRoll.value = 15; slCure.value = 35; }
+        updateSimulator();
+      });
+    });
+
+    // Boot
+    updateExecView();
+    renderMonthlyTimeline();
+    renderAnomComp('y1214');
+    renderYearlyTable();
+    initRiskSegments();
+    initGeoTab();
+    updateSimulator();
+  </script>
+</body>
+</html>
